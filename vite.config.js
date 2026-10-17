@@ -152,7 +152,6 @@ export default defineConfig(({ command, mode }) => {
     base: isGithub ? "/inhabi.co/" : "/",
     build: {
       emptyOutDir: true,
-      cssMinify: 'esbuild',
     },
     ssgOptions: {
       script: "async",
