@@ -19,6 +19,8 @@
     "format": "oxfmt src/"
   },
   "dependencies": {
+    "@jamescoyle/vue-icon": "^0.1.2",
+    "@mdi/js": "^7.4.47",
     "@unhead/vue": "^3.4.2",
     "pinia": "^4.0.3",
     "vue": "^3.5.42",

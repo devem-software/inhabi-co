@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { WA, t } from '../composables/useInhabiStore'
 import LogoComponent from './LogoComponent.vue'
+import AppNetwork from './AppNetwork.vue';
 
 const waHello = computed(() => `https://wa.me/${WA}?text=${encodeURIComponent(t.value.hola)}`)
 </script>
@@ -22,6 +23,7 @@ const waHello = computed(() => `https://wa.me/${WA}?text=${encodeURIComponent(t.
         <div class="info-col">
           <LogoComponent class="logo" icon text />
           <span style="color: #a8a597">INHABI S.A.S. · Bogotá – Colombia</span>
+          <AppNetwork />
         </div>
 
         <div class="info-col">

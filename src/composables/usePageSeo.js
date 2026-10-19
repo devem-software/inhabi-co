@@ -11,6 +11,8 @@ export function usePageSeo({
   url,
   type = 'CreativeWork', // ✅ Por defecto usará CreativeWork en lugar de Product
   locale = 'es_CO',
+  region = 'CO_DC',
+  placename = 'Bogotá',
   review = null,
   creator = { name: 'Inhabi', url: 'https://inhabi.co' }, // ✅ Entidad creadora
   about = null, // ✅ Permite vincular el cliente/entidad receptora (ej. Universidad Libre)
@@ -69,8 +71,10 @@ export function usePageSeo({
 
       // Open Graph Estáticos
       { property: 'og:type', content: type },
-      { property: 'og:site_name', content: 'Inhabi' },
+      { property: 'og:site_name', content: 'Inhabi - Remodelaciones Bogotá' },
       { property: 'og:locale', content: locale },
+      { property: 'og:region', content: region },
+      { property: 'og:placename', content: placename },
 
       // Open Graph Reactivos
       { property: 'og:title', content: resolvedTitle },
