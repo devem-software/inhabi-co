@@ -12,42 +12,52 @@ import AppFooter from '@/components/AppFooter.vue'
 import MarqueeSection from '@/components/MarqueeSection.vue'
 import ContactButton from '@/components/atoms/ContactButton.vue'
 
+// SEO para HOME
+import { usePageSeo } from '@/composables/usePageSeo.js'
 
-/* Control del intro de la pagina solo se debe mostrar apenas ingresa por primera vez */
+usePageSeo({
+  title: 'Inhabi.co',
+})
+
+/* Control del intro de la página */
 const STORAGE_INTRO_KEY = 'inhabi_intro_show'
 
-const hasSeenIntro = sessionStorage.getItem(STORAGE_INTRO_KEY) === 'true'
+// Iniciamos en false por defecto para evitar errores en Node.js (SSG)
+const showIntro = ref(false)
 
-const showIntro = ref(!hasSeenIntro)
 const introOn = computed(() => showIntro.value)
 const heroDelay = computed(() => (showIntro.value ? '1s' : '0s'))
 
 const handleIntroDone = () => {
   showIntro.value = false
   // Guardar marca para no volver a mostrarlo en la sesión actual
-  sessionStorage.setItem(STORAGE_INTRO_KEY, 'true')
+  if (typeof window !== 'undefined') {
+    sessionStorage.setItem(STORAGE_INTRO_KEY, 'true')
+  }
 }
 
-/* ── Scroll del nav ──────────────────────────────────── */
+/* ── Scroll del nav & Verificación de Client-Side ──────────────── */
 const scrolled = ref(false)
 const onScroll = () => {
   scrolled.value = window.scrollY > 120
 }
+
 onMounted(() => {
+  // Comprobamos el sessionStorage solo cuando ya estamos en el navegador
+  const hasSeenIntro = sessionStorage.getItem(STORAGE_INTRO_KEY) === 'true'
+  showIntro.value = !hasSeenIntro
+
   window.addEventListener('scroll', onScroll, { passive: true })
   onScroll()
 })
-onUnmounted(() => window.removeEventListener('scroll', onScroll))
-console.log()
+
+onUnmounted(() => {
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('scroll', onScroll)
+  }
+})
 
 const waHello = computed(() => `https://wa.me/${WA}?text=${encodeURIComponent(t.value.hola)}`)
-
-// SEO para HOME
-import { usePageSeo } from '@/composables/usePageSeo.js'
-
-usePageSeo({
-  title: 'Inhabi.co',
-}) // ← toma title/description/image de route.meta
 </script>
 
 <template>
