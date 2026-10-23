@@ -54,7 +54,7 @@ export const routes = [
   {
     path: '/servicios/diseno',
     name: 'diseño',
-    component: ServiciosDisenoView,
+    component: () => import('@/views/servicios/DisenoView.vue'),
     meta: {
       title: 'Servicios de arquitectura y remodelación | Inhabi',
       description:
@@ -64,8 +64,41 @@ export const routes = [
   },
   {
     path: '/servicios/remodelacion',
-    name: 'diseño',
+    name: 'remodelacion',
     component: () => import('@/views/servicios/RemodelacionView.vue'),
+    meta: {
+      title: 'Servicios de arquitectura y remodelación | Inhabi',
+      description:
+        'Consulta nuestros servicios de arquitectura, interiorismo y remodelación en Bogotá. Un equipo de profesionales te atenderá.',
+      image: 'inhabi-servicios.jpg',
+    },
+  },
+  {
+    path: '/servicios/integral',
+    name: 'integral',
+    component: () => import('@/views/servicios/IntegralView.vue'),
+    meta: {
+      title: 'Servicios de arquitectura y remodelación | Inhabi',
+      description:
+        'Consulta nuestros servicios de arquitectura, interiorismo y remodelación en Bogotá. Un equipo de profesionales te atenderá.',
+      image: 'inhabi-servicios.jpg',
+    },
+  },
+  {
+    path: '/servicios/contruccion',
+    name: 'construccion',
+    component: () => import('@/views/servicios/ConstruccionView.vue'),
+    meta: {
+      title: 'Servicios de arquitectura y remodelación | Inhabi',
+      description:
+        'Consulta nuestros servicios de arquitectura, interiorismo y remodelación en Bogotá. Un equipo de profesionales te atenderá.',
+      image: 'inhabi-servicios.jpg',
+    },
+  },
+  {
+    path: '/servicios/consultoria',
+    name: 'consultoria',
+    component: () => import('@/views/servicios/ConsultoriaView.vue'),
     meta: {
       title: 'Servicios de arquitectura y remodelación | Inhabi',
       description:

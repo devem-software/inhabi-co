@@ -25,8 +25,6 @@
           {{ crumb.label }}
         </span>
 
-        <!-- Separador | (no se muestra en el último elemento) -->
-        <span v-if="index < breadcrumbs.length - 1" class="breadcrumbs__separator"> | </span>
       </li>
     </ol>
   </nav>
@@ -103,8 +101,8 @@ const breadcrumbs = computed(() => {
 
 <style scoped>
 .breadcrumbs {
-  padding: 2rem 0;
-  font-size: 0.75rem; /* 14px */
+  padding: .5rem 0 1.5rem 0;
+  font-size: 0.625rem; /* 14px */
 }
 
 .breadcrumbs__list {
@@ -120,24 +118,23 @@ const breadcrumbs = computed(() => {
 .breadcrumbs__item {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
   text-transform: uppercase;
   letter-spacing: 1px;
   font-family: var(--font-mono);
+
 }
 
 .breadcrumbs__link {
   color: var(--ink-soft-accent);
+  background: var(--dark-hover);
   text-decoration: none;
   border-radius: 3rem;
-  border: 1px solid transparent;
-  padding: 0.125rem 0.5rem;
+  padding: 0.25rem 0.75rem;
   transition: all 0.2s ease;
 }
 
 .breadcrumbs__link:hover {
-  color: var(--ink-accent);
-  border-color: var(--ink-soft-accent);
+  color: var(--light);
 }
 
 .breadcrumbs__current {
@@ -145,9 +142,4 @@ const breadcrumbs = computed(() => {
   font-weight: 600;
 }
 
-.breadcrumbs__separator {
-  color: #ccc;
-  user-select: none;
-  margin: 0 0.25rem;
-}
 </style>

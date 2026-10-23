@@ -4,7 +4,7 @@ const es = import("@/data/langs/es.json");
 
 export const WA = "573227276453";
 
-const URLS_POR_MODO = {
+export const URLS_POR_MODO = {
   development: "/",
   github: "https://devem-software.github.io/inhabi.co/",
   cloudflare: "https://inhabi.co/",
@@ -155,50 +155,336 @@ export const NETWORK = [
   { user: "inhabico", social: "linkedin.com/in", icon:'xtwitter' },
 ];
 
+export const SHARE_NETWORK = [
+  { id: 'facebook', icon: 'facebook', name: 'Facebook' },
+  { id: 'x', icon: 'xtwitter', name: 'X (Twitter)' },
+  { id: 'whatsapp', icon: 'whatsapp', name: 'WhatsApp' }, // *Requiere agregar icono al SVG
+  { id: 'telegram', icon: 'telegram', name: 'Telegram' }, // *Requiere agregar icono al SVG
+  { id: 'linkedin', icon: 'linkedin-u', name: 'LinkedIn' },
+  // Instagram y TikTok usan la acción de "Copiar" porque no tienen web share
+  { id: 'copy', icon: 'link', name: 'Copiar enlace (Instagram/TikTok)' }
+];
+
 export const COMBOS = [
   {
     id: "vital",
     n: "01",
-    img: "r04-38",
+    img: "vital",
     es: {
       name: "Vital",
-      kw: "Práctico · Estructurado · Evolucionado",
+      kw: ["Práctico","Estructurado","Evolucionado"],
       d: "Mantiene el sello de diseño elevando la experiencia con mobiliario más amplio, más compartimentos y mejor organización diaria.",
+      "items": [
+        {
+          "item": "PISOS",
+          "description": "Piso laminado cálido en áreas secas y piso cerámico en zonas húmedas."
+        },
+        {
+          "item": "MUROS",
+          "description": "Paredes lisas con acabado en tonos blancos."
+        },
+        {
+          "item": "CIELO RASO",
+          "description": "Cielo raso en drywall con iluminación incrustada según diseño, con balas de luz."
+        },
+        {
+          "item": "COCINA",
+          "description": "Mueble para cocina inferior y superior en madecor con más capacidad interna."
+        },
+        {
+          "item": "MESÓN Y EQUIPAMIENTO",
+          "description": "Mesón en quartzone blanco, incluye lavaplatos y salpicadero enchapado."
+        },
+        {
+          "item": "CLOSET",
+          "description": "Habitación principal en madecor."
+        },
+        {
+          "item": "PUERTAS",
+          "description": "Entamboradas para habitaciones y baño."
+        },
+        {
+          "item": "BAÑO",
+          "description": "Enchape en cabina y decorativo, mueble de baño, espejo decorativo, división en vidrio."
+        },
+        {
+          "item": "CAMBIO DE GRIFERÍA",
+          "description": "Para ducha, grifería de lavamanos y accesorios de baño."
+        },
+        {
+          "item": "LAVADERO",
+          "description": "Mueble de almacenamiento en ropas."
+        },
+        {
+          "item": "ACABADOS GENERALES",
+          "description": "Los tonos y acabados podrán seleccionarse dentro de las opciones disponibles del Combo Vital."
+        }
+      ]
     },
     en: {
       name: "Vital",
-      kw: "Practical · Structured · Evolved",
+      kw: ["Practical","Structured","Evolved"],
       d: "Keeps our design signature while elevating the experience with larger furniture, more storage and better everyday organisation.",
+      "items": [
+        {
+          "item": "FLOORS",
+          "description": "Warm laminate flooring in dry areas and ceramic flooring in wet areas."
+        },
+        {
+          "item": "WALLS",
+          "description": "Smooth walls with white tone finish."
+        },
+        {
+          "item": "CEILING",
+          "description": "Drywall ceiling with embedded illumination per design, with light downlights."
+        },
+        {
+          "item": "KITCHEN",
+          "description": "Lower and upper kitchen cabinetry in madecor with greater internal capacity."
+        },
+        {
+          "item": "COUNTERTOP AND EQUIPMENT",
+          "description": "White quartzone countertop, includes sink and tiled backsplash."
+        },
+        {
+          "item": "CLOSET",
+          "description": "Master bedroom in madecor."
+        },
+        {
+          "item": "DOORS",
+          "description": "Flush doors for bedrooms and bathroom."
+        },
+        {
+          "item": "BATHROOM",
+          "description": "Tile cladding in cabin and accent wall, vanity cabinet, decorative mirror, glass partition."
+        },
+        {
+          "item": "FAUCET UPGRADE",
+          "description": "For shower, sink faucet, and bathroom accessories."
+        },
+        {
+          "item": "LAUNDRY SINK",
+          "description": "Storage unit in laundry area."
+        },
+        {
+          "item": "GENERAL FINISHES",
+          "description": "Colors and finishes can be selected from the available options in the Vital Combo."
+        }
+      ]
     },
   },
   {
     id: "balance",
     n: "02",
-    img: "r03-35",
+    img: "balance",
     es: {
       name: "Balance",
-      kw: "Accesible · Esencial · Eficiente",
+      kw: ["Accesible","Esencial","Eficiente"],
       d: "La prueba de que el alto diseño es accesible: una propuesta funcional y compacta que aprovecha cada metro cuadrado con estilo impecable.",
+      "items": [
+        {
+          "item": "PISOS",
+          "description": "Piso laminado cálido en áreas secas y piso cerámico en zonas húmedas."
+        },
+        {
+          "item": "MUROS",
+          "description": "Paredes lisas con acabado en tonos blancos."
+        },
+        {
+          "item": "CIELO RASO",
+          "description": "Cielo raso en drywall con iluminación incrustada mediante balas LED."
+        },
+        {
+          "item": "COCINA",
+          "description": "Mueble superior e inferior en madecor sencillo, mesón en quartzone blanco, lavaplatos y salpicadero enchapado."
+        },
+        {
+          "item": "CLOSET",
+          "description": "Closet de habitación principal en madecor según diseño."
+        },
+        {
+          "item": "PUERTAS",
+          "description": "Puertas entamboradas para habitación principal y baño."
+        },
+        {
+          "item": "BAÑO",
+          "description": "Baño con enchape en cabina y muro decorativo, mueble de baño, espejo decorativo y división en vidrio."
+        },
+        {
+          "item": "ACABADOS GENERALES",
+          "description": "Los tonos y acabados podrán seleccionarse dentro de las opciones disponibles del Combo Balance."
+        }
+      ]
     },
     en: {
       name: "Balance",
-      kw: "Accessible · Essential · Efficient",
+      kw: ["Accessible","Essential","Efficient"],
       d: "Proof that high design can be accessible: a compact, functional proposal that makes the most of every square metre with impeccable style.",
+      "items": [
+        {
+          "item": "FLOORS",
+          "description": "Warm laminate flooring in dry areas and ceramic flooring in wet areas."
+        },
+        {
+          "item": "WALLS",
+          "description": "Smooth walls with white tone finish."
+        },
+        {
+          "item": "CEILING",
+          "description": "Drywall ceiling with embedded LED downlight illumination."
+        },
+        {
+          "item": "KITCHEN",
+          "description": "Upper and lower cabinetry in basic madecor, white quartzone countertop, sink, and tiled backsplash."
+        },
+        {
+          "item": "CLOSET",
+          "description": "Master bedroom closet in madecor per design."
+        },
+        {
+          "item": "DOORS",
+          "description": "Hollow-core flush doors for master bedroom and bathroom."
+        },
+        {
+          "item": "BATHROOM",
+          "description": "Bathroom with tile cladding in cabin and accent wall, vanity cabinet, decorative mirror, and glass partition."
+        },
+        {
+          "item": "GENERAL FINISHES",
+          "description": "Colors and finishes can be selected from the available options in the Balance Combo."
+        }
+      ]
     },
   },
   {
     id: "integral",
     n: "03",
-    img: "r05-42",
+    img: "integral",
     es: {
       name: "Integral",
-      kw: "Sofisticación · Imponente · Distinción",
+      kw: ["Sofisticación","Imponente","Distinción"],
       d: "La experiencia más completa y sofisticada: mobiliario de gran escala, áreas sociales integradas y almacenamiento superior en todo el hogar.",
+      "items": [
+        {
+          "item": "PISOS",
+          "description": "Piso laminado cálido y cerámica."
+        },
+        {
+          "item": "MUROS",
+          "description": "Paredes lisas con acabados en tonos blancos."
+        },
+        {
+          "item": "CIELO RASO",
+          "description": "Cielo raso en drywall con iluminación incrustada según diseño, con balas de luz."
+        },
+        {
+          "item": "COCINA",
+          "description": "Mueble para cocina inferior y superior en madecor con más capacidad interna, y mueble de bar."
+        },
+        {
+          "item": "MESÓN Y EQUIPAMIENTO",
+          "description": "Mueble de nevera, mesón en quartzone blanco, incluye lavaplatos y salpicadero enchapado."
+        },
+        {
+          "item": "GRIFERÍA COCINA",
+          "description": "Cambio de grifería para lavaplatos negra mono control."
+        },
+        {
+          "item": "CLOSET",
+          "description": "Habitación principal en madecor."
+        },
+        {
+          "item": "PUERTAS",
+          "description": "Entamborada habitaciones y baño."
+        },
+        {
+          "item": "BAÑO",
+          "description": "Enchape en cabina y decorativo, mueble de baño, espejo decorativo, división en vidrio."
+        },
+        {
+          "item": "GRIFERÍA BAÑO",
+          "description": "Cambio de grifería para ducha negra de lujo, grifería de lavamanos y accesorios de baño."
+        },
+        {
+          "item": "LAVADERO",
+          "description": "Mueble de almacenamiento en ropas."
+        },
+        {
+          "item": "BARRA DE COCINA",
+          "description": "Barra de cocina (si aplica)."
+        },
+        {
+          "item": "CORTINAS",
+          "description": "Cortinas screen rolled y blackout habitaciones."
+        },
+        {
+          "item": "ACABADOS GENERALES",
+          "description": "Los tonos y acabados podrán seleccionarse dentro de las opciones disponibles del Combo Vital."
+        }
+      ]
     },
     en: {
       name: "Integral",
-      kw: "Sophistication · Presence · Distinction",
+      kw: ["Sophistication","Presence","Distinction"],
       d: "The most complete, sophisticated experience: large-scale furniture, integrated social areas and superior storage throughout the home.",
+      "items": [
+        {
+          "item": "FLOORS",
+          "description": "Warm laminate flooring and ceramic."
+        },
+        {
+          "item": "WALLS",
+          "description": "Smooth walls with white tone finishes."
+        },
+        {
+          "item": "CEILING",
+          "description": "Drywall ceiling with embedded illumination per design, with light downlights."
+        },
+        {
+          "item": "KITCHEN",
+          "description": "Lower and upper kitchen cabinetry in madecor with greater internal capacity, and bar cabinet."
+        },
+        {
+          "item": "COUNTERTOP AND EQUIPMENT",
+          "description": "Refrigerator unit, white quartzone countertop, includes sink and tiled backsplash."
+        },
+        {
+          "item": "KITCHEN FAUCET",
+          "description": "Single-control black sink faucet upgrade."
+        },
+        {
+          "item": "CLOSET",
+          "description": "Master bedroom in madecor."
+        },
+        {
+          "item": "DOORS",
+          "description": "Flush doors for bedrooms and bathroom."
+        },
+        {
+          "item": "BATHROOM",
+          "description": "Tile cladding in cabin and accent wall, vanity cabinet, decorative mirror, glass partition."
+        },
+        {
+          "item": "BATHROOM FAUCET",
+          "description": "Luxury black shower faucet upgrade, sink faucet, and bathroom accessories."
+        },
+        {
+          "item": "LAUNDRY SINK",
+          "description": "Storage unit in laundry area."
+        },
+        {
+          "item": "KITCHEN BAR",
+          "description": "Kitchen bar (if applicable)."
+        },
+        {
+          "item": "CURTAINS",
+          "description": "Screen roller and blackout curtains for bedrooms."
+        },
+        {
+          "item": "GENERAL FINISHES",
+          "description": "Colors and finishes can be selected from the available options in the Vital Combo."
+        }
+      ]
     },
   },
 ];
@@ -207,16 +493,16 @@ export const STYLES = [
   {
     id: "natural",
     n: "01",
-    mb: "r09-52",
+    img: "estilo_natural",
     es: {
       name: "Natural",
-      kw: "Vitalidad · Calidez · Regeneración",
+      kw: ["Vitalidad","Calidez","Regeneración"],
       d: "Un refugio acogedor que trae la vitalidad del exterior hacia adentro mediante texturas orgánicas y elementos vivos. Restaura tu energía diaria y resalta la calidez de tu verdadera identidad.",
       fit: "Si te identificas con la luz, la calidez de los materiales orgánicos y los espacios que recargan el espíritu, este estilo es para ti.",
     },
     en: {
       name: "Natural",
-      kw: "Vitality · Warmth · Renewal",
+      kw: ["Vitality","Warmth","Renewal"],
       d: "A welcoming refuge that brings the vitality of the outdoors inside through organic textures and living elements. It restores your daily energy and highlights the warmth of who you are.",
       fit: "If you connect with light, the warmth of organic materials and spaces that recharge the spirit, this style is for you.",
     },
@@ -233,16 +519,16 @@ export const STYLES = [
   {
     id: "minimal",
     n: "02",
-    mb: "r11-62",
+    img: "estilo_minimal",
     es: {
       name: "Minimal",
-      kw: "Claridad · Armonía · Calma",
+      kw: ["Claridad","Armonía","Calma"],
       d: "Espacios limpios y armónicos que eliminan las distracciones visuales para conectar con lo esencial. Su diseño fluido equilibra la energía del hogar y crea un entorno de paz absoluta.",
       fit: "Si te identificas con la sensación de respirar profundo, el orden impecable y la elegancia de lo simple, este estilo es para ti.",
     },
     en: {
       name: "Minimal",
-      kw: "Clarity · Harmony · Calm",
+      kw: ["Clarity","Harmony","Calm"],
       d: "Clean, harmonious spaces that remove visual noise to connect with the essential. Its fluid design balances the home’s energy and creates an environment of absolute peace.",
       fit: "If you connect with deep breaths, impeccable order and the elegance of simplicity, this style is for you.",
     },
@@ -252,23 +538,23 @@ export const STYLES = [
       [51, 14, "Lámpara negra", "Black pendant"],
       [51, 33, "Grifería negra", "Black fixtures"],
       [60, 56, "Espiga en porcelanato", "Herringbone tile"],
-      [88, 28, "Espejo retroiluminado", "Backlit mirror"],
+      [88, 28, "Espejo iluminado", "Backlit mirror"],
       [15, 68, "Tabla en madera", "Wood board"],
     ],
   },
   {
     id: "industrial",
     n: "03",
-    mb: "r10-57",
+    img: "estilo_industrial",
     es: {
       name: "Industrial",
-      kw: "Carácter · Fortaleza · Autenticidad",
+      kw: ["Carácter","Fortaleza","Autenticidad"],
       d: "Una propuesta sofisticada que celebra la fuerza y textura de la arquitectura expuesta. Estructuras sólidas y una distribución equilibrada de la luz proyectan un ambiente auténtico.",
       fit: "Si te identificas con los tonos sobrios, la personalidad urbana y los entornos con carácter audaz y libre, este estilo es para ti.",
     },
     en: {
       name: "Industrial",
-      kw: "Character · Strength · Authenticity",
+      kw: ["Character","Strength","Authenticity"],
       d: "A sophisticated proposal that celebrates the strength and texture of exposed architecture. Solid structures and balanced light create an authentic atmosphere.",
       fit: "If you connect with sober tones, urban personality and bold, free-spirited spaces, this style is for you.",
     },
@@ -314,7 +600,7 @@ export const T = {
       estilos: "Estilos",
       config: "Configurador",
       proyectos: "Proyectos",
-      cotizar: "Inicia tu proyecto",
+      cotizar: "RENUEVA TU ESPACIO",
       agendar: "Agendar",
       estudio: "Nosotros",
       servicios: "Servicios",
@@ -611,6 +897,8 @@ export const currentServicios = computed(() => {
   const archivo = SERVICIOS_MODULES[`/src/data/servicios/${store.lang || "es"}.json`];
   return archivo?.servicios ?? [];
 });
+
+export const combos = computed(() => COMBOS[store.lang])
 
 export const currentProyectos = (categoria = null) =>
   computed(() => {

@@ -1,6 +1,7 @@
 import { fileURLToPath, URL } from "node:url";
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
+import viteQRCode from 'vite-qr';
 import vueDevTools from "vite-plugin-vue-devtools";
 import { VitePWA } from "vite-plugin-pwa";
 import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
@@ -62,6 +63,7 @@ export default defineConfig(({ command, mode }) => {
   return {
     plugins: [
       vue(),
+      viteQRCode(),
       vueDevTools(),
       ViteImageOptimizer({
         // Configuración de compresión por formato

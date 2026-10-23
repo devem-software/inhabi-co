@@ -70,9 +70,13 @@ const items = computed(() =>
     gap: 0.5rem;
     flex-direction: column;
     text-align: center;
+    transition: all 0.3s ease;
+    max-width: 24vw;
+    min-width:10rem;
+    flex: 0 1 22vw;
 
     @include mx.movil {
-      width: 15rem;
+      width: 25vw;
       gap: 1rem;
     }
 
@@ -88,7 +92,7 @@ const items = computed(() =>
 
     &__label {
       font-family: var(--font-cursive);
-      font-size: 1rem;
+      font-size: .625rem;
 
       @include mx.movil {
         font-size: 1.5rem;

@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { store, t, WA, LOGOS } from '@/composables/useInhabiStore'
+import { t, WA, LOGOS } from '@/composables/useInhabiStore'
 
 import IntroLoader from '@/components/IntroLoader.vue'
 import AppNav from '@/components/AppNav.vue'
@@ -12,13 +12,21 @@ import AppFooter from '@/components/AppFooter.vue'
 import MarqueeSection from '@/components/MarqueeSection.vue'
 import ContactButton from '@/components/atoms/ContactButton.vue'
 
-/* ── Editor props equivalentes ───────────────────────── */
-const introMode = 'Cada carga' // 'Cada carga' | 'Desactivada'
 
-const wantIntro = introMode !== 'Desactivada'
-const showIntro = ref(wantIntro)
-const introOn = computed(() => wantIntro)
+/* Control del intro de la pagina solo se debe mostrar apenas ingresa por primera vez */
+const STORAGE_INTRO_KEY = 'inhabi_intro_show'
+
+const hasSeenIntro = sessionStorage.getItem(STORAGE_INTRO_KEY) === 'true'
+
+const showIntro = ref(!hasSeenIntro)
+const introOn = computed(() => showIntro.value)
 const heroDelay = computed(() => (showIntro.value ? '1s' : '0s'))
+
+const handleIntroDone = () => {
+  showIntro.value = false
+  // Guardar marca para no volver a mostrarlo en la sesión actual
+  sessionStorage.setItem(STORAGE_INTRO_KEY, 'true')
+}
 
 /* ── Scroll del nav ──────────────────────────────────── */
 const scrolled = ref(false)
@@ -44,7 +52,7 @@ usePageSeo({
 
 <template>
   <div style="background: #12110e; color: #f3f0e9; min-height: 100vh; overflow-x: clip">
-    <IntroLoader v-if="showIntro" @done="showIntro = false" />
+    <IntroLoader v-if="showIntro" @done="handleIntroDone" />
 
     <AppNav :scrolled="scrolled" />
 

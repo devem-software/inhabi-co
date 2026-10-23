@@ -36,7 +36,7 @@ const hasCta = computed(() => Boolean(props.link && props.labelLink))
         {{ description }}
       </p>
 
-      <router-link v-if="hasCta" :to="link" class="inhabi-card__link btn btn__outline">
+      <router-link v-if="hasCta" :to="link" class="inhabi-card__link btn btn__outline btn__outline_light">
         {{ labelLink }}
       </router-link>
     </div>
@@ -89,14 +89,14 @@ const hasCta = computed(() => Boolean(props.link && props.labelLink))
     left: 16px;
     z-index: 2;
     padding: 6px 10px;
-    font-family: var(--font-mono);
+    font-family: var(--font-classic);
     font-size: 0.625rem;
     font-weight: 100;
     line-height: 1;
     letter-spacing: 2px;
     text-transform: uppercase;
     color: var(--light);
-    background: rgba(18, 17, 14, 0.2);
+    background: color-mix(in srgb, var(--dark), transparent);
     border-radius: 1rem;
   }
 

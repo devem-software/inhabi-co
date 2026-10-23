@@ -17,7 +17,7 @@
   --bg-accent-whatsapp: color-mix(in srgb, var(--light) 80%, var(--bg-whatsapp));
 
   --font-size: 16px;
-  --font-classic: "Quicksand", 'Sans Serif';
+  --font-classic: "Quicksand", "Sans Serif";
   --font-cursive: "Playpair Display", serif;
   --font-mono: "IBM Plex Mono", monospace;
 
@@ -26,6 +26,9 @@
   --lg: 64rem;
   --xl: 80rem;
   --xxl: 96rem;
+
+  --accent: #e7ca95;
+  --accent-tint:6%;
 }
 
 html,
@@ -34,16 +37,18 @@ body {
   background: var(--dark);
   color: var(--light);
   font-family: var(--font-classic), system-ui, sans-serif;
-  font-weight: 500;
+  font-weight: normal;
   -webkit-font-smoothing: antialiased;
   font-size: var(--font-size);
+  scroll-behavior: smooth;
+  user-select:none;
 }
 
 .brand-logo {
-  height: 1rem;
+  height: 1.1rem;
   width: auto;
   display: block;
   @media (min-width: 40rem) {
-    height: 1.5rem;
+    height: 1.4rem;
   }
 }

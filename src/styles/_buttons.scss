@@ -7,10 +7,22 @@
   justify-content: center;
   align-items: center;
   transition: all 0.2s linear;
-  font-family: 'IBM Plex Mono';
+  font-family: var(--font-classic);
   cursor: pointer;
   min-width: 7rem;
   text-transform: uppercase;
+  font-size: 1rem;
+  font-weight: 500;
+  &.accent {
+    background: color-mix(in srgb, var(--accent), transparent 70%);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  &__icon {
+    padding: .125rem;
+    border-radius: .5rem;
+    min-width: fit-content;
+  }
   &__dark {
     background: var(--dark);
     color: var(--light);
@@ -21,7 +33,7 @@
   }
   &__small {
     padding: 0.25rem 0.75rem;
-    font-size: 0.85rem;
+    font-size: 0.75rem;
     min-width: fit-content;
   }
   &__big {
@@ -30,7 +42,7 @@
   &__outline {
     background: none;
     color: color-mix(in srgb, transparent 30%, var(--light));
-    border: 2px solid color-mix(in srgb, transparent 70%, var(--light));
+    border: 1px solid color-mix(in srgb, transparent 70%, var(--light));
     &:hover {
       color: var(--light);
       border-color: var(--light);
@@ -40,7 +52,7 @@
     &_light {
       background: color-mix(in srgb, transparent 70%, var(--light));
       color: color-mix(in srgb, transparent 30%, var(--light));
-      border: .125rem solid color-mix(in srgb, transparent 0%, var(--light));
+      border-color: color-mix(in srgb, transparent 0%, var(--light));
       &:hover {
         color: var(--ink-muted);
         border-color: var(--light);
@@ -51,7 +63,7 @@
     &_dark {
       background: color-mix(in srgb, transparent 70%, var(--dark));
       color: color-mix(in srgb, transparent 30%, var(--dark));
-      border: 2px solid color-mix(in srgb, transparent 70%, var(--dark));
+      border-color: color-mix(in srgb, transparent 70%, var(--dark));
       &:hover {
         color: var(--dark);
         border-color: var(--dark);

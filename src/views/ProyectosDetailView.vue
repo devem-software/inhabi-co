@@ -1,16 +1,21 @@
 <script setup>
 import { ref, computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { store, t, IMG } from '@/composables/useInhabiStore.js'
+
+import { URLS_POR_MODO, store, t, IMG } from '@/composables/useInhabiStore.js'
+import { usePageSeo } from '@/composables/usePageSeo.js'
+import { useUtilSlug } from '@/composables/useInhabiUtils.js'
+
 import AppNavClean from '@/components/AppNavClean.vue'
 import AppBreadcrumbs from '@/components/AppBreadcrumbs.vue'
 import ContactButton from '@/components/atoms/ContactButton.vue'
-import { usePageSeo } from '@/composables/usePageSeo.js'
-import { useUtilSlug } from '@/composables/useInhabiUtils.js'
+import SocialShare from '@/components/molecules/SocialShare.vue'
 
 const route = useRoute()
 const categoria = computed(() => route.params.categoria)
 const proyectoSlug = computed(() => route.params.proyecto)
+
+const link = `${URLS_POR_MODO.production}proyectos/${categoria.value}/${proyectoSlug.value}.html`
 
 const showBreadcrumbs = computed(() => route.name !== 'home')
 
@@ -103,8 +108,9 @@ const nextImage = () => {
     <!-- Header temático fijo -->
     <AppNavClean cotizar />
 
-    <main class="container detail-content">
+    <main class="container detail-content section">
       <AppBreadcrumbs v-if="showBreadcrumbs" class="breads" />
+      <SocialShare :url="link" />
       <!-- Título principal compacto -->
       <h1 class="project-title">{{ proyecto.titulo }}</h1>
 
@@ -213,7 +219,7 @@ const nextImage = () => {
   width: 100%;
   max-width: 1400px;
   margin: 0 auto;
-  padding: 1rem clamp(20px, 4vw, 56px);
+  padding: .5rem clamp(20px, 4vw, 56px);
   box-sizing: border-box;
 }
 
@@ -356,7 +362,7 @@ const nextImage = () => {
    BREADCRUMBS
    ============================================================ */
 .breads {
-  margin: 0 0 1rem 0;
+  margin: 0 0 0rem 0;
 }
 
 /* ============================================================

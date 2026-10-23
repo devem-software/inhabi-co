@@ -31,7 +31,7 @@ import SocialIcons from "./atoms/SocialIcons.vue";
     border-radius: 0.5rem;
     &:hover {
       :deep(.svg__wrapper) {
-        fill: var(--light);
+        fill: var(--llight);
       }
     }
   }
