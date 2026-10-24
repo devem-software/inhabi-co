@@ -47,7 +47,6 @@
     </div>
     <div :class="['card__list', viewList ? 'active' : '']" @click="viewList = false">
       <div class="card__list_title">
-        <div></div>
         {{ listTitle }}
       </div>
       <div class="card__list_items">
@@ -279,12 +278,12 @@ const viewList = ref(false);
           font-size: 7rem;
           font-style: italic;
           line-height: 0;
-          opacity: 0.25;
+          opacity: 0.15;
+        }
+        &:nth-child(even) [class$="number"] {
+          color: var(--ink-accent);
         }
 
-        &:nth-child(odd) [class*="-number"] {
-          color: var(--card-accent);
-        }
 
         &-title {
           margin: 0;

@@ -56,9 +56,30 @@
               ]"
             />
           </div>
+          <h2 class="page__content_step" id="ambientes">
+            3. Elige los espacios que vas a remodelar
+          </h2>
+          <div class="ambients">
+            <AmbientCard
+              v-for="(esp, idx) in ICON_AMBIENTS"
+              class="ambients__item"
+              :key="idx"
+              :label="esp"
+              v-model:count="cotizacion.espacios[esp]"
+            />
+          </div>
+          
+          <h2 class="page__content_step" id="datos">
+            4. Llena con tus datos
+          </h2>
+          <div class="data">
+            <InfoClientCard
+           class="data__item" v-model:personales="cotizacion.datos.personales" />
+              <InfoAptoCard
+             class="data__item" v-model:apartamento="cotizacion.datos.apartamento" />
+          </div>
         </div>
       </div>
-      <!-- <CombosSection/> -->
     </template>
   </CleanLayout>
 </template>
@@ -68,7 +89,10 @@ import { ref } from "vue";
 import CleanLayout from "@/layouts/CleanLayout.vue";
 import ComboCard from "@/components/molecules/ComboCard.vue";
 import StyleCard from "@/components/molecules/StyleCard.vue";
-import { store, COMBOS, STYLES } from "@/composables/useInhabiStore.js";
+import AmbientCard from "@/components/molecules/AmbientCard.vue";
+import InfoClientCard from "@/components/molecules/InfoClientCard.vue";
+import InfoAptoCard from "@/components/molecules/InfoAptoCard.vue";
+import { store, COMBOS, STYLES, t, ICON_AMBIENTS } from "@/composables/useInhabiStore.js";
 
 const detailsCombos = ref(COMBOS);
 const infoCombos = COMBOS.map((c) => c[store.lang]);
@@ -85,7 +109,7 @@ const cotizacion = ref({
   espacios: {
     cocina: 0,
     bano: 0,
-    habitaciones: 0,
+    habitacion: 0,
     sala: 0,
     lavanderia: 0,
   },
@@ -105,22 +129,26 @@ const cotizacion = ref({
   },
 });
 
-const steps = ref([
+import { computed } from "vue";
+
+// Sustituyes el ref(steps) por un computed reactivo
+const steps = computed(() => [
   {
     label: "COMBO",
-    selected: false,
+    selected: cotizacion.value.combo !== null,
   },
   {
     label: "ESTILO",
-    selected: false,
+    selected: cotizacion.value.estilo !== null,
   },
   {
     label: "AMBIENTES",
-    selected: false,
+    // Se activa si todos los valores de espacios son distintos de 0
+    selected: Object.values({ ...cotizacion.value.espacios }).every((v) => v > 0),
   },
   {
     label: "DATOS",
-    selected: false,
+    selected:  (Object.values({ ...cotizacion.value.datos.personales }).every((v) => v !== null) &&  Object.values({ ...cotizacion.value.datos.apartamento }).every((v) => v !== null))
   },
 ]);
 
@@ -150,22 +178,24 @@ const selectStyle = (c) => {
     backdrop-filter: blur(4px);
     width: 100%;
     .step {
-      $color :color-mix(in srgb,var(--accent), transparent);
+      $color: color-mix(in srgb, var(--accent), transparent);
       backdrop-filter: blur(2px);
       font-family: var(--font-mono);
       // font-size: 0.75rem;
       transition: all 0.2s ease-in-out;
-      flex:1;
-      text-align:center;
-      padding: .5rem 0.5rem 0.5rem 0.5rem;
+      flex: 1;
+      text-align: center;
+      padding: 0.5rem 0.5rem 0.5rem 0.5rem;
       background-image: linear-gradient(to right, $color 50%, transparent 50%);
       background-size: 201% 100%;
       background-position: right bottom;
-      transition: background-position 0.3s ease-in-out, color 0.3s ease-in-out;
+      transition:
+        background-position 0.3s ease-in-out,
+        color 0.3s ease-in-out;
       &.accent {
         background-position: left bottom;
         color: var(--dark-hover);
-        font-weight:700;
+        font-weight: 700;
         box-shadow: inset 0 -3px 0 var(--accent);
       }
     }
@@ -178,7 +208,7 @@ const selectStyle = (c) => {
       font-family: var(--font-cursive);
       scroll-margin-top: 5rem;
       font-weight: 300;
-      font-style:italic;
+      font-style: italic;
       font-size: clamp(2rem, 5vw, 3rem);
       &:not(:first-child) {
         margin-top: 2.5rem;
@@ -188,7 +218,8 @@ const selectStyle = (c) => {
   }
 }
 .combos,
-.styles {
+.styles,
+.ambients, .data {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
@@ -198,7 +229,19 @@ const selectStyle = (c) => {
   &__item {
     width: 100%;
     min-width: 20rem;
-    max-width: 25%;
+    max-width: 30rem;
   }
+}
+.ambients{
+  padding-top:2rem;
+  margin:0 auto;
+  max-width: 84rem;
+  gap:2rem;
+}
+
+.data__item{
+  display:flex;
+  flex-direction:column;
+  width: 40rem;
 }
 </style>

@@ -90,6 +90,10 @@ export const FRONT_IMAGES = [
   "loc_03",
 ];
 
+export const ICON_AMBIENTS = [
+'cocina','habitacion', 'bano', 'lavanderia', 'sala'
+]
+
 export const R = {
   industrial: {
     vital: ["r17-81", "bano_industrial_vital"],

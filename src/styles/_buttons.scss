@@ -23,6 +23,9 @@
     border-radius: .5rem;
     min-width: fit-content;
   }
+  &__circle{
+    border-radius: 50%;
+  }
   &__dark {
     background: var(--dark);
     color: var(--light);

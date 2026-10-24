@@ -68,8 +68,7 @@
 </template>
 <script setup>
 import { ref } from "vue";
-import AppIcon from "@/components/atoms/AppIcons.vue";
-import { IMG, store, currentStyle, t } from "@/composables/useInhabiStore";
+import { IMG, store} from "@/composables/useInhabiStore";
 const props = defineProps({
   image: {
     type: String,
@@ -105,7 +104,6 @@ const props = defineProps({
   },
 });
 console.log(props.hotspots);
-const viewList = ref(false);
 </script>
 <style scoped lang="scss">
 .card {
@@ -264,94 +262,6 @@ const viewList = ref(false);
       justify-content: flex-end;
       padding: 0.25rem 1rem 1rem;
       margin: auto 0 0 0;
-    }
-  }
-
-  &__list {
-    position: absolute;
-    top: 0;
-    left: 100%;
-    z-index: 2;
-    width: 100%;
-    height: 100%;
-    padding-bottom: 3rem;
-    overflow: hidden;
-    background: var(--dark);
-    transition: left 0.2s ease-in-out;
-
-    &.active {
-      left: 0;
-    }
-
-    &_title {
-      display: flex;
-      gap: 1rem;
-      align-items: center;
-      padding: 0.5rem 1rem;
-      background: var(--card-accent);
-      color: var(--dark-hover);
-      font-family: var(--font-cursive);
-      font-size: 2rem;
-      font-style: italic;
-      font-weight: 700;
-    }
-
-    &_items {
-      display: flex;
-      flex: 1;
-      flex-direction: column;
-      height: 100%;
-      margin: 0;
-      overflow-y: auto;
-
-      &--item {
-        position: relative;
-        width: 100%;
-        min-height: 6rem;
-        padding: 0.5rem 1rem 0.5rem 5rem;
-        margin: 0;
-        overflow: hidden;
-        border-bottom: 1px solid var(--dark-hover);
-        list-style: none;
-
-        &-number {
-          position: absolute;
-          top: 50%;
-          left: 0.5rem;
-          z-index: -1;
-          display: flex;
-          width: 6rem;
-          height: 100%;
-          justify-content: center;
-          color: var(--card-accent);
-          font-family: var(--font-cursive);
-          font-size: 7rem;
-          font-style: italic;
-          line-height: 0;
-          opacity: 0.25;
-        }
-
-        &:nth-child(odd) [class*="-number"] {
-          color: var(--card-accent);
-        }
-
-        &-title {
-          margin: 0;
-          padding: 0;
-          color: var(--card-accent);
-          font-family: var(--font-cursive);
-          font-size: 1.25rem;
-          font-weight: 900;
-        }
-
-        &-description {
-          display: block;
-          margin-top: 0.25rem;
-          color: var(--light);
-          font-family: var(--font-classic);
-          font-size: 1rem;
-        }
-      }
     }
   }
 }
