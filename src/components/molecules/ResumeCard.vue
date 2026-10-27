@@ -1,6 +1,10 @@
 <template>
   <div class="resume">
     <div class="resume__head">
+      <LogoComponent
+        class="resume__head_logo"
+        icon
+        text />
       <div class="resume__head_title">Cotización - Resumen</div>
       <div class="resume__head_actions">
         <div
@@ -100,6 +104,7 @@
 import { ref, computed } from 'vue'
 import { IMG } from '@/composables/useInhabiStore'
 import AppIcons from '@/components/atoms/AppIcons.vue'
+import LogoComponent from '@/components/LogoComponent.vue'
 
 const props = defineProps({
   data: {
@@ -177,11 +182,11 @@ const show = defineModel('show', { type: Boolean, default: false })
 .resume {
   $head: 4rem;
   position: fixed;
-  top: $head;
+  top: 0;
   left: 0;
   z-index: 100;
   width: 100%;
-  height: calc(100dvh - $head);
+  height: calc(100dvh);
   background: var(--dark);
   display: flex;
   flex-direction: column;
@@ -197,6 +202,12 @@ const show = defineModel('show', { type: Boolean, default: false })
     font-weight: 900;
     flex-shrink: 0;
     height: 3.5rem;
+    &_logo {
+      height: 1.1rem;
+      :deep(*){
+        fill:var(--dark-hover);
+      }
+    }
   }
 
   &__content {
