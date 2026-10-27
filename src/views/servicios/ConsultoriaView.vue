@@ -2,10 +2,10 @@
 import CleanLayout from '@/layouts/CleanLayout.vue'
 </script>
 <template>
-  <CleanLayout>
+  <CleanLayout badge="Consultor">
     <template #content>
-      <h1>Este es el contenido del layout</h1>
+      <h1></h1>
     </template>
-    <template #contact> ESte es el contenido del contactF</template>
+    <template #contact> </template>
   </CleanLayout>
 </template>
