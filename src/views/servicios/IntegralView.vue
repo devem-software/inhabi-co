@@ -1,5 +1,5 @@
 <script setup>
-import CleanLayout from "@/layouts/CleanLayout.vue";
+import CleanLayout from '@/layouts/CleanLayout.vue'
 </script>
 <template>
   <CleanLayout badge="integral">

@@ -1,61 +1,60 @@
 <template>
-  <div :class="['card', selected ? 'selected' : '']">
-    <div class="card__presentation">
-      <div class="card__presentation_image">
+  <div :class="['combo', customClass, selected ? 'selected' : '']">
+    <div class="combo__presentation">
+      <div class="combo__presentation_image">
         <img :src="IMG(`combos/${image}`)" />
       </div>
-      <div class="card__presentation_description">
-        <div :class="['card__presentation_description--title', selected ? 'select' : '']">
+      <div class="combo__presentation_description">
+        <div :class="['combo__presentation_description--title', selected ? 'select' : '']">
+          <AppIcons
+          class="combo__presentation_description--title-icon"
+            icon="combos"
+            :combo="title" />
           {{ title }}
         </div>
-        <div class="card__presentation_description--keywords">
+        <div class="combo__presentation_description--keywords">
           <div
-            class="card__presentation_description--keywords-keyword"
+            class="combo__presentation_description--keywords-keyword"
             v-for="(k, i) in keywords"
-            :key="i"
-          >
+            :key="i">
             {{ k }}
           </div>
         </div>
-        <div class="card__presentation_description--content">
+        <div class="combo__presentation_description--content">
           {{ description }}
         </div>
       </div>
-      <div class="card__presentation_actions">
+      <div class="combo__presentation_actions">
         <div
           @click="viewList = true"
-          class="card__presentation_actions--action btn btn__small btn__outline btn__outline_light"
-        >
+          class="combo__presentation_actions--action btn btn__small btn__outline btn__outline_light">
           ver detalles
         </div>
         <div
           v-for="(act, i) in actions"
           :key="i"
           @click.prevent="act.action ? act.action() : null"
-          :class="[
-            'card__presentation_actions--action',
-            'btn',
-            'btn__small',
-            'btn__outline',
-            'btn__outline_light',
-            selected ? 'accent' : '',
-          ]"
-        >
+          :class="['combo__presentation_actions--action', 'btn', 'btn__small', 'btn__outline', 'btn__outline_light', selected ? 'accent' : '']">
           {{ act.label }}
         </div>
       </div>
     </div>
-    <div :class="['card__list', viewList ? 'active' : '']" @click="viewList = false">
-      <div class="card__list_title">
+    <div
+      :class="['combo__list', viewList ? 'active' : '']"
+      @click="viewList = false">
+      <div class="combo__list_title">
         {{ listTitle }}
       </div>
-      <div class="card__list_items">
-        <div class="card__list_items--item" v-for="(it, idx) in items" :key="idx">
-          <span class="card__list_items--item-number"> {{ 1 + idx }}</span>
-          <p class="card__list_items--item-title">
+      <div class="combo__list_items">
+        <div
+          class="combo__list_items--item"
+          v-for="(it, idx) in items"
+          :key="idx">
+          <span class="combo__list_items--item-number"> {{ 1 + idx }}</span>
+          <p class="combo__list_items--item-title">
             {{ it.item }}
           </p>
-          <span class="card__list_items--item-description">
+          <span class="combo__list_items--item-description">
             {{ it.description }}
           </span>
         </div>
@@ -64,8 +63,9 @@
   </div>
 </template>
 <script setup>
-import { ref } from "vue";
-import { IMG } from "@/composables/useInhabiStore";
+import { ref } from 'vue'
+import { IMG } from '@/composables/useInhabiStore'
+import AppIcons from '@/components/atoms/AppIcons.vue'
 defineProps({
   image: {
     type: String,
@@ -85,7 +85,7 @@ defineProps({
   },
   listTitle: {
     type: String,
-    default: "",
+    default: '',
   },
   items: {
     type: Array,
@@ -107,38 +107,44 @@ defineProps({
     type: Boolean,
     default: false,
   },
-});
-const viewList = ref(false);
+  customClass: {
+    type: String,
+    default: null,
+  },
+})
+const viewList = ref(false)
 </script>
 <style scoped lang="scss">
-.card {
+.combo {
   /* Tokens/Variables locales para facilitar overrides */
-  --card-border: var(--ink-muted);
-  --card-bg: var(--dark-soft);
-  --card-accent: var(--light-accent);
-  --card-img-bg: linear-gradient(var(--light), var(--dark-soft));
+  --combo-border: var(--ink-muted);
+  --combo-bg: var(--dark-soft);
+  --combo-accent: var(--light-accent);
+  --combo-img-bg: linear-gradient(var(--light), var(--dark-soft));
 
   position: relative;
-  max-width: 30%;
+  max-width: 30rem;
+  width: 100%;
   overflow: hidden;
-  border: 1px solid var(--card-border);
+  border: 1px solid var(--combo-border);
   border-radius: 1rem;
-  background: var(--card-bg);
+  background: var(--combo-bg);
   color: white;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  display:flex;
-  flex-direction:column;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
 
   &:hover {
-    border-color: var(--card-accent);
+    border-color: var(--combo-accent);
   }
 
-  /* Estado seleccionado: redefinimos las variables para no sobrescribir regla por regla */
   &.selected {
-    --card-border: var(--accent);
-    --card-bg: color-mix(in srgb, var(--accent) var(--accent-tint), var(--dark));
-    --card-accent: var(--accent);
-    --card-img-bg: linear-gradient(
+    --combo-border: var(--accent);
+    --combo-bg: color-mix(in srgb, var(--accent) var(--accent-tint), var(--dark));
+    --combo-accent: var(--accent);
+    --combo-img-bg: linear-gradient(
       color-mix(in srgb, var(--accent) var(--accent-tint), var(--light)),
       color-mix(in srgb, var(--accent) var(--accent-tint), var(--dark))
     );
@@ -147,22 +153,22 @@ const viewList = ref(false);
   }
 
   &__presentation {
-    display:flex;
-    flex-direction:column;
-    height:100%;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
     &_image {
       position: relative;
       aspect-ratio: 5 / 3;
       overflow: hidden;
-      border-bottom: 1px solid var(--card-border);
-      background: var(--card-img-bg);
+      border-bottom: 1px solid var(--combo-border);
+      background: var(--combo-img-bg);
 
       img {
         position: absolute;
         inset: 0;
         width: 100%;
         height: 100%;
-        padding: 1rem;
+        padding: 0.5rem;
         object-fit: contain;
       }
     }
@@ -172,11 +178,16 @@ const viewList = ref(false);
       &--title {
         margin-bottom: 0.5rem;
         padding: 0.5rem 1rem;
-        border-bottom: 1px solid var(--card-border);
-        color: var(--card-accent);
+        border-bottom: 1px solid var(--combo-border);
+        color: var(--combo-accent);
         font-family: var(--font-cursive);
         font-size: 2.5rem;
         text-transform: uppercase;
+        &-icon{
+          :deep(path) {
+            fill:var(--combo-accent);
+          }
+        }
       }
 
       &--keywords {
@@ -193,10 +204,10 @@ const viewList = ref(false);
           text-transform: uppercase;
 
           &:not(:last-child)::after {
-            content: "•";
+            content: '•';
             display: inline-block;
             margin-left: 0.5rem;
-            color: var(--card-accent);
+            color: var(--combo-accent);
           }
         }
       }
@@ -213,7 +224,7 @@ const viewList = ref(false);
       align-items: center;
       justify-content: flex-end;
       padding: 0.25rem 1rem 1rem;
-      margin:auto 0 0 0;
+      margin: auto 0 0 0;
     }
   }
 
@@ -238,7 +249,7 @@ const viewList = ref(false);
       gap: 1rem;
       align-items: center;
       padding: 0.5rem 1rem;
-      background: var(--card-accent);
+      background: var(--combo-accent);
       color: var(--dark-hover);
       font-family: var(--font-cursive);
       font-size: 2rem;
@@ -273,22 +284,21 @@ const viewList = ref(false);
           width: 6rem;
           height: 100%;
           justify-content: center;
-          color: var(--card-accent);
+          color: var(--combo-accent);
           font-family: var(--font-cursive);
           font-size: 7rem;
           font-style: italic;
           line-height: 0;
           opacity: 0.15;
         }
-        &:nth-child(even) [class$="number"] {
+        &:nth-child(even) [class$='number'] {
           color: var(--ink-accent);
         }
-
 
         &-title {
           margin: 0;
           padding: 0;
-          color: var(--card-accent);
+          color: var(--combo-accent);
           font-family: var(--font-cursive);
           font-size: 1.25rem;
           font-weight: 900;

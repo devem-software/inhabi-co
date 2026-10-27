@@ -5,15 +5,17 @@
       :key="i"
       :href="`https://www.${n.social}/${n.user}`"
       target="_blank"
-      class="network__item"
-    >
-      <SocialIcons :social="n.icon" :size="32" fill="var(--ink-soft-accent)" />
+      class="network__item">
+      <SocialIcons
+        :social="n.icon"
+        :size="32"
+        fill="var(--ink-soft-accent)" />
     </a>
   </div>
 </template>
 <script setup>
-import { NETWORK } from "@/composables/useInhabiStore";
-import SocialIcons from "./atoms/SocialIcons.vue";
+import { NETWORK } from '@/composables/useInhabiStore'
+import SocialIcons from './atoms/SocialIcons.vue'
 </script>
 <style scoped lang="scss">
 .network {

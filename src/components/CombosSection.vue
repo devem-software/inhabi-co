@@ -20,9 +20,14 @@ const items = computed(() =>
 </script>
 
 <template>
-  <section id="combos" data-screen-label="01 Combos" class="sec">
+  <section
+    id="combos"
+    data-screen-label="01 Combos"
+    class="sec">
     <div class="wrap">
-      <div v-reveal class="head">
+      <div
+        v-reveal
+        class="head">
         <div class="head-left">
           <div class="eyebrow">01 — {{ t.combos.eyebrow }}</div>
           <h2 class="title">{{ t.combos.title }}</h2>
@@ -36,10 +41,11 @@ const items = computed(() =>
           :key="c.id"
           class="card"
           :class="{ active: c.active }"
-          @click="c.pick"
-        >
+          @click="c.pick">
           <div class="card-media">
-            <img :src="c.img" alt="" />
+            <img
+              :src="c.img"
+              alt="" />
           </div>
           <div class="card-body">
             <div class="card-head">

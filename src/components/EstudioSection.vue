@@ -3,8 +3,13 @@ import { t } from '@/composables/useInhabiStore'
 </script>
 
 <template>
-  <section id="estudio" data-screen-label="Estudio" class="section light">
-    <div v-reveal class="wrap">
+  <section
+    id="estudio"
+    data-screen-label="Estudio"
+    class="section light">
+    <div
+      v-reveal
+      class="wrap">
       <div class="col-text">
         <div class="eyebrow">{{ t.estudio.eyebrow }}</div>
         <h2 class="title">{{ t.estudio.title }}</h2>
@@ -13,7 +18,10 @@ import { t } from '@/composables/useInhabiStore'
       </div>
 
       <div class="photo">
-        <img v-parallax="-0.1" src="@/img/r02-equipo.png" alt="Equipo Inhabi en obra" />
+        <img
+          v-parallax="-0.1"
+          src="@/img/r02-equipo.png"
+          alt="Equipo Inhabi en obra" />
       </div>
     </div>
   </section>

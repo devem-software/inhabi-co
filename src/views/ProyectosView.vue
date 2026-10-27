@@ -1,86 +1,84 @@
 <script setup>
-import { computed } from "vue";
-import { useRoute } from "vue-router";
-import { t, currentProyectos } from "@/composables/useInhabiStore.js";
-import { useInhabiMetrics } from "@/composables/useInhabiMetrics";
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+import { t, currentProyectos } from '@/composables/useInhabiStore.js'
+import { useInhabiMetrics } from '@/composables/useInhabiMetrics'
 
-import CleanLayout from "@/layouts/CleanLayout.vue";
-import AppNavClean from "@/components/AppNavClean.vue";
-import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
-import HeroCard from "@/components/HeroCard.vue";
-import ContactButton from "@/components/atoms/ContactButton.vue";
-import AppMetrics from "@/components/AppMetrics.vue";
-import { useUtilSlug } from "@/composables/useInhabiUtils";
+import CleanLayout from '@/layouts/CleanLayout.vue'
+import AppBreadcrumbs from '@/components/AppBreadcrumbs.vue'
+import HeroCard from '@/components/HeroCard.vue'
+import ContactButton from '@/components/atoms/ContactButton.vue'
+import AppMetrics from '@/components/AppMetrics.vue'
+import { useUtilSlug } from '@/composables/useInhabiUtils'
 
-const route = useRoute();
+const route = useRoute()
 // Si la ruta es solo /proyectos, categoriaActual será una cadena vacía ""
-const categoriaActual = computed(() => route.params.categoria || "");
+const categoriaActual = computed(() => route.params.categoria || '')
 
-const showBreadcrumbs = computed(() => route.name !== "home");
+const showBreadcrumbs = computed(() => route.name !== 'home')
 
-const data = currentProyectos();
+const data = currentProyectos()
 
 // Extraer categorías únicas de forma dinámica desde los datos
-const categoriasDisponibles = computed(() => [...new Set(data.value.proyectos.map((p) => p.tipo))]);
+const categoriasDisponibles = computed(() => [...new Set(data.value.proyectos.map((p) => p.tipo))])
 
 // Filtrar proyectos según si hay una categoría seleccionada en la URL o no
 const proyectosFiltrados = computed(() => {
   if (!categoriaActual.value) {
-    return data.value.proyectos; // Si estamos en /proyectos, muestra todos
+    return data.value.proyectos // Si estamos en /proyectos, muestra todos
   }
-  return data.value.proyectos.filter(
-    (p) => p.tipo.toLowerCase() === categoriaActual.value.toLowerCase(),
-  );
-});
+  return data.value.proyectos.filter((p) => p.tipo.toLowerCase() === categoriaActual.value.toLowerCase())
+})
 
-const {
-  experiencia,
-  cantidadProyectos,
-  metrosPorCategoria,
-  metrosTotales,
-  ciudades,
-  cantidadCiudades,
-  stats,
-} = useInhabiMetrics(data);
+const { experiencia, cantidadProyectos, metrosPorCategoria, metrosTotales, ciudades, cantidadCiudades, stats } = useInhabiMetrics(data)
 
 const values = computed(() => [
   `+${experiencia.value} años`,
   `${metrosTotales.value.toLocaleString()} <span style="color:var(--ink-soft-accent); font-size:.75em">m<sup>2</sup></span>`,
   cantidadProyectos.value,
   cantidadCiudades.value,
-]);
+])
 
-const labels = ["Cumpliendo", "Intervenidos", "Proyectos", "Ciudades"];
+const labels = ['Cumpliendo', 'Intervenidos', 'Proyectos', 'Ciudades']
 
 // SEO para HOME
-import { usePageSeo } from "@/composables/usePageSeo.js";
+import { usePageSeo } from '@/composables/usePageSeo.js'
 
 usePageSeo({
-  title: "Inhabi - Proyectos",
+  title: 'Inhabi - Proyectos',
   description:
-    "Nuestros clientes confirman nuestra calidad, revisa cada uno de nuestrso trabajos para que veas con tus ojos los sueños cumplidos de los que confiaron en nosotros",
-  image: "inhabi-proyectos.jpg",
-}); // ← toma title/description/image de route.meta
+    'Nuestros clientes confirman nuestra calidad, revisa cada uno de nuestrso trabajos para que veas con tus ojos los sueños cumplidos de los que confiaron en nosotros',
+  image: 'inhabi-proyectos.jpg',
+}) // ← toma title/description/image de route.meta
 </script>
 
 <template>
   <CleanLayout badge="proyectos">
     <template #eyebrow>{{ t.nav.proyectos }}</template>
     <template #title>Arquitectura que genera valor.</template>
-    <template #breadcrumbs> <AppBreadcrumbs v-if="showBreadcrumbs" class="breads" /></template>
+    <template #breadcrumbs>
+      <AppBreadcrumbs
+        v-if="showBreadcrumbs"
+        class="breads" />
+    </template>
     <template #content>
-      <AppMetrics class="section__metrics" :values="values" :labels="labels" />
+      <AppMetrics
+        class="section__metrics"
+        :values="values"
+        :labels="labels" />
       <div class="filter-bar">
-        <router-link to="/proyectos" class="btn btn__small" :class="{ active: !categoriaActual }">
+        <router-link
+          to="/proyectos"
+          class="btn btn__small"
+          :class="{ active: !categoriaActual }">
           Todos
         </router-link>
         <router-link
           v-for="cat in categoriasDisponibles"
           :key="cat"
           :to="`/proyectos/${cat.toLowerCase()}`"
-          class="btn btn__small btn__outline "
-          :class="{ btn__outline_light: categoriaActual.toLowerCase() === cat.toLowerCase() }"
-        >
+          class="btn btn__small btn__outline"
+          :class="{ btn__outline_light: categoriaActual.toLowerCase() === cat.toLowerCase() }">
           {{ cat }}
         </router-link>
       </div>
@@ -93,14 +91,17 @@ usePageSeo({
           :title="p.titulo"
           :link="`/proyectos/${p.tipo.toLowerCase()}/${useUtilSlug(p.titulo)}`"
           labelLink="VER PROYECTO"
-          :tag="p.tipo"
-        />
+          :tag="p.tipo" />
       </div>
-      <div v-if="proyectosFiltrados.length === 0" class="empty-state">
+      <div
+        v-if="proyectosFiltrados.length === 0"
+        class="empty-state">
         <p>No hay proyectos disponibles en esta categoría actualmente.</p>
       </div>
     </template>
-    <template #contact> <ContactButton :message="encodeURIComponent(t.hola)" /></template>
+    <template #contact>
+      <ContactButton :message="encodeURIComponent(t.hola)" />
+    </template>
   </CleanLayout>
 </template>
 
@@ -122,9 +123,7 @@ usePageSeo({
 .card-project {
   transition: all 0.3s ease;
   max-width: 30rem;
-  min-width:15rem;
+  min-width: 15rem;
   flex: 0 1 40rem;
 }
-
-
 </style>

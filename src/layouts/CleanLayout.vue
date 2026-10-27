@@ -1,6 +1,8 @@
 <template>
   <div class="view--clean">
-    <AppNavClean cotizar :badge="badge" />
+    <AppNavClean
+      :cotizar="cotizar"
+      :badge="badge" />
     <main :class="['section', $slots.contact ? 'contact' : '']">
       <header class="section__head">
         <span class="section__head-eyebrow">
@@ -11,7 +13,9 @@
         </h1>
       </header>
 
-      <nav v-if="$slots.breadcrumbs" class="section__breadcrumbs">
+      <nav
+        v-if="$slots.breadcrumbs"
+        class="section__breadcrumbs">
         <slot name="breadcrumbs" />
       </nav>
 
@@ -19,7 +23,9 @@
         <slot name="content" />
       </section>
 
-      <footer v-if="$slots.contact" class="section__contact">
+      <footer
+        v-if="$slots.contact"
+        class="section__contact">
         <slot name="contact" />
       </footer>
     </main>
@@ -27,13 +33,17 @@
 </template>
 
 <script setup>
-import AppNavClean from "@/components/AppNavClean.vue";
-const props = defineProps({
+import AppNavClean from '@/components/AppNavClean.vue'
+defineProps({
   badge: {
     type: String,
     default: null,
   },
-});
+  cotizar: {
+    type: Boolean,
+    default: true,
+  },
+})
 </script>
 
 <style scoped lang="scss">
@@ -91,7 +101,7 @@ const props = defineProps({
     z-index: 60;
   }
 }
-  .contact {
-    padding-bottom: 5rem;
-  }
+.contact {
+  padding-bottom: 5rem;
+}
 </style>

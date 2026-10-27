@@ -1,18 +1,29 @@
 <template>
-  <div :class="['card', count !== 0 ? 'active' : '']">
-    <div class="card__title">
-      <AppIcon :icon="label" class="card__title_icon" :size="sizeIcon" />
-      <div class="card__title_label">{{ label }}</div>
-      <div class="card__title_count">{{ count }}</div>
+  <div :class="['ambient', customClass, count !== 0 ? 'active' : '']">
+    <div class="ambient__title">
+      <AppIcon
+        :icon="label"
+        class="ambient__title_icon"
+        :size="sizeIcon" />
+      <div class="ambient__title_label">{{ label }}</div>
+      <div class="ambient__title_count">{{ count }}</div>
     </div>
-    <div class="card__actions">
-      <AppIcon icon="plus" @click="increment" :size="sizeIcon" class="card__actions_action" />
-      <AppIcon icon="minus" @click="decrement" :size="sizeIcon" class="card__actions_action" />
+    <div class="ambient__actions">
+      <AppIcon
+        icon="plus"
+        @click="increment"
+        :size="sizeIcon"
+        class="ambient__actions_action" />
+      <AppIcon
+        icon="minus"
+        @click="decrement"
+        :size="sizeIcon"
+        class="ambient__actions_action" />
     </div>
   </div>
 </template>
 <script setup>
-import AppIcon from "@/components/atoms/AppIcons.vue";
+import AppIcon from '@/components/atoms/AppIcons.vue'
 
 defineProps({
   label: { type: String, default: null },
@@ -20,20 +31,21 @@ defineProps({
     type: Number,
     default: 18,
   },
-});
+  customClass: { type: String, default: null },
+})
 
-const count = defineModel("count", { type: Number, default: 0 });
+const count = defineModel('count', { type: Number, default: 0 })
 
-const increment = () => (count.value < 10 ? count.value++ : 10);
-const decrement = () => (count.value > 0 ? count.value-- : 0);
+const increment = () => (count.value < 10 ? count.value++ : 10)
+const decrement = () => (count.value > 0 ? count.value-- : 0)
 </script>
 
-<style lang="scss" scoped>
-.card {
+<style scoped lang="scss">
+.ambient {
   --color-text: var(--ink-muted);
-  &.active{
-    --color-text:var(--accent);
-    --box-shadow: 0  0 0.5rem 0 var(--accent);
+  &.active {
+    --color-text: var(--accent);
+    --box-shadow: 0 0 0.5rem 0 var(--accent);
   }
   display: flex;
   flex-direction: row;

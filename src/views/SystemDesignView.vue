@@ -6,13 +6,16 @@
       <h1>Inhabi</h1>
       <p class="ds-brand-sub">Design System v1.0</p>
       <nav class="ds-nav">
+        <!-- prettier-ignore -->
         <a
           v-for="item in navItems"
           :key="item.id"
           :href="`#${item.id}`"
-          :class="{ 'is-active': activeSection === item.id }"
-        >
-          <span>{{ item.num }}</span> {{ item.label }}
+          :class="{ 'is-active': activeSection === item.id }">
+          <span>
+            {{ item.num }}
+          </span>
+          {{ item.label }}
         </a>
       </nav>
     </aside>
@@ -20,14 +23,14 @@
     <!-- ================= MAIN ================= -->
     <main class="ds-main">
       <!-- HERO -->
-      <header id="intro" class="ds-hero">
+      <header
+        id="intro"
+        class="ds-hero">
         <p class="ds-section__eyebrow">00 · Introducción</p>
         <h1>Design System<br /><em style="color: var(--sage)">Inhabi</em></h1>
         <p>
-          Sistema de diseño normalizado a partir del sitio original. Consolida colores, tipografía,
-          botones, tarjetas, formularios y componentes reutilizables en tokens CSS y clases
-          utilitarias. Todas las clases llevan el prefijo del sistema y funcionan tanto en
-          superficies oscuras como claras.
+          Sistema de diseño normalizado a partir del sitio original. Consolida colores, tipografía, botones, tarjetas, formularios y componentes reutilizables
+          en tokens CSS y clases utilitarias. Todas las clases llevan el prefijo del sistema y funcionan tanto en superficies oscuras como claras.
         </p>
         <div class="flex gap-12 wrap mt-48">
           <span class="badge badge--sage">CSS Tokens</span>
@@ -38,13 +41,12 @@
       </header>
 
       <!-- TOKENS -->
-      <section id="tokens" class="ds-section">
+      <section
+        id="tokens"
+        class="ds-section">
         <p class="ds-section__eyebrow">01 · Fundación</p>
         <h2>Tokens de diseño</h2>
-        <p>
-          Variables globales que alimentan todos los componentes. Cámbialas y todo el sistema se
-          adapta automáticamente.
-        </p>
+        <p>Variables globales que alimentan todos los componentes. Cámbialas y todo el sistema se adapta automáticamente.</p>
 
         <div class="ds-sub">
           <h3>Espaciado fluido</h3>
@@ -69,13 +71,12 @@
       </section>
 
       <!-- COLORES -->
-      <section id="colores" class="ds-section">
+      <section
+        id="colores"
+        class="ds-section">
         <p class="ds-section__eyebrow">02 · Fundación</p>
         <h2>Paleta de colores</h2>
-        <p>
-          Dos superficies base (tinta y crema), un acento verde salvia y escalas de texto/borde
-          derivadas.
-        </p>
+        <p>Dos superficies base (tinta y crema), un acento verde salvia y escalas de texto/borde derivadas.</p>
 
         <div class="ds-sub">
           <h3>Marca</h3>
@@ -90,17 +91,19 @@
               :aria-label="`Copiar ${c.hex}`"
               @click="copyColor(c.hex, c.token)"
               @keydown.enter.prevent="copyColor(c.hex, c.token)"
-              @keydown.space.prevent="copyColor(c.hex, c.token)"
-            >
+              @keydown.space.prevent="copyColor(c.hex, c.token)">
               <div
                 class="swatch__color"
                 :style="{
                   background: c.hex,
                   borderBottom: c.token === '--ink' ? '1px solid rgba(243,240,233,.1)' : 'none',
-                }"
-              >
+                }">
                 <transition name="fade">
-                  <span v-if="copiedToken === c.token" class="swatch__feedback">✓ Copiado</span>
+                  <span
+                    v-if="copiedToken === c.token"
+                    class="swatch__feedback"
+                    >✓ Copiado</span
+                  >
                 </transition>
               </div>
               <div class="swatch__meta">
@@ -125,17 +128,19 @@
               :aria-label="`Copiar ${c.hex}`"
               @click="copyColor(c.hex, c.token)"
               @keydown.enter.prevent="copyColor(c.hex, c.token)"
-              @keydown.space.prevent="copyColor(c.hex, c.token)"
-            >
+              @keydown.space.prevent="copyColor(c.hex, c.token)">
               <div
                 class="swatch__color"
                 :style="{
                   background: c.hex,
                   borderBottom: c.token === '--ink' ? '1px solid rgba(243,240,233,.1)' : 'none',
-                }"
-              >
+                }">
                 <transition name="fade">
-                  <span v-if="copiedToken === c.token" class="swatch__feedback">✓ Copiado</span>
+                  <span
+                    v-if="copiedToken === c.token"
+                    class="swatch__feedback"
+                    >✓ Copiado</span
+                  >
                 </transition>
               </div>
               <div class="swatch__meta">
@@ -160,17 +165,19 @@
               :aria-label="`Copiar ${c.hex}`"
               @click="copyColor(c.hex, c.token)"
               @keydown.enter.prevent="copyColor(c.hex, c.token)"
-              @keydown.space.prevent="copyColor(c.hex, c.token)"
-            >
+              @keydown.space.prevent="copyColor(c.hex, c.token)">
               <div
                 class="swatch__color"
                 :style="{
                   background: c.hex,
                   borderBottom: c.token === '--ink' ? '1px solid rgba(243,240,233,.1)' : 'none',
-                }"
-              >
+                }">
                 <transition name="fade">
-                  <span v-if="copiedToken === c.token" class="swatch__feedback">✓ Copiado</span>
+                  <span
+                    v-if="copiedToken === c.token"
+                    class="swatch__feedback"
+                    >✓ Copiado</span
+                  >
                 </transition>
               </div>
               <div class="swatch__meta">
@@ -193,7 +200,9 @@
               </tr>
             </thead>
             <tbody>
-              <tr v-for="b in borders" :key="b.token">
+              <tr
+                v-for="b in borders"
+                :key="b.token">
                 <td>
                   <code>{{ b.token }}</code>
                 </td>
@@ -206,12 +215,14 @@
       </section>
 
       <!-- TIPOGRAFÍA -->
-      <section id="tipografia" class="ds-section">
+      <section
+        id="tipografia"
+        class="ds-section">
         <p class="ds-section__eyebrow">03 · Fundación</p>
         <h2>Tipografía</h2>
         <p>
-          Tres familias con roles claros: <strong>Instrument Serif</strong> para titulares y cifras,
-          <strong>Manrope</strong> para cuerpo, <strong>IBM Plex Mono</strong>
+          Tres familias con roles claros: <strong>Instrument Serif</strong> para titulares y cifras, <strong>Manrope</strong> para cuerpo,
+          <strong>IBM Plex Mono</strong>
           para etiquetas y datos técnicos.
         </p>
 
@@ -247,10 +258,11 @@
             <p class="ds-demo__label">Cuerpo + Lead + Italic</p>
             <p class="t-lead">Diseñamos soluciones exclusivas, innovadoras y de alta calidad.</p>
             <p class="t-body mt-24">
-              Cada proyecto se cotiza según metraje, alcance, ubicación y acabados. Completa los
-              datos y te enviamos una propuesta a la medida.
+              Cada proyecto se cotiza según metraje, alcance, ubicación y acabados. Completa los datos y te enviamos una propuesta a la medida.
             </p>
-            <p class="t-italic" style="font-size: 22px; color: var(--sage); margin-top: 20px">
+            <p
+              class="t-italic"
+              style="font-size: 22px; color: var(--sage); margin-top: 20px">
               Si te identificas con la luz, la calidez y los espacios que recargan el espíritu…
             </p>
           </div>
@@ -258,7 +270,9 @@
           <div class="ds-demo ds-demo--dark">
             <p class="ds-demo__label">Eyebrow + Mono label</p>
             <p class="t-eyebrow">Arquitectura e interiorismo · Bogotá</p>
-            <p class="t-mono-label" style="color: var(--fg-soft); margin-top: 14px">
+            <p
+              class="t-mono-label"
+              style="color: var(--fg-soft); margin-top: 14px">
               WhatsApp · +57 322 727 6453
             </p>
           </div>
@@ -268,7 +282,9 @@
       </section>
 
       <!-- BOTONES -->
-      <section id="botones" class="ds-section">
+      <section
+        id="botones"
+        class="ds-section">
         <p class="ds-section__eyebrow">04 · Componente</p>
         <h2>Botones</h2>
         <p>
@@ -304,7 +320,9 @@
             <button class="btn-tab is-on">01 Natural</button>
             <button class="btn-tab">02 Minimal</button>
             <button class="btn-tab">03 Industrial</button>
-            <div class="lang-toggle" style="margin-left: 12px">
+            <div
+              class="lang-toggle"
+              style="margin-left: 12px">
               <button class="is-on">ES</button>
               <button>EN</button>
             </div>
@@ -321,7 +339,9 @@
       </section>
 
       <!-- BADGES -->
-      <section id="badges" class="ds-section">
+      <section
+        id="badges"
+        class="ds-section">
         <p class="ds-section__eyebrow">05 · Componente</p>
         <h2>Badges &amp; etiquetas</h2>
         <p>Pequeñas cápsulas informativas: categorías, estados, numeración de pasos.</p>
@@ -338,27 +358,26 @@
       </section>
 
       <!-- TARJETAS -->
-      <section id="tarjetas" class="ds-section">
+      <section
+        id="tarjetas"
+        class="ds-section">
         <p class="ds-section__eyebrow">06 · Componente</p>
         <h2>Tarjetas</h2>
-        <p>
-          Tres familias: combo (paquete con imagen), proyecto (link visual) y opción de
-          configurador.
-        </p>
+        <p>Tres familias: combo (paquete con imagen), proyecto (link visual) y opción de configurador.</p>
 
         <div class="ds-sub">
           <h3>Tarjeta Combo</h3>
           <div class="ds-demo ds-demo--dark">
             <div
               class="grid-auto"
-              style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr))"
-            >
+              style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr))">
               <article class="card is-active">
-                <div class="card__media" style="aspect-ratio: 16/10">
+                <div
+                  class="card__media"
+                  style="aspect-ratio: 16/10">
                   <img
                     src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80"
-                    alt=""
-                  />
+                    alt="" />
                 </div>
                 <div class="card__body">
                   <div class="card__head">
@@ -366,20 +385,18 @@
                     <span class="card__kicker">02</span>
                   </div>
                   <span class="card__kw">Práctico · Estructurado</span>
-                  <p class="card__desc">
-                    Mantiene el sello de diseño elevando la experiencia con mobiliario más amplio y
-                    mejor organización diaria.
-                  </p>
+                  <p class="card__desc">Mantiene el sello de diseño elevando la experiencia con mobiliario más amplio y mejor organización diaria.</p>
                   <span class="card__cta">Ver en el configurador →</span>
                 </div>
               </article>
 
               <article class="card">
-                <div class="card__media" style="aspect-ratio: 16/10">
+                <div
+                  class="card__media"
+                  style="aspect-ratio: 16/10">
                   <img
                     src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&q=80"
-                    alt=""
-                  />
+                    alt="" />
                 </div>
                 <div class="card__body">
                   <div class="card__head">
@@ -387,10 +404,7 @@
                     <span class="card__kicker">03</span>
                   </div>
                   <span class="card__kw">Sofisticación · Presencia</span>
-                  <p class="card__desc">
-                    La experiencia más completa: mobiliario de gran escala, áreas sociales
-                    integradas y almacenamiento superior.
-                  </p>
+                  <p class="card__desc">La experiencia más completa: mobiliario de gran escala, áreas sociales integradas y almacenamiento superior.</p>
                   <span class="card__cta">Ver en el configurador →</span>
                 </div>
               </article>
@@ -403,14 +417,14 @@
           <div class="ds-demo ds-demo--dark">
             <div
               class="grid-auto"
-              style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr))"
-            >
-              <a href="#" class="card-project">
+              style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr))">
+              <a
+                href="#"
+                class="card-project">
                 <div class="card__media">
                   <img
                     src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&q=80"
-                    alt=""
-                  />
+                    alt="" />
                 </div>
                 <div class="card-project__meta">
                   <span class="card-project__name">Prieto 208</span>
@@ -418,12 +432,13 @@
                 </div>
               </a>
 
-              <a href="#" class="card-project">
+              <a
+                href="#"
+                class="card-project">
                 <div class="card__media">
                   <img
                     src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80"
-                    alt=""
-                  />
+                    alt="" />
                 </div>
                 <div class="card-project__meta">
                   <span class="card-project__name">Serna &amp; Velasco</span>
@@ -436,29 +451,22 @@
 
         <div class="ds-sub">
           <h3>Opciones del configurador (sobre claro)</h3>
-          <div class="ds-demo ds-demo--light surface--light" style="display: grid; gap: 12px">
+          <div
+            class="ds-demo ds-demo--light surface--light"
+            style="display: grid; gap: 12px">
             <div style="max-width: 320px; display: grid; gap: 6px">
               <button class="opt is-on"><span>Balance</span><span class="opt__n">01</span></button>
               <button class="opt"><span>Vital</span><span class="opt__n">02</span></button>
               <button class="opt"><span>Integral</span><span class="opt__n">03</span></button>
             </div>
 
-            <div
-              style="
-                display: grid;
-                grid-template-columns: repeat(3, 1fr);
-                gap: 8px;
-                max-width: 360px;
-                margin-top: 20px;
-              "
-            >
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 360px; margin-top: 20px">
               <button class="opt-thumb is-on">
                 <div class="opt-thumb__img">
                   <img
                     src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=400&q=80"
                     alt=""
-                    style="width: 100%; height: 100%; object-fit: cover"
-                  />
+                    style="width: 100%; height: 100%; object-fit: cover" />
                 </div>
                 <span class="opt-thumb__label">Natural</span>
               </button>
@@ -468,8 +476,7 @@
                   <img
                     src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=400&q=80"
                     alt=""
-                    style="width: 100%; height: 100%; object-fit: cover"
-                  />
+                    style="width: 100%; height: 100%; object-fit: cover" />
                 </div>
                 <span class="opt-thumb__label">Minimal</span>
               </button>
@@ -479,8 +486,7 @@
                   <img
                     src="https://images.unsplash.com/photo-1556909212-d5b604d0c90d?w=400&q=80"
                     alt=""
-                    style="width: 100%; height: 100%; object-fit: cover"
-                  />
+                    style="width: 100%; height: 100%; object-fit: cover" />
                 </div>
                 <span class="opt-thumb__label">Industrial</span>
               </button>
@@ -492,44 +498,52 @@
       </section>
 
       <!-- FORMULARIOS -->
-      <section id="formularios" class="ds-section">
+      <section
+        id="formularios"
+        class="ds-section">
         <p class="ds-section__eyebrow">07 · Componente</p>
         <h2>Formularios</h2>
-        <p>
-          Inputs minimalistas con subrayado, chips de selección múltiple, rangos y botones de
-          día/hora. Todos heredan el tema de su contenedor.
-        </p>
+        <p>Inputs minimalistas con subrayado, chips de selección múltiple, rangos y botones de día/hora. Todos heredan el tema de su contenedor.</p>
 
         <div class="ds-sub">
           <h3>Campos (superficie clara)</h3>
           <div class="ds-demo ds-demo--light surface--light">
-            <div
-              style="
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-                gap: 20px;
-              "
-            >
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 20px">
               <label class="field">
                 <span class="field__label">Nombre</span>
-                <input class="input" type="text" placeholder="Tu nombre" />
+                <input
+                  class="input"
+                  type="text"
+                  placeholder="Tu nombre" />
               </label>
               <label class="field">
                 <span class="field__label">Teléfono</span>
-                <input class="input" type="tel" placeholder="+57 …" />
+                <input
+                  class="input"
+                  type="tel"
+                  placeholder="+57 …" />
               </label>
               <label class="field">
                 <span class="field__label">Email</span>
-                <input class="input" type="email" placeholder="tu@correo.com" />
+                <input
+                  class="input"
+                  type="email"
+                  placeholder="tu@correo.com" />
               </label>
               <label class="field">
                 <span class="field__label">Ciudad / barrio</span>
-                <input class="input" type="text" placeholder="Bogotá" />
+                <input
+                  class="input"
+                  type="text"
+                  placeholder="Bogotá" />
               </label>
             </div>
             <label class="field mt-24">
               <span class="field__label">Cuéntanos más</span>
-              <textarea class="textarea" rows="3" placeholder="Detalles del proyecto…"></textarea>
+              <textarea
+                class="textarea"
+                rows="3"
+                placeholder="Detalles del proyecto…"></textarea>
             </label>
           </div>
         </div>
@@ -548,7 +562,9 @@
 
         <div class="ds-sub">
           <h3>Range (área)</h3>
-          <div class="ds-demo ds-demo--light surface--light" style="display: grid; gap: 14px">
+          <div
+            class="ds-demo ds-demo--light surface--light"
+            style="display: grid; gap: 14px">
             <div class="flex between baseline">
               <span class="field__label">Área aproximada</span>
               <span style="font: 400 44px/1 var(--font-display)">{{ rangeValue }} m²</span>
@@ -559,28 +575,22 @@
               type="range"
               min="20"
               max="400"
-              step="5"
-            />
+              step="5" />
           </div>
         </div>
 
         <div class="ds-sub">
           <h3>Selector de día y hora</h3>
-          <div class="ds-demo ds-demo--light surface--light" style="display: grid; gap: 20px">
-            <div
-              style="
-                display: grid;
-                grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
-                gap: 6px;
-              "
-            >
+          <div
+            class="ds-demo ds-demo--light surface--light"
+            style="display: grid; gap: 20px">
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 6px">
               <button
                 v-for="d in demoDays"
                 :key="d.num"
                 class="day"
                 :class="{ 'is-on': selectedDay === d.num }"
-                @click="selectedDay = d.num"
-              >
+                @click="selectedDay = d.num">
                 <span class="day__wd">{{ d.wd }}</span>
                 <span class="day__num">{{ d.num }}</span>
                 <span class="day__mo">{{ d.mo }}</span>
@@ -593,8 +603,7 @@
                 :key="s"
                 class="btn-tab"
                 :class="{ 'is-on': selectedTime === s }"
-                @click="selectedTime = s"
-              >
+                @click="selectedTime = s">
                 {{ s }}
               </button>
             </div>
@@ -605,21 +614,23 @@
       </section>
 
       <!-- NAVEGACIÓN -->
-      <section id="navegacion" class="ds-section">
+      <section
+        id="navegacion"
+        class="ds-section">
         <p class="ds-section__eyebrow">08 · Componente</p>
         <h2>Navegación</h2>
-        <p>
-          Barra fija con fondo translúcido que aparece al hacer scroll. Los enlaces usan mono
-          uppercase para un aire editorial.
-        </p>
+        <p>Barra fija con fondo translúcido que aparece al hacer scroll. Los enlaces usan mono uppercase para un aire editorial.</p>
 
-        <div class="ds-demo ds-demo--dark" style="padding: 0; overflow: hidden">
+        <div
+          class="ds-demo ds-demo--dark"
+          style="padding: 0; overflow: hidden">
           <div style="position: relative; height: 90px">
-            <div class="nav is-scrolled" style="position: absolute">
+            <div
+              class="nav is-scrolled"
+              style="position: absolute">
               <a
                 href="#"
-                style="display: flex; align-items: center; font: 400 20px/1 var(--font-display)"
-              >
+                style="display: flex; align-items: center; font: 400 20px/1 var(--font-display)">
                 Inhabi
               </a>
               <div class="nav__links">
@@ -632,7 +643,11 @@
                   <button class="is-on">ES</button>
                   <button>EN</button>
                 </div>
-                <a href="#" class="btn btn--primary btn--sm">Agendar</a>
+                <a
+                  href="#"
+                  class="btn btn--primary btn--sm"
+                  >Agendar</a
+                >
               </div>
             </div>
           </div>
@@ -642,31 +657,27 @@
       </section>
 
       <!-- SECCIONES -->
-      <section id="secciones" class="ds-section">
+      <section
+        id="secciones"
+        class="ds-section">
         <p class="ds-section__eyebrow">09 · Layout</p>
         <h2>Secciones y contenedores</h2>
-        <p>
-          Cuatro combinaciones de fondo alternadas. El contenedor limita a 1400&nbsp;px; el gutter
-          es fluido.
-        </p>
+        <p>Cuatro combinaciones de fondo alternadas. El contenedor limita a 1400&nbsp;px; el gutter es fluido.</p>
 
         <div class="ds-sub">
           <h3>Fondos</h3>
-          <div
-            style="
-              display: grid;
-              grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-              gap: 12px;
-            "
-          >
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
             <div
               v-for="bg in sectionBackgrounds"
               :key="bg.cls"
               class="ds-demo"
               :class="bg.cls"
-              style="text-align: center; margin: 0"
-            >
-              <p class="ds-demo__label" style="margin: 0">{{ bg.label }}</p>
+              style="text-align: center; margin: 0">
+              <p
+                class="ds-demo__label"
+                style="margin: 0">
+                {{ bg.label }}
+              </p>
             </div>
           </div>
 
@@ -675,41 +686,38 @@
       </section>
 
       <!-- ESPECIALES -->
-      <section id="especiales" class="ds-section">
+      <section
+        id="especiales"
+        class="ds-section">
         <p class="ds-section__eyebrow">10 · Componente</p>
         <h2>Componentes especiales</h2>
-        <p>
-          Patrones recurrentes del sitio: botón flotante de WhatsApp, panel sticky de resumen,
-          callout de éxito y comparador antes/después.
-        </p>
+        <p>Patrones recurrentes del sitio: botón flotante de WhatsApp, panel sticky de resumen, callout de éxito y comparador antes/después.</p>
 
         <div class="ds-sub">
           <h3>Panel sticky de resumen</h3>
           <div
             class="ds-demo ds-demo--light surface--light"
-            style="
-              display: grid;
-              grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-              gap: 24px;
-              align-items: start;
-            "
-          >
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; align-items: start">
             <div style="display: grid; gap: 16px">
               <p class="t-body">
-                A la derecha verás el panel de resumen con imagen, lista de filas y botones de
-                acción. Sustituye la imagen por el render del configurador.
+                A la derecha verás el panel de resumen con imagen, lista de filas y botones de acción. Sustituye la imagen por el render del configurador.
               </p>
               <button class="btn btn--primary">Enviar solicitud</button>
             </div>
 
-            <div class="sticky-panel" style="position: relative; top: 0">
-              <span class="t-mono-sm" style="color: var(--sage)"> Resumen de tu solicitud </span>
+            <div
+              class="sticky-panel"
+              style="position: relative; top: 0">
+              <span
+                class="t-mono-sm"
+                style="color: var(--sage)">
+                Resumen de tu solicitud
+              </span>
               <div style="aspect-ratio: 16/10; overflow: hidden; background: #1b1a16">
                 <img
                   src="https://images.unsplash.com/photo-1556909212-d5b604d0c90d?w=600&q=80"
                   alt=""
-                  style="width: 100%; height: 100%; object-fit: cover"
-                />
+                  style="width: 100%; height: 100%; object-fit: cover" />
               </div>
               <div>
                 <div class="summary-row"><span>Inmueble</span><span>Apartamento</span></div>
@@ -726,11 +734,11 @@
         <div class="ds-sub">
           <h3>Callout de éxito</h3>
           <div class="ds-demo ds-demo--light surface--light">
-            <div class="callout-success" style="max-width: 420px">
+            <div
+              class="callout-success"
+              style="max-width: 420px">
               <strong>Recibimos tu solicitud.</strong>
-              <span style="font-size: 14px; line-height: 1.5">
-                Te contactaremos en menos de 24 horas hábiles para agendar la visita técnica.
-              </span>
+              <span style="font-size: 14px; line-height: 1.5"> Te contactaremos en menos de 24 horas hábiles para agendar la visita técnica. </span>
             </div>
           </div>
         </div>
@@ -746,15 +754,12 @@
 
         <div class="ds-sub">
           <h3>Botón flotante WhatsApp</h3>
-          <p style="color: var(--fg-soft); font-size: 14px">
-            En producción ocupa la esquina inferior derecha. Aquí lo mostramos inline.
-          </p>
+          <p style="color: var(--fg-soft); font-size: 14px">En producción ocupa la esquina inferior derecha. Aquí lo mostramos inline.</p>
           <div class="ds-demo ds-demo--dark">
             <a
               href="#"
               class="fab"
-              style="position: relative; right: auto; bottom: auto; display: inline-flex"
-            >
+              style="position: relative; right: auto; bottom: auto; display: inline-flex">
               WhatsApp
             </a>
           </div>
@@ -762,7 +767,9 @@
       </section>
 
       <!-- ANIMACIONES -->
-      <section id="animaciones" class="ds-section">
+      <section
+        id="animaciones"
+        class="ds-section">
         <p class="ds-section__eyebrow">11 · Movimiento</p>
         <h2>Animaciones</h2>
         <p>
@@ -774,19 +781,17 @@
           <h3>Clases utilitarias</h3>
           <div
             class="ds-demo ds-demo--dark"
-            style="
-              display: grid;
-              grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-              gap: 16px;
-            "
-          >
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px">
             <div
               v-for="anim in ['anim-in', 'anim-up', 'anim-up-slow']"
               :key="anim"
               :class="anim"
-              style="padding: 20px; background: var(--ink-soft); text-align: center"
-            >
-              <p class="t-mono-sm" style="color: var(--sage)">.{{ anim }}</p>
+              style="padding: 20px; background: var(--ink-soft); text-align: center">
+              <p
+                class="t-mono-sm"
+                style="color: var(--sage)">
+                .{{ anim }}
+              </p>
             </div>
           </div>
 
@@ -795,7 +800,9 @@
       </section>
 
       <!-- UTILIDADES -->
-      <section id="utilidades" class="ds-section">
+      <section
+        id="utilidades"
+        class="ds-section">
         <p class="ds-section__eyebrow">12 · Ayudas</p>
         <h2>Utilidades</h2>
         <p>Clases de una sola función para composición rápida.</p>
@@ -808,7 +815,9 @@
             </tr>
           </thead>
           <tbody>
-            <tr v-for="u in utilities" :key="u.cls">
+            <tr
+              v-for="u in utilities"
+              :key="u.cls">
               <td>
                 <code>{{ u.cls }}</code>
               </td>
@@ -828,19 +837,9 @@
         </div>
       </section>
 
-      <footer
-        style="padding: 64px 0 0; border-top: 1px solid var(--border-dark-1); text-align: center"
-      >
+      <footer style="padding: 64px 0 0; border-top: 1px solid var(--border-dark-1); text-align: center">
         <p class="t-eyebrow">Inhabi Design System · v1.0</p>
-        <p
-          style="
-            font: 400 11px/1.6 var(--font-mono);
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--fg-ghost);
-            margin-top: 12px;
-          "
-        >
+        <p style="font: 400 11px/1.6 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-ghost); margin-top: 12px">
           Arquitectura · Interiorismo · Remodelación
         </p>
       </footer>
@@ -1253,18 +1252,22 @@ usePageSeo({
   text-rendering: optimizeLegibility;
   min-height: 100vh;
 }
+
 .ds-layout a {
   color: inherit;
   text-decoration: none;
 }
+
 .ds-layout button {
   font: inherit;
   cursor: pointer;
 }
+
 .ds-layout img {
   max-width: 100%;
   display: block;
 }
+
 .ds-layout input,
 .ds-layout select,
 .ds-layout textarea {
@@ -1277,29 +1280,35 @@ usePageSeo({
   letter-spacing: -0.02em;
   margin: 0;
 }
+
 .t-h1 {
   font: 400 clamp(48px, 6vw, 120px)/0.95 var(--font-display);
   letter-spacing: -0.02em;
   margin: 0;
 }
+
 .t-h2 {
   font: 400 clamp(40px, 5.4vw, 88px)/0.95 var(--font-display);
   letter-spacing: -0.01em;
   margin: 0;
 }
+
 .t-h3 {
   font: 400 clamp(32px, 3.6vw, 56px)/1 var(--font-display);
   margin: 0;
 }
+
 .t-h4 {
   font: 400 clamp(24px, 2.4vw, 40px)/1.05 var(--font-display);
   margin: 0;
 }
+
 .t-italic {
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 400;
 }
+
 .t-num {
   font: 400 clamp(140px, 22vw, 340px)/0.78 var(--font-display);
   letter-spacing: -0.04em;
@@ -1311,12 +1320,14 @@ usePageSeo({
   color: var(--fg-muted);
   margin: 0;
 }
+
 .t-body-sm {
   font-size: 15px;
   line-height: 1.6;
   color: var(--fg-soft);
   margin: 0;
 }
+
 .t-lead {
   font-size: 18px;
   line-height: 1.6;
@@ -1331,14 +1342,17 @@ usePageSeo({
   color: var(--sage);
   margin: 0;
 }
+
 .t-mono {
   font: 400 13px/1 var(--font-mono);
 }
+
 .t-mono-sm {
   font: 500 10px/1.4 var(--font-mono);
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
+
 .t-mono-label {
   font: 500 11px/1 var(--font-mono);
   letter-spacing: 0.16em;
@@ -1349,12 +1363,15 @@ usePageSeo({
 .surface--light .t-lead {
   color: var(--ink-muted);
 }
+
 .surface--light .t-body-sm {
   color: var(--ink-soft-fg);
 }
+
 .surface--light .t-eyebrow {
   color: var(--ink-accent);
 }
+
 .surface--light .t-mono {
   color: var(--ink-muted);
 }
@@ -1386,14 +1403,17 @@ usePageSeo({
     border-color var(--t-base) var(--ease),
     transform var(--t-base) var(--ease);
 }
+
 .btn:hover {
   background: var(--btn-bg-h);
   color: var(--btn-fg-h);
   border-color: var(--btn-bd-h);
 }
+
 .btn:active {
   transform: translateY(1px);
 }
+
 .btn:focus-visible {
   outline: 2px solid var(--sage);
   outline-offset: 3px;
@@ -1405,17 +1425,20 @@ usePageSeo({
   --btn-bg-h: var(--sage);
   --btn-fg-h: var(--ink);
 }
+
 .btn--outline {
   --btn-bd: var(--border-dark-4);
   --btn-bg-h: rgba(243, 240, 233, 0.08);
   --btn-fg-h: var(--fg);
   --btn-bd-h: var(--cream);
 }
+
 .btn--ghost {
   --btn-fg: var(--fg-muted);
   --btn-bg-h: rgba(243, 240, 233, 0.08);
   --btn-fg-h: var(--fg);
 }
+
 .btn--sage {
   --btn-bg: var(--sage);
   --btn-fg: var(--ink);
@@ -1427,10 +1450,12 @@ usePageSeo({
   padding: 11px 16px;
   font-size: 13px;
 }
+
 .btn--lg {
   padding: 20px 34px;
   font-size: 16px;
 }
+
 .btn--block {
   display: flex;
   width: 100%;
@@ -1442,6 +1467,7 @@ usePageSeo({
   --btn-bg-h: var(--ink-hover);
   --btn-fg-h: var(--cream);
 }
+
 .surface--light .btn--outline {
   --btn-bd: var(--border-light-3);
   --btn-fg: var(--ink);
@@ -1449,6 +1475,7 @@ usePageSeo({
   --btn-fg-h: var(--ink);
   --btn-bd-h: var(--ink);
 }
+
 .surface--light .btn--ghost {
   --btn-fg: var(--ink-muted);
   --btn-bg-h: rgba(18, 17, 14, 0.06);
@@ -1466,18 +1493,22 @@ usePageSeo({
   text-transform: uppercase;
   transition: all var(--t-base) var(--ease);
 }
+
 .btn-tab:hover {
   border-color: var(--cream);
 }
+
 .btn-tab.is-on {
   background: var(--cream);
   color: var(--ink);
   border-color: var(--cream);
 }
+
 .surface--light .btn-tab {
   border-color: var(--border-light-3);
   color: var(--ink);
 }
+
 .surface--light .btn-tab.is-on {
   background: var(--ink);
   color: var(--cream);
@@ -1491,6 +1522,7 @@ usePageSeo({
   border: 1px solid var(--border-dark-3);
   border-radius: var(--r-pill);
 }
+
 .lang-toggle button {
   border: 0;
   cursor: pointer;
@@ -1502,6 +1534,7 @@ usePageSeo({
   color: var(--fg);
   transition: all var(--t-base) var(--ease);
 }
+
 .lang-toggle button.is-on {
   background: var(--cream);
   color: var(--ink);
@@ -1520,14 +1553,17 @@ usePageSeo({
   text-transform: uppercase;
   border-radius: var(--r-sm);
 }
+
 .badge--sage {
   background: var(--sage);
   color: var(--ink);
 }
+
 .badge--cream {
   background: var(--cream);
   color: var(--ink);
 }
+
 .badge--ghost {
   background: rgba(243, 240, 233, 0.1);
   color: var(--fg-muted);
@@ -1549,9 +1585,11 @@ usePageSeo({
     transform var(--t-slow) var(--ease);
   color: var(--fg);
 }
+
 .card:hover {
   transform: translateY(-4px);
 }
+
 .card.is-active {
   border-color: var(--sage);
 }
@@ -1561,6 +1599,7 @@ usePageSeo({
   overflow: hidden;
   background: var(--ink-soft);
 }
+
 .card__media img {
   position: absolute;
   inset: 0;
@@ -1570,6 +1609,7 @@ usePageSeo({
   display: block;
   transition: transform 1.2s var(--ease);
 }
+
 .card:hover .card__media img {
   transform: scale(1.05);
 }
@@ -1580,30 +1620,36 @@ usePageSeo({
   gap: 14px;
   border-top: 1px solid var(--border-dark-1);
 }
+
 .card__head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
 }
+
 .card__title {
   font: 400 40px/1 var(--font-display);
 }
+
 .card__kicker {
   font: 400 12px/1 var(--font-mono);
   color: var(--sage);
 }
+
 .card__kw {
   font: 500 10px/1.4 var(--font-mono);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--sage);
 }
+
 .card__desc {
   margin: 0;
   font-size: 15px;
   line-height: 1.6;
   color: var(--fg-soft);
 }
+
 .card__cta {
   font: 600 13px/1 var(--font-sans);
   color: var(--fg);
@@ -1615,9 +1661,11 @@ usePageSeo({
   gap: 18px;
   color: var(--fg);
 }
+
 .card-project .card__media {
   aspect-ratio: 3/4;
 }
+
 .card-project__meta {
   display: flex;
   justify-content: space-between;
@@ -1626,9 +1674,11 @@ usePageSeo({
   border-top: 1px solid var(--border-dark-2);
   padding-top: 14px;
 }
+
 .card-project__name {
   font: 400 30px/1 var(--font-display);
 }
+
 .card-project__tag {
   font: 500 10px/1 var(--font-mono);
   letter-spacing: 0.16em;
@@ -1649,14 +1699,17 @@ usePageSeo({
   text-align: left;
   transition: all var(--t-fast) var(--ease);
 }
+
 .opt:hover {
   border-color: var(--ink);
 }
+
 .opt.is-on {
   background: var(--ink);
   color: var(--cream);
   border-color: var(--ink);
 }
+
 .opt__n {
   font: 400 11px/1 var(--font-mono);
 }
@@ -1671,16 +1724,19 @@ usePageSeo({
   color: var(--ink);
   transition: all var(--t-fast) var(--ease);
 }
+
 .opt-thumb .opt-thumb__img {
   aspect-ratio: 1;
   overflow: hidden;
 }
+
 .opt-thumb .opt-thumb__label {
   padding: 10px 4px;
   font: 500 10px/1 var(--font-mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
+
 .opt-thumb.is-on {
   border-color: var(--ink);
   background: var(--ink);
@@ -1692,12 +1748,14 @@ usePageSeo({
   display: grid;
   gap: 8px;
 }
+
 .field__label {
   font: 500 10px/1 var(--font-mono);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--ink-accent);
 }
+
 .surface--dark .field__label {
   color: var(--sage);
 }
@@ -1714,14 +1772,17 @@ usePageSeo({
   transition: border-color var(--t-base) var(--ease);
   width: 100%;
 }
+
 .input:focus,
 .textarea:focus {
   border-color: var(--sage);
 }
+
 .textarea {
   resize: vertical;
   min-height: 60px;
 }
+
 .input::placeholder,
 .textarea::placeholder {
   color: var(--fg-ghost);
@@ -1738,6 +1799,7 @@ usePageSeo({
   accent-color: var(--ink);
   background: transparent;
 }
+
 .surface--dark .range {
   accent-color: var(--sage);
 }
@@ -1756,14 +1818,17 @@ usePageSeo({
   flex-shrink: 0;
   transition: all var(--t-fast) var(--ease);
 }
+
 .chip:hover {
   border-color: var(--ink);
 }
+
 .chip.is-on {
   background: var(--ink);
   color: var(--cream);
   border-color: var(--ink);
 }
+
 .chip__mark {
   font-family: var(--font-mono);
   font-size: 12px;
@@ -1780,22 +1845,27 @@ usePageSeo({
   color: var(--ink);
   transition: all var(--t-fast) var(--ease);
 }
+
 .day:hover {
   border-color: var(--ink);
 }
+
 .day.is-on {
   background: var(--ink);
   color: var(--cream);
   border-color: var(--ink);
 }
+
 .day__wd {
   font: 500 10px/1 var(--font-mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
+
 .day__num {
   font: 400 28px/1 var(--font-display);
 }
+
 .day__mo {
   font: 400 10px/1 var(--font-mono);
   text-transform: uppercase;
@@ -1818,11 +1888,13 @@ usePageSeo({
     background var(--t-slow) var(--ease),
     backdrop-filter var(--t-slow) var(--ease);
 }
+
 .nav.is-scrolled {
   background: rgba(18, 17, 14, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
+
 .nav__links {
   display: flex;
   align-items: center;
@@ -1833,9 +1905,11 @@ usePageSeo({
   flex-wrap: wrap;
   justify-content: flex-end;
 }
+
 .nav__links a {
   transition: color var(--t-fast) var(--ease);
 }
+
 .nav__links a:hover {
   color: var(--sage);
 }
@@ -1845,18 +1919,22 @@ usePageSeo({
   padding: var(--section-y) var(--gutter);
   scroll-margin-top: 60px;
 }
+
 .section--dark {
   background: var(--ink);
   color: var(--fg);
 }
+
 .section--dark2 {
   background: var(--ink-soft);
   color: var(--fg);
 }
+
 .section--light {
   background: var(--cream);
   color: var(--ink);
 }
+
 .section--light2 {
   background: var(--cream-soft);
   color: var(--ink);
@@ -1874,10 +1952,12 @@ usePageSeo({
   justify-content: space-between;
   align-items: flex-end;
 }
+
 .section-head__col {
   display: grid;
   gap: 20px;
 }
+
 .section-head__sub {
   margin: 0;
   max-width: 42ch;
@@ -1906,6 +1986,7 @@ usePageSeo({
     background var(--t-base) var(--ease),
     transform var(--t-base) var(--ease);
 }
+
 .fab:hover {
   background: var(--cream);
   transform: translateY(-2px);
@@ -1920,6 +2001,7 @@ usePageSeo({
   color: var(--fg);
   padding: 28px;
 }
+
 .summary-row {
   display: flex;
   justify-content: space-between;
@@ -1928,9 +2010,11 @@ usePageSeo({
   border-bottom: 1px solid var(--border-dark-1);
   font-size: 14px;
 }
+
 .summary-row span:first-child {
   color: var(--fg-dim);
 }
+
 .summary-row span:last-child {
   text-align: right;
 }
@@ -1942,6 +2026,7 @@ usePageSeo({
   background: var(--sage);
   color: var(--ink);
 }
+
 .callout-success strong {
   font: 400 26px/1.1 var(--font-display);
 }
@@ -1954,6 +2039,7 @@ usePageSeo({
   user-select: none;
   background: var(--ink-soft);
 }
+
 .compare img {
   position: absolute;
   inset: 0;
@@ -1962,6 +2048,7 @@ usePageSeo({
   object-fit: cover;
   pointer-events: none;
 }
+
 .compare__handle {
   position: absolute;
   top: 0;
@@ -1971,6 +2058,7 @@ usePageSeo({
   background: var(--cream);
   pointer-events: none;
 }
+
 .compare__knob {
   position: absolute;
   top: 50%;
@@ -1993,32 +2081,39 @@ usePageSeo({
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
 }
+
 @keyframes inUp {
   from {
     opacity: 0;
     transform: translateY(24px);
   }
+
   to {
     opacity: 1;
     transform: none;
   }
 }
+
 @keyframes inLine {
   from {
     transform: scaleX(0);
   }
+
   to {
     transform: scaleX(1);
   }
 }
+
 @keyframes kb {
   from {
     transform: scale(1.12);
   }
+
   to {
     transform: scale(1);
   }
@@ -2027,9 +2122,11 @@ usePageSeo({
 .anim-in {
   animation: inFade 0.6s var(--ease) both;
 }
+
 .anim-up {
   animation: inUp 0.8s var(--ease) both;
 }
+
 .anim-up-slow {
   animation: inUp 1s var(--ease) both;
 }
@@ -2048,59 +2145,77 @@ usePageSeo({
 .flex {
   display: flex;
 }
+
 .flex-col {
   flex-direction: column;
 }
+
 .gap-6 {
   gap: 6px;
 }
+
 .gap-8 {
   gap: 8px;
 }
+
 .gap-12 {
   gap: 12px;
 }
+
 .gap-16 {
   gap: 16px;
 }
+
 .gap-20 {
   gap: 20px;
 }
+
 .gap-24 {
   gap: 24px;
 }
+
 .gap-32 {
   gap: 32px;
 }
+
 .gap-48 {
   gap: 48px;
 }
+
 .wrap {
   flex-wrap: wrap;
 }
+
 .center {
   align-items: center;
 }
+
 .between {
   justify-content: space-between;
 }
+
 .baseline {
   align-items: baseline;
 }
+
 .mt-24 {
   margin-top: 24px;
 }
+
 .mt-48 {
   margin-top: 48px;
 }
+
 .mb-24 {
   margin-bottom: 24px;
 }
+
 .hr {
   border: 0;
   border-top: 1px solid var(--border-dark-1);
   margin: 0;
 }
+
 .hr--light {
   border-top-color: var(--border-light-1);
 }
@@ -2122,10 +2237,12 @@ usePageSeo({
   border-right: 1px solid var(--border-dark-1);
   background: var(--ink-soft);
 }
+
 .ds-sidebar h1 {
   font: 400 28px/1 var(--font-display);
   margin: 0 0 6px;
 }
+
 .ds-brand-sub {
   font: 500 10px/1.4 var(--font-mono);
   letter-spacing: 0.18em;
@@ -2133,10 +2250,12 @@ usePageSeo({
   color: var(--fg-ghost);
   margin: 0 0 28px;
 }
+
 .ds-nav {
   display: grid;
   gap: 2px;
 }
+
 .ds-nav a {
   display: flex;
   gap: 10px;
@@ -2149,11 +2268,13 @@ usePageSeo({
     background var(--t-fast) var(--ease),
     color var(--t-fast) var(--ease);
 }
+
 .ds-nav a:hover,
 .ds-nav a.is-active {
   background: rgba(243, 240, 233, 0.06);
   color: var(--fg);
 }
+
 .ds-nav a span {
   font: 400 10px/1 var(--font-mono);
   color: var(--fg-ghost);
@@ -2170,11 +2291,13 @@ usePageSeo({
   border-bottom: 1px solid var(--border-dark-1);
   margin-bottom: 72px;
 }
+
 .ds-hero h1 {
   font: 400 clamp(56px, 7vw, 96px)/0.95 var(--font-display);
   letter-spacing: -0.02em;
   margin: 12px 0 20px;
 }
+
 .ds-hero p {
   max-width: 62ch;
   color: var(--fg-soft);
@@ -2187,20 +2310,24 @@ usePageSeo({
   padding: 56px 0;
   border-bottom: 1px solid var(--border-dark-1);
 }
+
 .ds-section:last-of-type {
   border-bottom: 0;
 }
+
 .ds-section h2 {
   font: 400 clamp(32px, 3.4vw, 52px)/1 var(--font-display);
   letter-spacing: -0.01em;
   margin: 8px 0 12px;
 }
+
 .ds-section > p {
   max-width: 68ch;
   color: var(--fg-soft);
   margin: 0 0 28px;
   line-height: 1.7;
 }
+
 .ds-section__eyebrow {
   font: 500 11px/1 var(--font-mono);
   letter-spacing: 0.2em;
@@ -2211,10 +2338,12 @@ usePageSeo({
 .ds-sub {
   margin-top: 40px;
 }
+
 .ds-sub h3 {
   font: 400 24px/1.2 var(--font-display);
   margin: 0 0 6px;
 }
+
 .ds-sub > p {
   color: var(--fg-soft);
   font-size: 14px;
@@ -2228,22 +2357,27 @@ usePageSeo({
   margin-bottom: 14px;
   background: rgba(243, 240, 233, 0.02);
 }
+
 .ds-demo--dark {
   background: var(--ink);
 }
+
 .ds-demo--dark2 {
   background: var(--ink-soft);
 }
+
 .ds-demo--light {
   background: var(--cream);
   color: var(--ink);
   border-color: var(--border-light-1);
 }
+
 .ds-demo--light2 {
   background: var(--cream-soft);
   color: var(--ink);
   border-color: var(--border-light-1);
 }
+
 .ds-demo__label {
   font: 500 10px/1 var(--font-mono);
   letter-spacing: 0.18em;
@@ -2258,6 +2392,7 @@ usePageSeo({
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   gap: 12px;
 }
+
 .swatch {
   border: 1px solid var(--border-dark-1);
   border-radius: var(--r-md);
@@ -2265,20 +2400,25 @@ usePageSeo({
   background: rgba(243, 240, 233, 0.02);
   cursor: pointer;
 }
+
 .swatch__color {
   height: 84px;
 }
+
 .swatch__meta {
   padding: 12px;
 }
+
 .swatch__name {
   font: 500 13px/1.2 var(--font-sans);
   margin: 0 0 3px;
 }
+
 .swatch__hex {
   font: 400 11px/1 var(--font-mono);
   color: var(--fg-ghost);
 }
+
 .swatch__token {
   font: 400 10px/1.4 var(--font-mono);
   color: var(--fg-dim);
@@ -2291,6 +2431,7 @@ usePageSeo({
   border-collapse: collapse;
   font-size: 13px;
 }
+
 .ds-table th,
 .ds-table td {
   text-align: left;
@@ -2298,6 +2439,7 @@ usePageSeo({
   border-bottom: 1px solid var(--border-dark-1);
   vertical-align: top;
 }
+
 .ds-table th {
   font: 500 10px/1 var(--font-mono);
   letter-spacing: 0.18em;
@@ -2305,6 +2447,7 @@ usePageSeo({
   color: var(--fg-ghost);
   font-weight: 500;
 }
+
 .ds-table td code {
   font: 400 12px/1.4 var(--font-mono);
   color: var(--sage);
@@ -2312,6 +2455,7 @@ usePageSeo({
   padding: 2px 6px;
   border-radius: 3px;
 }
+
 .ds-table td:first-child {
   color: var(--fg);
 }
@@ -2321,6 +2465,7 @@ usePageSeo({
   .ds-layout {
     grid-template-columns: 1fr;
   }
+
   .ds-sidebar {
     position: relative;
     height: auto;
@@ -2329,9 +2474,11 @@ usePageSeo({
     border-bottom: 1px solid var(--border-dark-1);
     padding: 24px;
   }
+
   .ds-nav {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .ds-main {
     padding: 32px 20px 80px;
   }

@@ -2,18 +2,28 @@
 import { computed } from 'vue'
 import { WA, t } from '../composables/useInhabiStore'
 import LogoComponent from './LogoComponent.vue'
-import AppNetwork from './AppNetwork.vue';
+import AppNetwork from './AppNetwork.vue'
 
 const waHello = computed(() => `https://wa.me/${WA}?text=${encodeURIComponent(t.value.hola)}`)
 </script>
 
 <template>
-  <footer data-screen-label="Contacto" class="footer">
-    <img v-parallax="0.12" src="@/img/r10-57.jpg" alt="" class="bg" />
+  <footer
+    data-screen-label="Contacto"
+    class="footer">
+    <img
+      v-parallax="0.12"
+      src="@/img/r10-57.jpg"
+      alt=""
+      class="bg" />
 
     <div class="wrap">
       <!-- Bloque grande "Let's work together" -->
-      <a :href="waHello" target="_blank" rel="noopener" class="hero-link">
+      <a
+        :href="waHello"
+        target="_blank"
+        rel="noopener"
+        class="hero-link">
         <span class="eyebrow">{{ t.foot.eyebrow }}</span>
         <span class="big"> Let’s work <em style="color: #cdd2c0">together</em> </span>
       </a>
@@ -21,14 +31,22 @@ const waHello = computed(() => `https://wa.me/${WA}?text=${encodeURIComponent(t.
       <!-- Información -->
       <div class="info">
         <div class="info-col">
-          <LogoComponent class="logo" icon text />
+          <LogoComponent
+            class="logo"
+            icon
+            text />
           <span style="color: #a8a597">INHABI S.A.S. · Bogotá – Colombia</span>
           <AppNetwork />
         </div>
 
         <div class="info-col">
           <span class="tag">WhatsApp</span>
-          <a :href="waHello" target="_blank" rel="noopener">+57 322 727 6453</a>
+          <a
+            :href="waHello"
+            target="_blank"
+            rel="noopener"
+            >+57 322 727 6453</a
+          >
         </div>
 
         <div class="info-col">
@@ -38,7 +56,12 @@ const waHello = computed(() => `https://wa.me/${WA}?text=${encodeURIComponent(t.
 
         <div class="info-col">
           <span class="tag">Instagram</span>
-          <a href="https://instagram.com/inhabi.co" target="_blank" rel="noopener">@inhabi.co</a>
+          <a
+            href="https://instagram.com/inhabi.co"
+            target="_blank"
+            rel="noopener"
+            >@inhabi.co</a
+          >
         </div>
       </div>
 

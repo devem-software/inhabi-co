@@ -13,8 +13,7 @@ export const reveal = {
     }
     el.style.opacity = 0
     el.style.transform = 'translateY(28px)'
-    el.style.transition =
-      'opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)'
+    el.style.transition = 'opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)'
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((en) => {

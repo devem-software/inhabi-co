@@ -1,18 +1,18 @@
 <!-- src/components/Breadcrumbs.vue -->
 <template>
-  <nav class="breadcrumbs" aria-label="Migas de pan">
+  <nav
+    class="breadcrumbs"
+    aria-label="Migas de pan">
     <ol class="breadcrumbs__list">
       <li
         v-for="(crumb, index) in breadcrumbs"
         :key="crumb.path || index"
-        class="breadcrumbs__item"
-      >
+        class="breadcrumbs__item">
         <!-- Enlace si tiene path y no es el último elemento -->
         <router-link
           v-if="crumb.path && index < breadcrumbs.length - 1"
           :to="crumb.path"
-          class="breadcrumbs__link"
-        >
+          class="breadcrumbs__link">
           {{ crumb.label }}
         </router-link>
 
@@ -20,11 +20,9 @@
         <span
           v-else
           class="breadcrumbs__current"
-          :aria-current="index === breadcrumbs.length - 1 ? 'page' : undefined"
-        >
+          :aria-current="index === breadcrumbs.length - 1 ? 'page' : undefined">
           {{ crumb.label }}
         </span>
-
       </li>
     </ol>
   </nav>
@@ -54,10 +52,7 @@ const breadcrumbs = computed(() => {
       break
 
     case 'diseño': // Nota: maneja el nombre con 'ñ' tal como está en tu router
-      crumbs.push(
-        { label: 'Servicios', path: '/servicios' },
-        { label: 'Diseño', path: '/servicios/diseno' },
-      )
+      crumbs.push({ label: 'Servicios', path: '/servicios' }, { label: 'Diseño', path: '/servicios/diseno' })
       break
 
     case 'proyectos':
@@ -101,7 +96,7 @@ const breadcrumbs = computed(() => {
 
 <style scoped>
 .breadcrumbs {
-  padding: .5rem 0 1.5rem 0;
+  padding: 0.5rem 0 1.5rem 0;
   font-size: 0.625rem; /* 14px */
 }
 
@@ -121,7 +116,6 @@ const breadcrumbs = computed(() => {
   text-transform: uppercase;
   letter-spacing: 1px;
   font-family: var(--font-mono);
-
 }
 
 .breadcrumbs__link {
@@ -141,5 +135,4 @@ const breadcrumbs = computed(() => {
   color: #111;
   font-weight: 600;
 }
-
 </style>

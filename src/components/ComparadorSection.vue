@@ -39,15 +39,24 @@ function onUp() {
 </script>
 
 <template>
-  <section data-screen-label="Comparador" class="sec">
+  <section
+    data-screen-label="Comparador"
+    class="sec">
     <div class="wrap">
-      <div v-reveal class="head">
+      <div
+        v-reveal
+        class="head">
         <div>
           <div class="eyebrow">{{ t.cmp.eyebrow }}</div>
           <h3 class="title">{{ t.cmp.title }}</h3>
         </div>
         <div class="tabs">
-          <button v-for="(c, i) in tabs" :key="i" class="tab" :style="c.style" @click="c.pick">
+          <button
+            v-for="(c, i) in tabs"
+            :key="i"
+            class="tab"
+            :style="c.style"
+            @click="c.pick">
             {{ c.label }}
           </button>
         </div>
@@ -60,17 +69,20 @@ function onUp() {
         @pointerdown="onDown"
         @pointermove="onMove"
         @pointerup="onUp"
-        @pointercancel="onUp"
-      >
-        <img :src="IMG(current[1])" alt="" class="cmp-img" />
+        @pointercancel="onUp">
+        <img
+          :src="IMG(current[1])"
+          alt=""
+          class="cmp-img" />
         <img
           :src="IMG(current[0])"
           alt=""
           class="cmp-img"
-          :style="{ clipPath: `inset(0 ${100 - store.cmp}% 0 0)` }"
-        />
+          :style="{ clipPath: `inset(0 ${100 - store.cmp}% 0 0)` }" />
 
-        <div class="cmp-line" :style="{ left: store.cmp + '%' }">
+        <div
+          class="cmp-line"
+          :style="{ left: store.cmp + '%' }">
           <div class="cmp-handle">‹ ›</div>
         </div>
 

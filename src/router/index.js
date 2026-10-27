@@ -24,8 +24,7 @@ export const routes = [
     component: CotizadorView,
     meta: {
       title: 'Cotiza tu remodelación | Inhabi',
-      description:
-        'Solicita una cotización personalizada para tu proyecto de remodelación en Bogotá. Respuesta en menos de 24 horas hábiles.',
+      description: 'Solicita una cotización personalizada para tu proyecto de remodelación en Bogotá. Respuesta en menos de 24 horas hábiles.',
       image: 'inhabi-cotiza.jpg',
     },
   },
@@ -35,8 +34,7 @@ export const routes = [
     component: SystemDesignView,
     meta: {
       title: 'System Design | Inhabi',
-      description:
-        'Diseño de sistemas arquitectónicos y de interiorismo a medida con altos estándares de calidad.',
+      description: 'Diseño de sistemas arquitectónicos y de interiorismo a medida con altos estándares de calidad.',
       image: 'inhabi-system-design.jpg',
     },
   },
@@ -46,8 +44,7 @@ export const routes = [
     component: ServiciosView,
     meta: {
       title: 'Servicios de arquitectura y remodelación | Inhabi',
-      description:
-        'Consulta nuestros servicios de arquitectura, interiorismo y remodelación en Bogotá. Un equipo de profesionales te atenderá.',
+      description: 'Consulta nuestros servicios de arquitectura, interiorismo y remodelación en Bogotá. Un equipo de profesionales te atenderá.',
       image: 'inhabi-servicios.jpg',
     },
   },
@@ -57,8 +54,7 @@ export const routes = [
     component: () => import('@/views/servicios/DisenoView.vue'),
     meta: {
       title: 'Servicios de arquitectura y remodelación | Inhabi',
-      description:
-        'Consulta nuestros servicios de arquitectura, interiorismo y remodelación en Bogotá. Un equipo de profesionales te atenderá.',
+      description: 'Consulta nuestros servicios de arquitectura, interiorismo y remodelación en Bogotá. Un equipo de profesionales te atenderá.',
       image: 'inhabi-servicios.jpg',
     },
   },
@@ -68,8 +64,7 @@ export const routes = [
     component: () => import('@/views/servicios/RemodelacionView.vue'),
     meta: {
       title: 'Servicios de arquitectura y remodelación | Inhabi',
-      description:
-        'Consulta nuestros servicios de arquitectura, interiorismo y remodelación en Bogotá. Un equipo de profesionales te atenderá.',
+      description: 'Consulta nuestros servicios de arquitectura, interiorismo y remodelación en Bogotá. Un equipo de profesionales te atenderá.',
       image: 'inhabi-servicios.jpg',
     },
   },
@@ -79,8 +74,7 @@ export const routes = [
     component: () => import('@/views/servicios/IntegralView.vue'),
     meta: {
       title: 'Servicios de arquitectura y remodelación | Inhabi',
-      description:
-        'Consulta nuestros servicios de arquitectura, interiorismo y remodelación en Bogotá. Un equipo de profesionales te atenderá.',
+      description: 'Consulta nuestros servicios de arquitectura, interiorismo y remodelación en Bogotá. Un equipo de profesionales te atenderá.',
       image: 'inhabi-servicios.jpg',
     },
   },
@@ -90,8 +84,7 @@ export const routes = [
     component: () => import('@/views/servicios/ConstruccionView.vue'),
     meta: {
       title: 'Servicios de arquitectura y remodelación | Inhabi',
-      description:
-        'Consulta nuestros servicios de arquitectura, interiorismo y remodelación en Bogotá. Un equipo de profesionales te atenderá.',
+      description: 'Consulta nuestros servicios de arquitectura, interiorismo y remodelación en Bogotá. Un equipo de profesionales te atenderá.',
       image: 'inhabi-servicios.jpg',
     },
   },
@@ -101,8 +94,7 @@ export const routes = [
     component: () => import('@/views/servicios/ConsultoriaView.vue'),
     meta: {
       title: 'Servicios de arquitectura y remodelación | Inhabi',
-      description:
-        'Consulta nuestros servicios de arquitectura, interiorismo y remodelación en Bogotá. Un equipo de profesionales te atenderá.',
+      description: 'Consulta nuestros servicios de arquitectura, interiorismo y remodelación en Bogotá. Un equipo de profesionales te atenderá.',
       image: 'inhabi-servicios.jpg',
     },
   },
@@ -112,8 +104,7 @@ export const routes = [
     component: ProyectosView,
     meta: {
       title: 'Proyectos | Inhabi',
-      description:
-        'Explora nuestro portafolio de proyectos de arquitectura, diseño de interiores y remodelación en Bogotá.',
+      description: 'Explora nuestro portafolio de proyectos de arquitectura, diseño de interiores y remodelación en Bogotá.',
       image: 'inhabi-proyectos.jpg',
     },
   },
@@ -123,8 +114,7 @@ export const routes = [
     component: ProyectosDetailView,
     meta: {
       title: 'Detalle del proyecto | Inhabi',
-      description:
-        'Conoce los detalles, materiales y acabados de este proyecto de remodelación y diseño.',
+      description: 'Conoce los detalles, materiales y acabados de este proyecto de remodelación y diseño.',
       image: 'inhabi-proyecto-detalle.jpg', // se sobrescribe en la vista
     },
   },

@@ -17,9 +17,9 @@
   --bg-accent-whatsapp: color-mix(in srgb, var(--light) 80%, var(--bg-whatsapp));
 
   --font-size: 16px;
-  --font-classic: "Quicksand", "Sans Serif";
-  --font-cursive: "Playpair Display", serif;
-  --font-mono: "IBM Plex Mono", monospace;
+  --font-classic: 'Quicksand', 'Sans Serif';
+  --font-cursive: 'Playpair Display', serif;
+  --font-mono: 'IBM Plex Mono', monospace;
 
   --sm: 40rem;
   --md: 48rem;
@@ -28,7 +28,12 @@
   --xxl: 96rem;
 
   --accent: #e7ca95;
-  --accent-tint:6%;
+  --accent-tint: 6%;
+
+  --radius-lg: 1.5rem;
+  --radius-md: 1.0rem;
+  --radius-xs: 0.5rem;
+
 }
 
 html,
@@ -41,7 +46,7 @@ body {
   -webkit-font-smoothing: antialiased;
   font-size: var(--font-size);
   scroll-behavior: smooth;
-  user-select:none;
+  user-select: none;
 }
 
 .brand-logo {

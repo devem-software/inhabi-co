@@ -3,11 +3,19 @@ import { t } from '@/composables/useInhabiStore'
 </script>
 
 <template>
-  <section data-screen-label="03 Recibe" class="sec">
-    <img v-parallax="0.18" src="@/img/r29-113.jpg" alt="" class="bg" />
+  <section
+    data-screen-label="03 Recibe"
+    class="sec">
+    <img
+      v-parallax="0.18"
+      src="@/img/r29-113.jpg"
+      alt=""
+      class="bg" />
     <div class="overlay"></div>
 
-    <div v-reveal class="content">
+    <div
+      v-reveal
+      class="content">
       <div class="eyebrow">03 — {{ t.recibe.eyebrow }}</div>
       <div class="number-row">
         <span class="number">60</span>
@@ -38,12 +46,7 @@ import { t } from '@/composables/useInhabiStore'
 .overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(18, 17, 14, 0.9) 0%,
-    rgba(18, 17, 14, 0.6) 50%,
-    rgba(18, 17, 14, 0.2) 100%
-  );
+  background: linear-gradient(90deg, rgba(18, 17, 14, 0.9) 0%, rgba(18, 17, 14, 0.6) 50%, rgba(18, 17, 14, 0.2) 100%);
 }
 .content {
   position: relative;

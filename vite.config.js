@@ -99,7 +99,7 @@ export default defineConfig(({ command, mode }) => {
           description:
             "Diseñamos y ejecutamos proyectos de arquitectura, interiorismo y remodelación en Bogotá.",
           theme_color: "#12110e",
-          background_color: "#f3f0e9",
+          background_color: "#d1d6c5",
           display: "standalone",
           icons: [
             { src: "icon-16x16.png", sizes: "16x16", type: "image/png" },
@@ -115,13 +115,13 @@ export default defineConfig(({ command, mode }) => {
             { src: "icon-384x384.png", sizes: "384x384", type: "image/png" },
             { src: "icon-512x512.png", sizes: "512x512", type: "image/png" },
             {
-              src: "icon-192x192-maskable.png",
+              src: "icon-192x192.png",
               sizes: "192x192",
               type: "image/png",
               purpose: "maskable",
             },
             {
-              src: "icon-512x512-maskable.png",
+              src: "icon-512x512.png",
               sizes: "512x512",
               type: "image/png",
               purpose: "maskable",

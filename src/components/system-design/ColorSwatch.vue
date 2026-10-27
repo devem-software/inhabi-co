@@ -7,11 +7,14 @@
     :aria-label="`Copiar ${hex} al portapapeles`"
     @click="copy"
     @keydown.enter.prevent="copy"
-    @keydown.space.prevent="copy"
-  >
-    <div class="swatch__color" :style="{ background: hex, borderBottom }">
+    @keydown.space.prevent="copy">
+    <div
+      class="swatch__color"
+      :style="{ background: hex, borderBottom }">
       <transition name="fade">
-        <span v-if="isCopied" class="swatch__feedback">
+        <span
+          v-if="isCopied"
+          class="swatch__feedback">
           <svg
             width="12"
             height="12"
@@ -21,8 +24,7 @@
             stroke-width="3"
             stroke-linecap="round"
             stroke-linejoin="round"
-            aria-hidden="true"
-          >
+            aria-hidden="true">
             <polyline points="20 6 9 17 4 12" />
           </svg>
           Copiado

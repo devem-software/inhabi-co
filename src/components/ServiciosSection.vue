@@ -9,51 +9,65 @@ const serviciosList = computed(() => {
 </script>
 
 <template>
-  <section id="servicios" class="section dark">
-      <!-- ── Encabezado ─────────────────────────────── -->
-      <header class="head" data-rv>
-        <div class="head-left">
-          <div class="eyebrow">{{ t.servicios.eyebrow }}</div>
-          <h2 class="title">{{ t.servicios.title }}</h2>
-          <div class="subtitle">{{ t.servicios.sub }}</div>
-        </div>
-      </header>
-
-      <!-- ── Grid de tarjetas ───────────────────────── -->
-      <div class="servicios__grid">
-        <ServiceCard />
-        <article v-for="s in serviciosList" :key="s.id" class="card servicio-card" :id="s.id">
-          <!-- Imagen -->
-          <div class="card__media servicio-card__media">
-            <img :src="IMG(`/servicios/${s.img}`)" :alt="s.title" loading="lazy" />
-          </div>
-
-          <!-- Cuerpo -->
-          <div class="card__body servicio-card__body">
-            <div class="servicio-card__head">
-              <h3 class="card__title">{{ s.title }}</h3>
-            </div>
-            <span class="card__kw">{{ s.kw }}</span>
-            <p class="card__desc">{{ s.d }}</p>
-
-            <!-- Lista de entregables -->
-            <ul class="servicio-card__list">
-              <li v-for="item in s.list" :key="item">
-                <span class="servicio-card__dot" aria-hidden="true"></span>
-                {{ item }}
-              </li>
-            </ul>
-            <router-link
-              v-if="s.link"
-              :to="`/servicios/${s.id}`"
-              class="btn btn__light btn__big"
-              target="__blank"
-            >
-              {{ s.link }}</router-link
-            >
-          </div>
-        </article>
+  <section
+    id="servicios"
+    class="section dark">
+    <!-- ── Encabezado ─────────────────────────────── -->
+    <header
+      class="head"
+      data-rv>
+      <div class="head-left">
+        <div class="eyebrow">{{ t.servicios.eyebrow }}</div>
+        <h2 class="title">{{ t.servicios.title }}</h2>
+        <div class="subtitle">{{ t.servicios.sub }}</div>
       </div>
+    </header>
+
+    <!-- ── Grid de tarjetas ───────────────────────── -->
+    <div class="servicios__grid">
+      <ServiceCard />
+      <article
+        v-for="s in serviciosList"
+        :key="s.id"
+        class="card servicio-card"
+        :id="s.id">
+        <!-- Imagen -->
+        <div class="card__media servicio-card__media">
+          <img
+            :src="IMG(`/servicios/${s.img}`)"
+            :alt="s.title"
+            loading="lazy" />
+        </div>
+
+        <!-- Cuerpo -->
+        <div class="card__body servicio-card__body">
+          <div class="servicio-card__head">
+            <h3 class="card__title">{{ s.title }}</h3>
+          </div>
+          <span class="card__kw">{{ s.kw }}</span>
+          <p class="card__desc">{{ s.d }}</p>
+
+          <!-- Lista de entregables -->
+          <ul class="servicio-card__list">
+            <li
+              v-for="item in s.list"
+              :key="item">
+              <span
+                class="servicio-card__dot"
+                aria-hidden="true"></span>
+              {{ item }}
+            </li>
+          </ul>
+          <router-link
+            v-if="s.link"
+            :to="`/servicios/${s.id}`"
+            class="btn btn__light btn__big"
+            target="__blank">
+            {{ s.link }}</router-link
+          >
+        </div>
+      </article>
+    </div>
   </section>
 </template>
 

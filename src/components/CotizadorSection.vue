@@ -1,16 +1,6 @@
 <script setup>
 import { ref, computed } from 'vue'
-import {
-  COMBOS,
-  STYLES,
-  WA,
-  IMG,
-  store,
-  t,
-  currentCombo,
-  currentStyle,
-  currentImgs,
-} from '@/composables/useInhabiStore'
+import { COMBOS, STYLES, WA, IMG, store, t, currentCombo, currentStyle, currentImgs } from '@/composables/useInhabiStore'
 
 // Control de pasos
 const step = ref(1)
@@ -138,7 +128,9 @@ const waQuote = computed(() => `https://wa.me/${WA}?text=${encodeURIComponent(qu
 </script>
 
 <template>
-  <section id="cotizador-pasos" class="sec">
+  <section
+    id="cotizador-pasos"
+    class="sec">
     <div class="wrap">
       <!-- Título de la sección -->
 
@@ -147,7 +139,9 @@ const waQuote = computed(() => `https://wa.me/${WA}?text=${encodeURIComponent(qu
              COLUMNA IZQUIERDA: CONTENIDO DEL PASO ACTUAL
              ============================================== -->
         <div class="form-col">
-          <div v-reveal class="head">
+          <div
+            v-reveal
+            class="head">
             <div class="head-left">
               <h2 class="title">
                 <span v-if="step === 1">{{ t.cot.espL }}</span>
@@ -158,7 +152,9 @@ const waQuote = computed(() => `https://wa.me/${WA}?text=${encodeURIComponent(qu
           </div>
 
           <!-- PASO 1 -->
-          <div v-if="step === 1" class="step-content anim-fade">
+          <div
+            v-if="step === 1"
+            class="step-content anim-fade">
             <div class="group">
               <div class="slider-head">
                 <span class="label">{{ t.cot.m2L }}</span>
@@ -171,8 +167,7 @@ const waQuote = computed(() => `https://wa.me/${WA}?text=${encodeURIComponent(qu
                 step="1"
                 :value="q.m2"
                 @input="onM2"
-                class="range"
-              />
+                class="range" />
             </div>
 
             <div class="group mt-32">
@@ -182,8 +177,7 @@ const waQuote = computed(() => `https://wa.me/${WA}?text=${encodeURIComponent(qu
                   v-for="(label, i) in spaceLabels"
                   :key="i"
                   class="counter-chip"
-                  :class="{ 'is-active': spaceCounts[i] > 0 }"
-                >
+                  :class="{ 'is-active': spaceCounts[i] > 0 }">
                   <span class="counter-name">{{ label }}</span>
                   <div class="counter-ctrls">
                     <button @click="decrement(i)">-</button>
@@ -196,7 +190,9 @@ const waQuote = computed(() => `https://wa.me/${WA}?text=${encodeURIComponent(qu
           </div>
 
           <!-- PASO 2 -->
-          <div v-if="step === 2" class="step-content anim-fade">
+          <div
+            v-if="step === 2"
+            class="step-content anim-fade">
             <div class="group">
               <span class="label">01 · Selección de Combo</span>
               <div class="stack">
@@ -205,8 +201,7 @@ const waQuote = computed(() => `https://wa.me/${WA}?text=${encodeURIComponent(qu
                   :key="o.n"
                   class="combo-btn"
                   :style="o.style"
-                  @click="o.pick"
-                >
+                  @click="o.pick">
                   <span>{{ o.name }}</span>
                   <span class="combo-num">{{ o.n }}</span>
                 </button>
@@ -221,9 +216,12 @@ const waQuote = computed(() => `https://wa.me/${WA}?text=${encodeURIComponent(qu
                   :key="o.name"
                   class="style-btn"
                   :style="o.style"
-                  @click="o.pick"
-                >
-                  <div class="style-img"><img :src="o.img" alt="" /></div>
+                  @click="o.pick">
+                  <div class="style-img">
+                    <img
+                      :src="o.img"
+                      alt="" />
+                  </div>
                   <span class="style-name">{{ o.name }}</span>
                 </button>
               </div>
@@ -231,11 +229,17 @@ const waQuote = computed(() => `https://wa.me/${WA}?text=${encodeURIComponent(qu
           </div>
 
           <!-- PASO 3 -->
-          <div v-if="step === 3" class="step-content anim-fade">
+          <div
+            v-if="step === 3"
+            class="step-content anim-fade">
             <div class="inputs-grid">
               <label class="field">
                 <span class="label">Nombres</span>
-                <input :value="q.nombre" @input="onNombre" class="input" placeholder="Tu nombre" />
+                <input
+                  :value="q.nombre"
+                  @input="onNombre"
+                  class="input"
+                  placeholder="Tu nombre" />
               </label>
               <label class="field">
                 <span class="label">Apellidos</span>
@@ -243,12 +247,15 @@ const waQuote = computed(() => `https://wa.me/${WA}?text=${encodeURIComponent(qu
                   :value="q.apellido"
                   @input="onApellido"
                   class="input"
-                  placeholder="Tu apellido"
-                />
+                  placeholder="Tu apellido" />
               </label>
               <label class="field">
                 <span class="label">Teléfono</span>
-                <input :value="q.tel" @input="onTel" class="input" placeholder="Tu teléfono" />
+                <input
+                  :value="q.tel"
+                  @input="onTel"
+                  class="input"
+                  placeholder="Tu teléfono" />
               </label>
               <label class="field">
                 <span class="label">Correo electrónico</span>
@@ -257,21 +264,25 @@ const waQuote = computed(() => `https://wa.me/${WA}?text=${encodeURIComponent(qu
                   @input="onEmail"
                   type="email"
                   class="input"
-                  placeholder="Tu correo"
-                />
+                  placeholder="Tu correo" />
               </label>
               <label class="field">
                 <span class="label">Ciudad</span>
-                <input :value="q.ciudad" @input="onCiudad" class="input" placeholder="Ej. Bogotá" />
+                <input
+                  :value="q.ciudad"
+                  @input="onCiudad"
+                  class="input"
+                  placeholder="Ej. Bogotá" />
               </label>
-              <label class="field" style="grid-column: 1 / -1">
+              <label
+                class="field"
+                style="grid-column: 1 / -1">
                 <span class="label">Dirección del proyecto</span>
                 <input
                   :value="q.direccion"
                   @input="onDireccion"
                   class="input"
-                  placeholder="Dirección del inmueble"
-                />
+                  placeholder="Dirección del inmueble" />
               </label>
             </div>
           </div>
@@ -283,11 +294,27 @@ const waQuote = computed(() => `https://wa.me/${WA}?text=${encodeURIComponent(qu
         <aside class="side">
           <!-- Stepper Visual -->
           <div class="stepper-wrap">
-            <div class="step-circle" :class="{ 'is-active': step >= 1 }">1</div>
-            <div class="step-line" :class="{ 'is-active': step >= 2 }"></div>
-            <div class="step-circle" :class="{ 'is-active': step >= 2 }">2</div>
-            <div class="step-line" :class="{ 'is-active': step >= 3 }"></div>
-            <div class="step-circle" :class="{ 'is-active': step >= 3 }">3</div>
+            <div
+              class="step-circle"
+              :class="{ 'is-active': step >= 1 }">
+              1
+            </div>
+            <div
+              class="step-line"
+              :class="{ 'is-active': step >= 2 }"></div>
+            <div
+              class="step-circle"
+              :class="{ 'is-active': step >= 2 }">
+              2
+            </div>
+            <div
+              class="step-line"
+              :class="{ 'is-active': step >= 3 }"></div>
+            <div
+              class="step-circle"
+              :class="{ 'is-active': step >= 3 }">
+              3
+            </div>
           </div>
 
           <span class="label mt-8">Resumen de tu cotización</span>
@@ -300,39 +327,76 @@ const waQuote = computed(() => `https://wa.me/${WA}?text=${encodeURIComponent(qu
                 :key="i"
                 class="room-tab"
                 :class="{ 'is-active': r.active }"
-                @click="r.pick"
-              >
+                @click="r.pick">
                 {{ r.label }}
               </button>
             </div>
 
-            <div class="room-img" :key="store.room">
-              <img :src="currentRoomImg" :alt="roomOpts[store.room].label" class="anim-fade" />
+            <div
+              class="room-img"
+              :key="store.room">
+              <img
+                :src="currentRoomImg"
+                :alt="roomOpts[store.room].label"
+                class="anim-fade" />
             </div>
           </div>
 
           <div class="summary">
-            <div v-for="(s, i) in summary" :key="i" class="sum-row">
+            <div
+              v-for="(s, i) in summary"
+              :key="i"
+              class="sum-row">
               <span class="sum-k">{{ s.k }}</span>
-              <span class="sum-v" v-if="s.k !== 'Espacios'">{{ s.v }}</span>
-              <span class="sum-v" v-else>
-                <span v-for="(space, i) in summarySpaces" :key="i" class="sum-space">{{
-                  space
-                }}</span>
+              <span
+                class="sum-v"
+                v-if="s.k !== 'Espacios'"
+                >{{ s.v }}</span
+              >
+              <span
+                class="sum-v"
+                v-else>
+                <span
+                  v-for="(space, i) in summarySpaces"
+                  :key="i"
+                  class="sum-space"
+                  >{{ space }}</span
+                >
               </span>
             </div>
           </div>
 
           <!-- Botones de Acción -->
           <div class="actions">
-            <div v-if="step < 3" class="step-nav">
-              <button class="btn-outline" :disabled="step === 1" @click="prevStep">Atrás</button>
-              <button class="btn-send" @click="nextStep">Siguiente</button>
+            <div
+              v-if="step < 3"
+              class="step-nav">
+              <button
+                class="btn-outline"
+                :disabled="step === 1"
+                @click="prevStep">
+                Atrás
+              </button>
+              <button
+                class="btn-send"
+                @click="nextStep">
+                Siguiente
+              </button>
             </div>
 
-            <div v-else class="step-nav-final">
-              <button class="btn-outline" @click="prevStep">Atrás</button>
-              <a :href="waQuote" target="_blank" rel="noopener" class="btn-wa">
+            <div
+              v-else
+              class="step-nav-final">
+              <button
+                class="btn-outline"
+                @click="prevStep">
+                Atrás
+              </button>
+              <a
+                :href="waQuote"
+                target="_blank"
+                rel="noopener"
+                class="btn-wa">
                 Enviar a WhatsApp
               </a>
             </div>

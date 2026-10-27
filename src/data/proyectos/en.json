@@ -138,11 +138,7 @@
       "area": {
         "construida": 5100
       },
-      "imagenes": [
-        "universidad-libre-socorro-1",
-        "universidad-libre-socorro-2",
-        "universidad-libre-socorro-3"
-      ],
+      "imagenes": ["universidad-libre-socorro-1", "universidad-libre-socorro-2", "universidad-libre-socorro-3"],
       "intervencion": "Architectural Design",
       "resena": "Architecture that connects. An academic design concept aiming to integrate knowledge, social interaction, and urban context. The building is conceived as an open, dynamic space where architecture fosters new forms of interaction between users and their surroundings.",
       "cliente": "Edificio Posgrados Universidad Libre – Seccional Socorro"
@@ -170,11 +166,7 @@
       "area": {
         "disenada_m2": 2100
       },
-      "imagenes": [
-        "universidad-libre-bogota-1",
-        "universidad-libre-bogota-2",
-        "universidad-libre-bogota-3"
-      ],
+      "imagenes": ["universidad-libre-bogota-1", "universidad-libre-bogota-2", "universidad-libre-bogota-3"],
       "intervencion": "Architectural Design",
       "resena": "A mixed-use building designed for corporate offices and postgraduate studies for Universidad Libre. Envisioned as a local landmark highlighting corporate brand colors, its architectural language responds directly to its surroundings through surrounding lush greenery.",
       "cliente": "Edificio Centenario Universidad Libre – Sede Bogotá"

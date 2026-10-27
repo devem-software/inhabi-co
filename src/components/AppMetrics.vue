@@ -38,8 +38,14 @@ const items = computed(() =>
 <template>
   <section class="metrics">
     <div class="metrics__grid">
-      <div v-for="(item, i) in items" :key="i" class="metric" :class="`metric--${item.variant}`">
-        <div class="metric__value" v-html="item.value"></div>
+      <div
+        v-for="(item, i) in items"
+        :key="i"
+        class="metric"
+        :class="`metric--${item.variant}`">
+        <div
+          class="metric__value"
+          v-html="item.value"></div>
         <div class="metric__label">{{ item.label }}</div>
       </div>
     </div>
@@ -72,7 +78,7 @@ const items = computed(() =>
     text-align: center;
     transition: all 0.3s ease;
     max-width: 24vw;
-    min-width:10rem;
+    min-width: 10rem;
     flex: 0 1 22vw;
 
     @include mx.movil {
@@ -92,7 +98,7 @@ const items = computed(() =>
 
     &__label {
       font-family: var(--font-cursive);
-      font-size: .625rem;
+      font-size: 0.625rem;
 
       @include mx.movil {
         font-size: 1.5rem;

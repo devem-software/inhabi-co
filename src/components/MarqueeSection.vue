@@ -51,22 +51,29 @@ const rootStyle = computed(() => ({
 </script>
 
 <template>
-  <div v-if="items.length" class="marquee-section" :style="rootStyle">
+  <div
+    v-if="items.length"
+    class="marquee-section"
+    :style="rootStyle">
     <div class="marquee-title">{{ t.ag.trustLine }}</div>
     <div
       class="marquee"
       :class="{ 'is-accessible': '' }"
       role="region"
-      aria-label="Logos de clientes"
-    >
-      <div ref="trackRef" class="marquee-track">
+      aria-label="Logos de clientes">
+      <div
+        ref="trackRef"
+        class="marquee-track">
         <div
           v-for="item in loop"
           :key="item._key"
           class="marquee-item"
-          :aria-hidden="item._copy ? 'true' : undefined"
-        >
-          <img :src="item.src" :alt="item.alt" loading="lazy" draggable="false" />
+          :aria-hidden="item._copy ? 'true' : undefined">
+          <img
+            :src="item.src"
+            :alt="item.alt"
+            loading="lazy"
+            draggable="false" />
         </div>
       </div>
     </div>

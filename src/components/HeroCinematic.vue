@@ -19,18 +19,24 @@ const kbDelay = computed(() => (props.introOn ? '2.4s' : '0s'))
 </script>
 
 <template>
-  <header id="top" data-screen-label="Hero A" class="hero-a">
-    <div v-parallax="0.25" class="hero-a-bg">
+  <header
+    id="top"
+    data-screen-label="Hero A"
+    class="hero-a">
+    <div
+      v-parallax="0.25"
+      class="hero-a-bg">
       <img
         :src="IMG(`front/${images}`)"
         alt=""
         class="hero-a-img"
-        :style="{ animationDelay: kbDelay }"
-      />
+        :style="{ animationDelay: kbDelay }" />
     </div>
     <div class="hero-a-overlay"></div>
 
-    <div class="hero-a-content" :style="{ animationDelay: delay }">
+    <div
+      class="hero-a-content"
+      :style="{ animationDelay: delay }">
       <div class="eyebrow">{{ t.hero.eyebrow }}</div>
 
       <h1 class="hero-a-title">
@@ -69,12 +75,7 @@ const kbDelay = computed(() => (props.introOn ? '2.4s' : '0s'))
 .hero-a-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(18, 17, 14, 0.55) 0%,
-    rgba(18, 17, 14, 0.25) 7%,
-    rgba(18, 17, 14, 1) 100%
-  );
+  background: linear-gradient(180deg, rgba(18, 17, 14, 0.55) 0%, rgba(18, 17, 14, 0.25) 7%, rgba(18, 17, 14, 1) 100%);
 }
 .hero-a-content {
   position: relative;
@@ -120,6 +121,4 @@ const kbDelay = computed(() => (props.introOn ? '2.4s' : '0s'))
   color: #d8d4c8;
   text-wrap: pretty;
 }
-
-
 </style>

@@ -1,19 +1,28 @@
 <template>
   <div :class="['card', isComplete ? 'active' : '']">
     <div class="card__title">
-      <AppIcon icon="home" class="card__title_icon" :size="sizeIcon" />
+      <AppIcon
+        icon="home"
+        class="card__title_icon"
+        :size="sizeIcon" />
       <div class="card__title_label">Datos Apartamento</div>
     </div>
-    
+
     <div class="card__fields">
       <div class="card__field">
         <label>Dirección</label>
-        <input type="text" v-model="apartamento.direccion" placeholder="Calle / Cra / Tv..." />
+        <input
+          type="text"
+          v-model="apartamento.direccion"
+          placeholder="Calle / Cra / Tv..." />
       </div>
 
       <div class="card__field">
         <label>Ciudad</label>
-        <input type="text" v-model="apartamento.ciudad" placeholder="Bogotá" />
+        <input
+          type="text"
+          v-model="apartamento.ciudad"
+          placeholder="Bogotá" />
       </div>
 
       <!-- Campo con Slider de Área (20m² a 120m²) -->
@@ -22,71 +31,77 @@
           <label>Área aproximada</label>
           <span class="card__field_value">{{ apartamento.area || 20 }} m²</span>
         </div>
-        <input 
-          type="range" 
-          min="20" 
-          max="120" 
+        <input
+          type="range"
+          min="20"
+          max="120"
           step="1"
-          v-model.number="apartamento.area" 
-          class="card__slider"
-        />
+          v-model.number="apartamento.area"
+          class="card__slider" />
         <div class="card__slider_labels">
           <span>20 m²</span>
           <span>120 m²</span>
         </div>
       </div>
 
-      <div class="card__field">
-        <label>Altura / Piso</label>
-        <input type="text" v-model="apartamento.altura" placeholder="Piso / Torre" />
+      <div class="card__field card__field--full">
+        <div class="card__field_header">
+          <label>Área aproximada</label>
+          <span class="card__field_value">{{ apartamento.altura || 2.4 }} m²</span>
+        </div>
+        <input
+          type="range"
+          min="2.0"
+          max="4.0"
+          step="0.05"
+          v-model.number="apartamento.altura"
+          class="card__slider" />
+        <div class="card__slider_labels">
+          <span>2.0 m</span>
+          <span>4.0 m</span>
+        </div>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { computed, onMounted } from "vue";
-import AppIcon from "@/components/atoms/AppIcons.vue";
+import { computed, onMounted } from 'vue'
+import AppIcon from '@/components/atoms/AppIcons.vue'
 
 defineProps({
   sizeIcon: {
     type: Number,
     default: 18,
   },
-});
+})
 
-const apartamento = defineModel("apartamento", {
+const apartamento = defineModel('apartamento', {
   type: Object,
   default: () => ({
     direccion: null,
     area: 20,
-    altura: null,
+    altura: 2.4,
     ciudad: null,
   }),
-});
+})
 
 // Inicializar valor por defecto si llega en null
 onMounted(() => {
-  if (!apartamento.value.area) {
-    apartamento.value.area = 20;
-  }
-});
+  if (!apartamento.value.area) apartamento.value.area = 20
+  if (!apartamento.value.altura) apartamento.value.altura = 2.4
+})
 
 const isComplete = computed(() => {
-  const { direccion, area, altura, ciudad } = apartamento.value || {};
-  return Boolean(
-    direccion?.trim() && 
-    ciudad?.trim() && 
-    altura?.trim() && 
-    area >= 20
-  );
-});
+  const { direccion, area, altura, ciudad } = apartamento.value || {}
+  return Boolean(direccion?.trim() && ciudad?.trim() && altura >= 2.2 && area >= 20)
+})
 </script>
 
 <style lang="scss" scoped>
 .card {
   --color-text: var(--ink-muted);
-  
+
   &.active {
     --color-text: var(--accent);
     --box-shadow: 0 0 0.5rem 0 var(--accent);
@@ -100,8 +115,8 @@ const isComplete = computed(() => {
   border: 1px solid var(--color-text);
   box-shadow: var(--box-shadow, none);
   transition: all 0.2s ease-in-out;
-  &:hover{
-    border-color: var(--ink-accent)
+  &:hover {
+    border-color: var(--accent);
   }
 
   &__title {
@@ -165,7 +180,7 @@ const isComplete = computed(() => {
       text-transform: uppercase;
     }
 
-    input[type="text"] {
+    input[type='text'] {
       background: var(--dark-soft);
       border: 1px solid var(--color-text);
       border-radius: 0.5rem;

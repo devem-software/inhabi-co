@@ -22,21 +22,33 @@ const hasCta = computed(() => Boolean(props.link && props.labelLink))
   <article class="inhabi-card">
     <!-- Imagen de fondo -->
     <div class="inhabi-card__media">
-      <img :src="IMG(image)" :alt="title" loading="lazy" />
+      <img
+        :src="IMG(image)"
+        :alt="title"
+        loading="lazy" />
     </div>
 
     <!-- Etiqueta superior opcional -->
-    <span v-if="tag" class="inhabi-card__tag">{{ tag }}</span>
+    <span
+      v-if="tag"
+      class="inhabi-card__tag"
+      >{{ tag }}</span
+    >
 
     <!-- Contenido inferior con degradado -->
     <div class="inhabi-card__content">
       <h3 class="inhabi-card__title">{{ title }}</h3>
 
-      <p v-if="description" class="inhabi-card__desc">
+      <p
+        v-if="description"
+        class="inhabi-card__desc">
         {{ description }}
       </p>
 
-      <router-link v-if="hasCta" :to="link" class="inhabi-card__link btn btn__outline btn__outline_light">
+      <router-link
+        v-if="hasCta"
+        :to="link"
+        class="inhabi-card__link btn btn__outline btn__outline_light">
         {{ labelLink }}
       </router-link>
     </div>
@@ -106,12 +118,7 @@ const hasCta = computed(() => Boolean(props.link && props.labelLink))
     inset: auto 0 0 0;
     z-index: 2;
     padding: 1.5rem;
-    background: linear-gradient(
-      0deg,
-      rgba(18, 17, 14, 0.95) 0%,
-      rgba(18, 17, 14, 0.75) 50%,
-      transparent 100%
-    );
+    background: linear-gradient(0deg, rgba(18, 17, 14, 0.95) 0%, rgba(18, 17, 14, 0.75) 50%, transparent 100%);
   }
 
   &__title {

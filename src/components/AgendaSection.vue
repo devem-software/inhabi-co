@@ -81,8 +81,7 @@ const bookBg = computed(() => (bookReady.value ? '#12110e' : '#8f8c80'))
 const waBook = computed(
   () =>
     `https://wa.me/${WA}?text=${encodeURIComponent(
-      (store.lang === 'en' ? 'Hi Inhabi, I’d like to book: ' : 'Hola Inhabi, quiero agendar: ') +
-        bookLabel.value,
+      (store.lang === 'en' ? 'Hi Inhabi, I’d like to book: ' : 'Hola Inhabi, quiero agendar: ') + bookLabel.value,
     )}`,
 )
 
@@ -92,14 +91,24 @@ const book = () => {
 </script>
 
 <template>
-  <section id="agenda" data-screen-label="Agenda" class="sec">
+  <section
+    id="agenda"
+    data-screen-label="Agenda"
+    class="sec">
     <div class="wrap">
-      <div v-reveal class="head">
+      <div
+        v-reveal
+        class="head">
         <div class="eyebrow">{{ t.ag.eyebrow }}</div>
         <h2 class="title">{{ t.ag.title }}</h2>
         <p class="sub">{{ t.ag.sub }}</p>
         <div class="modes">
-          <button v-for="(m, i) in modes" :key="i" class="chip" :style="m.style" @click="m.pick">
+          <button
+            v-for="(m, i) in modes"
+            :key="i"
+            class="chip"
+            :style="m.style"
+            @click="m.pick">
             {{ m.label }}
           </button>
         </div>
@@ -109,7 +118,12 @@ const book = () => {
         <!-- Días -->
         <span class="label">{{ t.ag.dayL }}</span>
         <div class="days">
-          <button v-for="(d, i) in dayItems" :key="i" class="day" :style="d.style" @click="d.pick">
+          <button
+            v-for="(d, i) in dayItems"
+            :key="i"
+            class="day"
+            :style="d.style"
+            @click="d.pick">
             <span class="day-wd">{{ d.wd }}</span>
             <span class="day-num">{{ d.num }}</span>
             <span class="day-mo">{{ d.mo }}</span>
@@ -124,15 +138,18 @@ const book = () => {
             :key="i"
             class="slot"
             :style="s.style"
-            @click="s.pick"
-          >
+            @click="s.pick">
             {{ s.label }}
           </button>
         </div>
 
         <!-- Confirmación -->
         <template v-if="!store.booked">
-          <button class="book" :style="{ background: bookBg }" :disabled="!bookReady" @click="book">
+          <button
+            class="book"
+            :style="{ background: bookBg }"
+            :disabled="!bookReady"
+            @click="book">
             {{ bookLabel }}
           </button>
         </template>
@@ -141,7 +158,11 @@ const book = () => {
           <div class="booked">
             <span class="booked-t">{{ t.ag.okT }}</span>
             <span class="booked-p">{{ bookLabel }}</span>
-            <a :href="waBook" target="_blank" rel="noopener" class="booked-wa">
+            <a
+              :href="waBook"
+              target="_blank"
+              rel="noopener"
+              class="booked-wa">
               {{ t.ag.okWa }} →
             </a>
           </div>

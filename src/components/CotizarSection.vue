@@ -1,14 +1,6 @@
 <script setup>
 import { computed } from 'vue'
-import {
-  WA,
-  IMG,
-  store,
-  t,
-  currentCombo,
-  currentStyle,
-  currentImgs,
-} from '@/composables/useInhabiStore'
+import { WA, IMG, store, t, currentCombo, currentStyle, currentImgs } from '@/composables/useInhabiStore'
 
 const q = computed(() => store.q)
 
@@ -43,9 +35,7 @@ const espacios = computed(() =>
   }),
 )
 
-const espLabels = computed(
-  () => q.value.esp.map((i) => t.value.cot.esp[i]).join(', ') || t.value.cot.none,
-)
+const espLabels = computed(() => q.value.esp.map((i) => t.value.cot.esp[i]).join(', ') || t.value.cot.none)
 
 const plazo = computed(() => (q.value.m2 <= 150 ? t.value.cot.plazoA : t.value.cot.plazoB))
 
@@ -90,9 +80,14 @@ const onMsg = (e) => (store.q.msg = e.target.value)
 </script>
 
 <template>
-  <section id="cotizar" data-screen-label="Cotizar" class="sec">
+  <section
+    id="cotizar"
+    data-screen-label="Cotizar"
+    class="sec">
     <div class="wrap">
-      <div v-reveal class="head">
+      <div
+        v-reveal
+        class="head">
         <div class="eyebrow">{{ t.cot.eyebrow }}</div>
         <h2 class="title">{{ t.cot.title }}</h2>
         <p class="sub">{{ t.cot.sub }}</p>
@@ -110,8 +105,7 @@ const onMsg = (e) => (store.q.msg = e.target.value)
                 :key="i"
                 class="chip"
                 :style="o.style"
-                @click="o.pick"
-              >
+                @click="o.pick">
                 {{ o.label }}
               </button>
             </div>
@@ -130,8 +124,7 @@ const onMsg = (e) => (store.q.msg = e.target.value)
               step="5"
               :value="q.m2"
               @input="onM2"
-              class="range"
-            />
+              class="range" />
           </div>
 
           <!-- Espacios -->
@@ -143,8 +136,7 @@ const onMsg = (e) => (store.q.msg = e.target.value)
                 :key="i"
                 class="chip chip-square"
                 :style="o.style"
-                @click="o.pick"
-              >
+                @click="o.pick">
                 {{ o.mark }} {{ o.label }}
               </button>
             </div>
@@ -154,25 +146,41 @@ const onMsg = (e) => (store.q.msg = e.target.value)
           <div class="inputs-grid">
             <label class="field">
               <span class="label">{{ t.cot.nameL }}</span>
-              <input :value="q.nombre" @input="onNombre" class="input" />
+              <input
+                :value="q.nombre"
+                @input="onNombre"
+                class="input" />
             </label>
             <label class="field">
               <span class="label">{{ t.cot.telL }}</span>
-              <input :value="q.tel" @input="onTel" class="input" />
+              <input
+                :value="q.tel"
+                @input="onTel"
+                class="input" />
             </label>
             <label class="field">
               <span class="label">Email</span>
-              <input :value="q.email" @input="onEmail" class="input" />
+              <input
+                :value="q.email"
+                @input="onEmail"
+                class="input" />
             </label>
             <label class="field">
               <span class="label">{{ t.cot.cityL }}</span>
-              <input :value="q.ciudad" @input="onCiudad" class="input" />
+              <input
+                :value="q.ciudad"
+                @input="onCiudad"
+                class="input" />
             </label>
           </div>
 
           <label class="field">
             <span class="label">{{ t.cot.msgL }}</span>
-            <textarea rows="3" :value="q.msg" @input="onMsg" class="input textarea"></textarea>
+            <textarea
+              rows="3"
+              :value="q.msg"
+              @input="onMsg"
+              class="input textarea"></textarea>
           </label>
         </div>
 
@@ -180,10 +188,15 @@ const onMsg = (e) => (store.q.msg = e.target.value)
         <aside class="side">
           <span class="label">{{ t.cot.sumT }}</span>
           <div class="kitchen">
-            <img :src="kitchenImg" alt="" />
+            <img
+              :src="kitchenImg"
+              alt="" />
           </div>
           <div class="summary">
-            <div v-for="(s, i) in summary" :key="i" class="sum-row">
+            <div
+              v-for="(s, i) in summary"
+              :key="i"
+              class="sum-row">
               <span class="sum-k">{{ s.k }}</span>
               <span class="sum-v">{{ s.v }}</span>
             </div>
@@ -191,10 +204,16 @@ const onMsg = (e) => (store.q.msg = e.target.value)
 
           <template v-if="!store.sent">
             <div class="actions">
-              <button class="btn-send" @click="store.sent = true">
+              <button
+                class="btn-send"
+                @click="store.sent = true">
                 {{ t.cot.send }}
               </button>
-              <a :href="waQuote" target="_blank" rel="noopener" class="btn-wa">
+              <a
+                :href="waQuote"
+                target="_blank"
+                rel="noopener"
+                class="btn-wa">
                 {{ t.cot.wa }}
               </a>
             </div>

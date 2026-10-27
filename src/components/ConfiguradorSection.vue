@@ -1,16 +1,8 @@
 <script setup>
-import { computed } from "vue";
-import {
-  COMBOS,
-  STYLES,
-  IMG,
-  store,
-  t,
-  currentImgs,
-  currentLabel,
-} from "@/composables/useInhabiStore";
+import { computed } from 'vue'
+import { COMBOS, STYLES, IMG, store, t, currentImgs, currentLabel } from '@/composables/useInhabiStore'
 
-const current = computed(() => currentImgs.value[store.room]);
+const current = computed(() => currentImgs.value[store.room])
 
 const rooms = computed(() =>
   currentImgs.value.map((r, i) => ({
@@ -19,41 +11,46 @@ const rooms = computed(() =>
     active: i === store.room,
     pick: () => (store.room = i),
   })),
-);
+)
 
 const comboOpts = computed(() =>
   COMBOS.map((c) => {
-    const active = c.id === store.combo;
+    const active = c.id === store.combo
     return {
       n: c.n,
       name: c[store.lang].name,
       style: active
-        ? { background: "#12110e", color: "#f3f0e9", borderColor: "#12110e" }
-        : { background: "transparent", color: "#12110e", borderColor: "rgba(18,17,14,.25)" },
+        ? { background: '#12110e', color: '#f3f0e9', borderColor: '#12110e' }
+        : { background: 'transparent', color: '#12110e', borderColor: 'rgba(18,17,14,.25)' },
       pick: () => (store.combo = c.id),
-    };
+    }
   }),
-);
+)
 
 const styleOpts = computed(() =>
   STYLES.map((x) => {
-    const active = x.id === store.style;
+    const active = x.id === store.style
     return {
       name: x[store.lang].name,
       img: IMG(x.mb),
       style: active
-        ? { background: "#12110e", color: "#f3f0e9", borderColor: "#12110e" }
-        : { background: "transparent", color: "#12110e", borderColor: "rgba(18,17,14,.25)" },
+        ? { background: '#12110e', color: '#f3f0e9', borderColor: '#12110e' }
+        : { background: 'transparent', color: '#12110e', borderColor: 'rgba(18,17,14,.25)' },
       pick: () => (store.style = x.id),
-    };
+    }
   }),
-);
+)
 </script>
 
 <template>
-  <section id="configurador" data-screen-label="Configurador" class="sec">
+  <section
+    id="configurador"
+    data-screen-label="Configurador"
+    class="sec">
     <div class="wrap">
-      <div v-reveal class="head">
+      <div
+        v-reveal
+        class="head">
         <div class="head-left">
           <div class="eyebrow">{{ t.config.eyebrow }}</div>
           <h2 class="title">{{ t.config.title }}</h2>
@@ -64,9 +61,17 @@ const styleOpts = computed(() =>
       <div class="layout">
         <div class="viewer-col">
           <div class="viewer">
-            <div :key="current" class="viewer-anim">
-              <img :src="IMG(current)" alt="" class="viewer-bg" />
-              <img :src="IMG(current)" :alt="currentLabel" class="viewer-fg" />
+            <div
+              :key="current"
+              class="viewer-anim">
+              <img
+                :src="IMG(current)"
+                alt=""
+                class="viewer-bg" />
+              <img
+                :src="IMG(current)"
+                :alt="currentLabel"
+                class="viewer-fg" />
             </div>
             <div class="badges">
               <span class="badge">{{ currentLabel }}</span>
@@ -74,16 +79,23 @@ const styleOpts = computed(() =>
           </div>
 
           <div class="thumbs">
-            <button v-for="(r, i) in rooms" :key="i" class="thumb" @click="r.pick">
+            <button
+              v-for="(r, i) in rooms"
+              :key="i"
+              class="thumb"
+              @click="r.pick">
               <div
                 class="thumb-media"
-                :style="{ outlineColor: r.active ? '#12110e' : 'transparent' }"
-              >
-                <img :src="r.src" :alt="r.src" />
+                :style="{ outlineColor: r.active ? '#12110e' : 'transparent' }">
+                <img
+                  :src="r.src"
+                  :alt="r.src" />
               </div>
-              <span class="thumb-label" :style="{ color: r.active ? '#12110e' : '#6b675c' }">{{
-                r.label
-              }}</span>
+              <span
+                class="thumb-label"
+                :style="{ color: r.active ? '#12110e' : '#6b675c' }"
+                >{{ r.label }}</span
+              >
             </button>
           </div>
         </div>
@@ -97,8 +109,7 @@ const styleOpts = computed(() =>
                 :key="o.n"
                 class="combo-btn"
                 :style="o.style"
-                @click="o.pick"
-              >
+                @click="o.pick">
                 <span>{{ o.name }}</span>
                 <span class="combo-num">{{ o.n }}</span>
               </button>
@@ -113,9 +124,12 @@ const styleOpts = computed(() =>
                 :key="o.name"
                 class="style-btn"
                 :style="o.style"
-                @click="o.pick"
-              >
-                <div class="style-img"><img :src="o.img" alt="" /></div>
+                @click="o.pick">
+                <div class="style-img">
+                  <img
+                    :src="o.img"
+                    alt="" />
+                </div>
                 <span class="style-name">{{ o.name }}</span>
               </button>
             </div>
@@ -127,7 +141,11 @@ const styleOpts = computed(() =>
             <span class="sel-note">{{ t.config.note }}</span>
           </div>
 
-          <a href="#cotizar" class="cta">{{ t.config.cta }} →</a>
+          <a
+            href="#cotizar"
+            class="cta"
+            >{{ t.config.cta }} →</a
+          >
         </aside>
       </div>
     </div>

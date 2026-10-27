@@ -7,15 +7,27 @@
     @pointerdown="onDown"
     @pointermove="onMove"
     @pointerup="onUp"
-    @pointercancel="onUp"
-  >
-    <img :src="imgB" alt="" />
-    <img :src="imgA" alt="" :style="{ clipPath: `inset(0 ${100 - pos}% 0 0)` }" />
-    <div class="compare__handle" :style="{ left: pos + '%' }">
+    @pointercancel="onUp">
+    <img
+      :src="imgB"
+      alt="" />
+    <img
+      :src="imgA"
+      alt=""
+      :style="{ clipPath: `inset(0 ${100 - pos}% 0 0)` }" />
+    <div
+      class="compare__handle"
+      :style="{ left: pos + '%' }">
       <div class="compare__knob">‹ ›</div>
     </div>
-    <span class="badge" style="position: absolute; left: 16px; bottom: 16px">Industrial</span>
-    <span class="badge badge--cream" style="position: absolute; right: 16px; bottom: 16px"
+    <span
+      class="badge"
+      style="position: absolute; left: 16px; bottom: 16px"
+      >Industrial</span
+    >
+    <span
+      class="badge badge--cream"
+      style="position: absolute; right: 16px; bottom: 16px"
       >Natural</span
     >
   </div>

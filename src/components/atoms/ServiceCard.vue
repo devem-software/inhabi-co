@@ -1,8 +1,15 @@
 <template>
-  <div v-for="s in serviciosList" :key="s.id" class="card servicio-card" :id="s.id">
+  <div
+    v-for="s in serviciosList"
+    :key="s.id"
+    class="card servicio-card"
+    :id="s.id">
     <!-- Imagen -->
     <div class="card__media servicio-card__media">
-      <img :src="IMG(`/servicios/${s.img}`)" :alt="s.title" loading="lazy" />
+      <img
+        :src="IMG(`/servicios/${s.img}`)"
+        :alt="s.title"
+        loading="lazy" />
       <span class="servicio-card__num">{{ s.n }}</span>
     </div>
 
@@ -16,8 +23,12 @@
 
       <!-- Lista de entregables -->
       <ul class="servicio-card__list">
-        <li v-for="item in s.list" :key="item">
-          <span class="servicio-card__dot" aria-hidden="true"></span>
+        <li
+          v-for="item in s.list"
+          :key="item">
+          <span
+            class="servicio-card__dot"
+            aria-hidden="true"></span>
           {{ item }}
         </li>
       </ul>
@@ -28,24 +39,24 @@
 defineProps({
   image: {
     type: String,
-    default:null
+    default: null,
   },
   title: {
     type: String,
-    default: 'Title'
+    default: 'Title',
   },
   tags: {
     type: String,
-    default: null
+    default: null,
   },
   description: {
     type: String,
-    default: null
+    default: null,
   },
   services: {
     type: Object,
-    defaul: new Object()
-  }
+    defaul: new Object(),
+  },
 })
 </script>
 <style lang="scss" scoped>
@@ -57,15 +68,15 @@ defineProps({
     background: var(--dark);
     border-radius: 0.5rem;
     border: 1px solid var(--dark-hover);
-    transition:all .2s ease-in-out;
+    transition: all 0.2s ease-in-out;
     &:hover {
       border-color: var(--light);
       transform: translateY(-0.125rem);
     }
-    &_media{
-      position:relative;
+    &_media {
+      position: relative;
       aspect-ratio: 16/9;
-      overflow:hidden;
+      overflow: hidden;
     }
   }
 }

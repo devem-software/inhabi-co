@@ -34,9 +34,7 @@ export function usePageSeo({
     const cleanBase = (siteUrl() || '').replace(/\/$/, '')
 
     if (resolved) {
-      return /^https?:\/\//.test(resolved)
-        ? resolved
-        : `${cleanBase}${resolved.startsWith('/') ? '' : '/'}${resolved}`
+      return /^https?:\/\//.test(resolved) ? resolved : `${cleanBase}${resolved.startsWith('/') ? '' : '/'}${resolved}`
     }
     return `${cleanBase}/${String(rawImage).replace(/^\//, '')}`
   }
@@ -48,12 +46,10 @@ export function usePageSeo({
     return `${cleanBase}${cleanPath}`
   }
 
-  const resolvedTitle = () =>
-    getValue(title, route.meta.title) || 'Inhabi | Arquitectura, interiorismo y remodelación'
+  const resolvedTitle = () => getValue(title, route.meta.title) || 'Inhabi | Arquitectura, interiorismo y remodelación'
 
   const resolvedDescription = () =>
-    getValue(description, route.meta.description) ||
-    'Diseñamos y ejecutamos proyectos de arquitectura, interiorismo y remodelación en Bogotá.'
+    getValue(description, route.meta.description) || 'Diseñamos y ejecutamos proyectos de arquitectura, interiorismo y remodelación en Bogotá.'
 
   useHead({
     // ✅ Título reactivo
@@ -124,9 +120,7 @@ export function usePageSeo({
 
       // ✅ Agregar entidad/cliente evaluado si se especifica
       if (activeAbout) {
-        schemaData.about = typeof activeAbout === 'string'
-          ? { '@type': 'Thing', name: activeAbout }
-          : activeAbout
+        schemaData.about = typeof activeAbout === 'string' ? { '@type': 'Thing', name: activeAbout } : activeAbout
       }
 
       // ✅ Agregar Review corrigiendo el tipo y autor

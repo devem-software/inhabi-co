@@ -1,75 +1,64 @@
 <template>
-  <div :class="['card', selected ? 'selected' : '']">
-    <div class="card__presentation">
+  <div :class="['style', customClass, selected ? 'selected' : '']">
+    <div class="style__presentation">
       <img
         :src="IMG(`combos/${image}`)"
         :alt="image"
-        class="card__presentation_image"
-        :style="{ width: '100%', filter: store.hot >= 0 ? 'brightness(.62)' : 'none' }"
-      />
-      <div class="card__presentation_hotspots">
+        class="style__presentation_image"
+        :style="{ width: '100%', filter: store.hot >= 0 ? 'brightness(.62)' : 'none' }" />
+      <div class="style__presentation_hotspots">
         <div
           v-for="(h, i) in hotspots"
           :key="i"
-          :label="store[lang] == 'es' ? h[3] : h[2]"
-          class="card__presentation_hotspots--spot"
+          :label="store.lang == 'es' ? h[3] : h[2]"
+          class="style__presentation_hotspots--spot"
           :style="{
             left: `${h[0]}%`,
             top: `${h[1]}%`,
-            borderColor: selected ? 'var(--dark-hover)':'',
+            borderColor: selected ? 'var(--dark-hover)' : '',
             background: selected ? 'color-mix(in srgb, var(--accent), transparent)' : '',
-          }"
-        ></div>
+          }"></div>
       </div>
     </div>
-    <div class="card__presentation_description">
-      <div class="card__presentation_description--title">
+    <div class="style__presentation_description">
+      <div class="style__presentation_description--title">
+        <AppIcons class="style__presentation_description--title-icon" icon="estilo" :estilo="title.toLowerCase()"/>
         {{ title }}
       </div>
-      <div class="card__presentation_description--keywords">
+      <div class="style__presentation_description--keywords">
         <div
           v-for="(k, i) in keywords"
           :key="i"
-          class="card__presentation_description--keywords-keyword"
-        >
+          class="style__presentation_description--keywords-keyword">
           {{ k }}
         </div>
       </div>
-      <div class="card__presentation_description--content">
+      <div class="style__presentation_description--content">
         {{ description }}
         <div
           :style="{
             color: selected ? 'var(--accent)' : '',
           }"
-          class="card__presentation_description--content-note"
-        >
+          class="style__presentation_description--content-note">
           {{ note }}
         </div>
       </div>
     </div>
-    <div class="card__presentation_actions">
+    <div class="style__presentation_actions">
       <div
-        :class="[
-          'card__presentation_actions--action',
-          'btn',
-          'btn__small',
-          'btn__outline',
-          'btn__outline_light',
-          selected ? 'accent' : '',
-        ]"
+        :class="['style__presentation_actions--action', 'btn', 'btn__small', 'btn__outline', 'btn__outline_light', selected ? 'accent' : '']"
         v-for="(act, i) in actions"
         :key="i"
-        @click.prevent="act.action ? act.action() : null"
-      >
+        @click.prevent="act.action ? act.action() : null">
         {{ act.label }}
       </div>
     </div>
   </div>
 </template>
 <script setup>
-import { ref } from "vue";
-import { IMG, store} from "@/composables/useInhabiStore";
-const props = defineProps({
+import AppIcons from '@/components/atoms/AppIcons.vue'
+import { IMG, store } from '@/composables/useInhabiStore'
+defineProps({
   image: {
     type: String,
     default: null,
@@ -102,22 +91,25 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
-});
-console.log(props.hotspots);
+  customClass: {
+    type: String,
+    default: null,
+  },
+})
 </script>
 <style scoped lang="scss">
-.card {
+.style {
   /* Tokens/Variables locales para facilitar overrides */
-  --card-border: var(--ink-muted);
-  --card-bg: var(--dark-soft);
-  --card-accent: var(--light-accent);
-  --card-img-bg: linear-gradient(var(--light), var(--dark-soft));
+  --style-border: var(--ink-muted);
+  --style-bg: var(--dark-soft);
+  --style-accent: var(--light-accent);
+  --style-img-bg: linear-gradient(var(--light), var(--dark-soft));
 
   position: relative;
-  max-width: 30%;
-  border: 1px solid var(--card-border);
+  max-width: 30rem;
+  border: 1px solid var(--style-border);
   border-radius: 1rem;
-  background: var(--card-bg);
+  background: var(--style-bg);
   color: white;
   transition:
     border-color 0.2s ease,
@@ -126,15 +118,15 @@ console.log(props.hotspots);
   flex-direction: column;
 
   &:hover {
-    border-color: var(--card-accent);
+    border-color: var(--style-accent);
   }
 
   /* Estado seleccionado: redefinimos las variables para no sobrescribir regla por regla */
   &.selected {
-    --card-border: var(--accent);
-    --card-bg: color-mix(in srgb, var(--accent) var(--accent-tint), var(--dark));
-    --card-accent: var(--accent);
-    --card-img-bg: linear-gradient(
+    --style-border: var(--accent);
+    --style-bg: color-mix(in srgb, var(--accent) var(--accent-tint), var(--dark));
+    --style-accent: var(--accent);
+    --style-img-bg: linear-gradient(
       color-mix(in srgb, var(--accent) var(--accent-tint), var(--light)),
       color-mix(in srgb, var(--accent) var(--accent-tint), var(--dark))
     );
@@ -150,8 +142,8 @@ console.log(props.hotspots);
     &_image {
       aspect-ratio: 1;
       overflow: hidden;
-      border-bottom: 1px solid var(--card-border);
-      background: var(--card-img-bg);
+      border-bottom: 1px solid var(--style-border);
+      background: var(--style-img-bg);
       border-radius: 1rem 1rem 0 0;
 
       img {
@@ -177,7 +169,7 @@ console.log(props.hotspots);
         background: color-mix(in srgb, var(--dark), transparent);
         border: 2px solid var(--light);
         transition: 0.2s all ease-in-out;
-        cursor:pointer;
+        cursor: pointer;
         &:after {
           position: absolute;
           left: 0.5rem;
@@ -213,11 +205,16 @@ console.log(props.hotspots);
       &--title {
         margin-bottom: 0.5rem;
         padding: 0.5rem 1rem;
-        border-bottom: 1px solid var(--card-border);
-        color: var(--card-accent);
+        border-bottom: 1px solid var(--style-border);
+        color: var(--style-accent);
         font-family: var(--font-cursive);
         font-size: 2.5rem;
         text-transform: uppercase;
+        &-icon {
+          :deep(path) {
+            fill: var(--style-accent)
+          }
+        }
       }
 
       &--keywords {
@@ -234,10 +231,10 @@ console.log(props.hotspots);
           text-transform: uppercase;
 
           &:not(:last-child)::after {
-            content: "•";
+            content: '•';
             display: inline-block;
             margin-left: 0.5rem;
-            color: var(--card-accent);
+            color: var(--style-accent);
           }
         }
       }

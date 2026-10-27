@@ -45,9 +45,7 @@ export function useInhabiMetrics(data) {
   const experiencia = computed(() => 10 || cantidadProyectos.value)
 
   // 3. Metros totales
-  const metrosTotales = computed(() =>
-    proyectosRef.value.reduce((acc, p) => acc + sumarArea(p.area), 0),
-  )
+  const metrosTotales = computed(() => proyectosRef.value.reduce((acc, p) => acc + sumarArea(p.area), 0))
 
   // 4. Metros por categoría (agrupado por "tipo")
   const metrosPorCategoria = computed(() => {

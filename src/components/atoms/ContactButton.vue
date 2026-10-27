@@ -28,7 +28,7 @@ defineProps({
   bottom: 1rem;
   z-index: 10;
   color: var(--dark);
-  font-size: .85rem;
+  font-size: 0.85rem;
   font-family: var(--font-classic);
   font-weight: 500;
 }

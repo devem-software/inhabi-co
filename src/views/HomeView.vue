@@ -62,13 +62,21 @@ const waHello = computed(() => `https://wa.me/${WA}?text=${encodeURIComponent(t.
 
 <template>
   <div style="background: #12110e; color: #f3f0e9; min-height: 100vh; overflow-x: clip">
-    <IntroLoader v-if="showIntro" @done="handleIntroDone" />
+    <IntroLoader
+      v-if="showIntro"
+      @done="handleIntroDone" />
 
     <AppNav :scrolled="scrolled" />
 
-    <HeroCinematic :delay="heroDelay" :intro-on="introOn" />
+    <HeroCinematic
+      :delay="heroDelay"
+      :intro-on="introOn" />
 
-    <MarqueeSection :images="LOGOS" :duration="300" :repeat="10" :gap="16" />
+    <MarqueeSection
+      :images="LOGOS"
+      :duration="300"
+      :repeat="10"
+      :gap="16" />
     <ProyectosSection />
 
     <ServiciosSection />

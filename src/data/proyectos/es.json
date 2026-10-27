@@ -138,11 +138,7 @@
       "area": {
         "construida": 5100
       },
-      "imagenes": [
-        "universidad-libre-socorro-1",
-        "universidad-libre-socorro-2",
-        "universidad-libre-socorro-3"
-      ],
+      "imagenes": ["universidad-libre-socorro-1", "universidad-libre-socorro-2", "universidad-libre-socorro-3"],
       "intervencion": "Diseño Arquitectónico",
       "resena": "Arquitectura que conecta. Una propuesta académica que busca integrar conocimiento, encuentro y ciudad. El edificio se concibe como un espacio abierto y dinámico, donde la arquitectura genera nuevas formas de interacción entre los usuarios y el entorno.",
       "cliente": "Edificio Posgrados Universidad Libre – Seccional Socorro"
@@ -170,11 +166,7 @@
       "area": {
         "disenada_m2": 2100
       },
-      "imagenes": [
-        "universidad-libre-bogota-1",
-        "universidad-libre-bogota-2",
-        "universidad-libre-bogota-3"
-      ],
+      "imagenes": ["universidad-libre-bogota-1", "universidad-libre-bogota-2", "universidad-libre-bogota-3"],
       "intervencion": "Diseño Arquitectónico",
       "resena": "Un edificio proyectado para uso mixto, oficinas y posgrados de la universidad Libre, concebido para ser un hito en la ciudad, resaltando los colores corporativos. El lenguaje arquitectónico corresponde a su relación con el entorno con una vegetación que lo rodea.",
       "cliente": "Edificio Centenario Universidad Libre – Sede Bogotá"

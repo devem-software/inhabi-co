@@ -28,22 +28,38 @@ const caption = computed(() => HERO_B[store.heroI][1])
 </script>
 
 <template>
-  <header id="top" data-screen-label="Hero B" class="hero-b">
+  <header
+    id="top"
+    data-screen-label="Hero B"
+    class="hero-b">
     <div class="hero-b-left">
-      <div class="hero-b-top" :style="{ animationDelay: delay }">
+      <div
+        class="hero-b-top"
+        :style="{ animationDelay: delay }">
         <div class="eyebrow">{{ t.hero.eyebrow }}</div>
         <h1 class="hero-b-title">
           {{ t.hero.h1a }} <em style="color: #cdd2c0">{{ t.hero.h1b }}</em>
         </h1>
         <p class="hero-b-sub">{{ t.hero.sub }}</p>
         <div style="display: flex; gap: 12px; flex-wrap: wrap">
-          <a href="#configurador" class="btn-light">{{ t.hero.cta1 }}</a>
-          <a href="#cotizar" class="btn-outline">{{ t.hero.cta2 }}</a>
+          <a
+            href="#configurador"
+            class="btn-light"
+            >{{ t.hero.cta1 }}</a
+          >
+          <a
+            href="#cotizar"
+            class="btn-outline"
+            >{{ t.hero.cta2 }}</a
+          >
         </div>
       </div>
 
       <div class="hero-b-steps">
-        <div v-for="s in steps" :key="s.n" class="hero-b-step">
+        <div
+          v-for="s in steps"
+          :key="s.n"
+          class="hero-b-step">
           <span class="hero-b-num">{{ s.n }}</span>
           <span class="hero-b-k">{{ s.k }}</span>
           <span class="hero-b-v">{{ s.v }}</span>
@@ -58,8 +74,7 @@ const caption = computed(() => HERO_B[store.heroI][1])
         :src="s.src"
         alt=""
         class="hero-b-img"
-        :style="{ opacity: s.op, transform: `scale(${s.sc})` }"
-      />
+        :style="{ opacity: s.op, transform: `scale(${s.sc})` }" />
 
       <div class="hero-b-cap-row">
         <span class="hero-b-cap">{{ caption }}</span>
@@ -70,8 +85,7 @@ const caption = computed(() => HERO_B[store.heroI][1])
             @click="s.go"
             aria-label="slide"
             class="hero-b-bar"
-            :style="{ background: s.bar }"
-          />
+            :style="{ background: s.bar }" />
         </div>
       </div>
     </div>

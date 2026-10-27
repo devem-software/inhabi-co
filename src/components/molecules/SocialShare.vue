@@ -10,31 +10,37 @@
       rel="noopener noreferrer"
       class="share-network__item"
       :aria-label="`Compartir en ${net.name}`"
-      @click="handleShareClick($event, net.id)"
-    >
+      @click="handleShareClick($event, net.id)">
       <!-- Pasamos el tamaño y el color dinámicamente -->
-      <SocialIcons :social="net.icon" :size="size" :fill="fill" />
+      <SocialIcons
+        :social="net.icon"
+        :size="size"
+        :fill="fill" />
     </a>
 
     <!-- Tooltip de "Copiado" -->
-    <span v-if="showCopied" class="share-network__tooltip">¡Enlace copiado!</span>
+    <span
+      v-if="showCopied"
+      class="share-network__tooltip"
+      >¡Enlace copiado!</span
+    >
   </div>
 </template>
 
 <script setup>
-import { ref } from "vue";
-import { SHARE_NETWORK } from "@/composables/useInhabiStore";
-import SocialIcons from "@/components/atoms/SocialIcons.vue";
+import { ref } from 'vue'
+import { SHARE_NETWORK } from '@/composables/useInhabiStore'
+import SocialIcons from '@/components/atoms/SocialIcons.vue'
 
 const props = defineProps({
   url: {
     type: String,
     required: true,
-    default: typeof window !== "undefined" ? window.location.href : "",
+    default: typeof window !== 'undefined' ? window.location.href : '',
   },
   title: {
     type: String,
-    default: "Inhabi Remodelaciones",
+    default: 'Inhabi Remodelaciones',
   },
   size: {
     type: [Number, String],
@@ -42,93 +48,96 @@ const props = defineProps({
   },
   fill: {
     type: String,
-    default: "var(--ink-accent)",
+    default: 'var(--ink-accent)',
   },
-});
+})
 
-const showCopied = ref(false);
+const showCopied = ref(false)
 
 // Genera la URL de compartir
 const getShareUrl = (networkId) => {
-  const message = `Mira este increíble proyecto\n\n*${props.title}*\n\n${props.url}`;
-  const encodedMessage = encodeURIComponent(message);
-  const encodedUrl = encodeURIComponent(props.url);
+  const message = `Mira este increíble proyecto\n\n*${props.title}*\n\n${props.url}`
+  const encodedMessage = encodeURIComponent(message)
+  const encodedUrl = encodeURIComponent(props.url)
 
   switch (networkId) {
-    case "facebook":
-      return `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
-    case "x":
-      return `https://twitter.com/intent/tweet?text=${encodedMessage}`;
-    case "whatsapp":
-      return `https://api.whatsapp.com/send?text=${encodedMessage}`;
-    case "telegram":
-      return `https://t.me/share/url?url=${encodedUrl}&text=${encodedMessage}`;
-    case "linkedin":
-      return `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
-    case "copy":
-    case "instagram": // Por si decides usar el icono de instagram para copiar
-      return "#"; // Importante: '#' evita que la página se recargue o navegue a la raíz
+    case 'facebook':
+      return `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`
+    case 'x':
+      return `https://twitter.com/intent/tweet?text=${encodedMessage}`
+    case 'whatsapp':
+      return `https://api.whatsapp.com/send?text=${encodedMessage}`
+    case 'telegram':
+      return `https://t.me/share/url?url=${encodedUrl}&text=${encodedMessage}`
+    case 'linkedin':
+      return `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`
+    case 'copy':
+    case 'instagram': // Por si decides usar el icono de instagram para copiar
+      return '#' // Importante: '#' evita que la página se recargue o navegue a la raíz
     default:
-      return props.url;
+      return props.url
   }
-};
+}
 
 // Maneja el click con lógica robusta para móviles
 const handleShareClick = async (event, networkId) => {
-  if (networkId === "copy" || networkId === "instagram") {
-    event.preventDefault();
+  if (networkId === 'copy' || networkId === 'instagram') {
+    event.preventDefault()
 
     // 1. Formamos el mensaje explícitamente
-    const messageToCopy = `Mira este increíble proyecto\n\n*${props.title}*\n\n${props.url}`;
+    const messageToCopy = `Mira este increíble proyecto\n\n*${props.title}*\n\n${props.url}`
 
     // 2. LO MOSTRAMOS EXPLÍCITAMENTE EN LA CONSOLA PARA QUE LO VERIFIQUES
-    console.log("=========================================");
-    console.log("📋 MENSAJE EXACTO QUE SE VA A COPIAR:");
-    console.log(messageToCopy);
-    console.log("=========================================");
+    console.log('=========================================')
+    console.log('📋 MENSAJE EXACTO QUE SE VA A COPIAR:')
+    console.log(messageToCopy)
+    console.log('=========================================')
 
     try {
       // INTENTO 1: API Moderna (Funciona en Chrome Android y Safari iOS 13+ si es HTTPS)
-      await navigator.clipboard.writeText(messageToCopy);
-      showCopied.value = true;
-      setTimeout(() => { showCopied.value = false; }, 2500);
-
+      await navigator.clipboard.writeText(messageToCopy)
+      showCopied.value = true
+      setTimeout(() => {
+        showCopied.value = false
+      }, 2500)
     } catch (err) {
-      console.warn("⚠️ La API moderna falló, usando fallback para móvil...", err);
+      console.warn('⚠️ La API moderna falló, usando fallback para móvil...', err)
 
       // INTENTO 2: Fallback robusto para móviles antiguos o Safari estricto
-      const textArea = document.createElement("textarea");
-      textArea.value = messageToCopy;
+      const textArea = document.createElement('textarea')
+      textArea.value = messageToCopy
 
       // Estilos críticos para que funcione en móvil sin hacer scroll raro
-      textArea.style.position = "fixed";
-      textArea.style.left = "-9999px";
-      textArea.style.top = "0";
-      textArea.style.opacity = "0";
+      textArea.style.position = 'fixed'
+      textArea.style.left = '-9999px'
+      textArea.style.top = '0'
+      textArea.style.opacity = '0'
 
-      document.body.appendChild(textArea);
-      textArea.focus();
-      textArea.select();
+      document.body.appendChild(textArea)
+      textArea.focus()
+      textArea.select()
 
       try {
-        const successful = document.execCommand("copy");
+        const successful = document.execCommand('copy')
         if (successful) {
-          showCopied.value = true;
-          setTimeout(() => { showCopied.value = false; }, 2500);
+          showCopied.value = true
+          setTimeout(() => {
+            showCopied.value = false
+          }, 2500)
         } else {
-          console.error("❌ El fallback de copia también falló.");
-          alert("No se pudo copiar automáticamente. Por favor, selecciona y copia el enlace manualmente.");
+          console.error('❌ El fallback de copia también falló.')
+          alert('No se pudo copiar automáticamente. Por favor, selecciona y copia el enlace manualmente.')
         }
       } catch (fallbackErr) {
-        console.error("❌ Error crítico en fallback:", fallbackErr);
-        alert("Tu navegador bloquea la copia automática.");
+        console.error('❌ Error crítico en fallback:', fallbackErr)
+        alert('Tu navegador bloquea la copia automática.')
       } finally {
         // Siempre limpiamos el DOM
-        document.body.removeChild(textArea);
+        document.body.removeChild(textArea)
       }
     }
   }
-};
+}
 </script>
 
 <style scoped lang="scss">
@@ -144,17 +153,17 @@ const handleShareClick = async (event, networkId) => {
   margin-bottom: 3vh;
   align-items: center;
   width: 100%;
-  @media(min-width:42rem) {
-    width:fit-content;
+  @media (min-width: 42rem) {
+    width: fit-content;
   }
 
   .share-label {
     font-family: var(--font-classic);
     font-weight: 500;
     font-size: 0.75rem;
-    text-transform:uppercase;
+    text-transform: uppercase;
     color: var(--ink-soft-accent, #666);
-    margin-right:auto;
+    margin-right: auto;
   }
 
   &__item {
@@ -203,8 +212,8 @@ const handleShareClick = async (event, networkId) => {
     opacity: 0;
     width: 0;
     height: 0;
-    left:50%;
-    top:50%;
+    left: 50%;
+    top: 50%;
   }
   to {
     opacity: 1;

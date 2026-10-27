@@ -1,5 +1,7 @@
 <template>
-  <div class="skeleton-card" :class="{ 'skeleton-card--horizontal': horizontal }">
+  <div
+    class="skeleton-card"
+    :class="{ 'skeleton-card--horizontal': horizontal }">
     <div class="skeleton-card__image skeleton-shimmer"></div>
     <div class="skeleton-card__content">
       <div class="skeleton-card__tag skeleton-shimmer"></div>
@@ -81,12 +83,7 @@ defineProps({
     position: absolute;
     inset: 0;
     transform: translateX(-100%);
-    background: linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(255, 255, 255, 0.05) 50%,
-      transparent 100%
-    );
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.05) 50%, transparent 100%);
     animation: shimmer 1.6s infinite;
   }
 }

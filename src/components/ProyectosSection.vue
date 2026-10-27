@@ -7,7 +7,9 @@ import HeroCard from '@/components/HeroCard.vue'
 <template>
   <!-- <section id="proyectos" class="section light"> -->
   <!-- </section> -->
-  <div id="proyectos" class="section light">
+  <div
+    id="proyectos"
+    class="section light">
     <div class="head">
       <p class="eyebrow">{{ t.nav.proyectos }}</p>
       <h2 class="title">{{ t.proy.eyebrow }}</h2>
@@ -19,9 +21,11 @@ import HeroCard from '@/components/HeroCard.vue'
         v-for="(p, index) in currentTipo"
         :key="index"
         :to="`/proyectos/${index}`"
-        class="project-link-wrapper"
-      >
-        <HeroCard :image="'/' + p.id" :title="p.label" :description="p.description" />
+        class="project-link-wrapper">
+        <HeroCard
+          :image="'/' + p.id"
+          :title="p.label"
+          :description="p.description" />
       </router-link>
     </div>
   </div>
@@ -29,7 +33,6 @@ import HeroCard from '@/components/HeroCard.vue'
 
 <style scoped>
 /* ================= ESTRUCTURA BASE ================= */
-
 
 .mt-48 {
   margin-top: 48px;

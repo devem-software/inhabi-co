@@ -8,13 +8,7 @@
       "link": "Design with us",
       "kw": "CONCEPT · IDENTITY · SPACE",
       "d": "We translate the way you live into a unique project — in-person or remote. We explore materials, light, and proportion to create spaces that feel as good as they look.",
-      "list": [
-        "Architectural design",
-        "Interior design",
-        "Custom furniture",
-        "3D visualization",
-        "International remote design"
-      ]
+      "list": ["Architectural design", "Interior design", "Custom furniture", "3D visualization", "International remote design"]
     },
     {
       "id": "remodelacion",
@@ -34,12 +28,7 @@
       "link": "Renew it fully",
       "kw": "TRANSFORMATION · DETAIL · TRUST",
       "d": "We renovate already built spaces with the exact same rigor as a custom design project from scratch: kitchens, bathrooms, custom furniture, and high-level finishes.",
-      "list": [
-        "Kitchens & bathrooms",
-        "Custom furniture",
-        "High-level finishes",
-        "Guidance at every stage"
-      ]
+      "list": ["Kitchens & bathrooms", "Custom furniture", "High-level finishes", "Guidance at every stage"]
     },
     {
       "id": "construccion",
@@ -49,11 +38,7 @@
       "link": "Build without limits",
       "kw": "INTEGRAL · PRECISION · ONE SINGLE PERSON ACCOUNTABLE",
       "d": "We design and build the same project from start to finish, under a prior evaluation of scope and budget.",
-      "list": [
-        "Comprehensive projects",
-        "Construction under our own design",
-        "Prior feasibility evaluation"
-      ]
+      "list": ["Comprehensive projects", "Construction under our own design", "Prior feasibility evaluation"]
     }
   ]
 }

@@ -54,11 +54,7 @@ const proyecto = computed(() => {
 
 // 3. SEO Reactivo y Seguro (Sin acceder a .value prematuramente)
 usePageSeo({
-  title: computed(() =>
-    proyecto.value
-      ? `${proyecto.value.titulo} | Proyectos Inhabi`
-      : 'Proyecto no encontrado | Inhabi',
-  ),
+  title: computed(() => (proyecto.value ? `${proyecto.value.titulo} | Proyectos Inhabi` : 'Proyecto no encontrado | Inhabi')),
   description: computed(() =>
     proyecto.value
       ? `Conoce el proyecto ${proyecto.value.titulo.toUpperCase()} (${proyecto.value.intervencion || 'Diseño e interiorismo'}). Un espacio transformado por Inhabi con altos estándares de calidad y acabados arquitectónicos en Bogotá.`
@@ -66,12 +62,8 @@ usePageSeo({
   ),
   type: 'CreativeWork',
   // 🔑 Clave: Optional chaining (?.) para evitar el error si proyecto es null
-  image: computed(() =>
-    proyecto.value?.imagenes?.[0] ? `${proyecto.value.imagenes[0]}.jpg` : 'inhabi-proyectos.jpg',
-  ),
-  url: computed(() =>
-    `/proyectos/${categoria.value || ''}/${useUtilSlug(proyectoSlug.value)}`.replace(/\/+/g, '/'),
-  ),
+  image: computed(() => (proyecto.value?.imagenes?.[0] ? `${proyecto.value.imagenes[0]}.jpg` : 'inhabi-proyectos.jpg')),
+  url: computed(() => `/proyectos/${categoria.value || ''}/${useUtilSlug(proyectoSlug.value)}`.replace(/\/+/g, '/')),
   review: computed(() => {
     return {
       rating: 5,
@@ -104,12 +96,16 @@ const nextImage = () => {
 </script>
 
 <template>
-  <div class="detail-page" v-if="proyecto">
+  <div
+    class="detail-page"
+    v-if="proyecto">
     <!-- Header temático fijo -->
     <AppNavClean cotizar />
 
     <main class="container detail-content section">
-      <AppBreadcrumbs v-if="showBreadcrumbs" class="breads" />
+      <AppBreadcrumbs
+        v-if="showBreadcrumbs"
+        class="breads" />
       <SocialShare :url="link" />
       <!-- Título principal compacto -->
       <h1 class="project-title">{{ proyecto.titulo }}</h1>
@@ -121,16 +117,21 @@ const nextImage = () => {
           <div class="carousel-track">
             <img
               :src="IMG(proyecto.imagenes[currentImgIndex])"
-              :alt="`${proyecto.titulo} - ${currentImgIndex + 1}`"
-            />
+              :alt="`${proyecto.titulo} - ${currentImgIndex + 1}`" />
 
             <!-- Controles superpuestos en el carrusel -->
-            <div class="carousel-ctrls" v-if="proyecto.imagenes.length > 1">
-              <span class="carousel-ctrls__ctrl" @click="prevImage" aria-label="Anterior"></span>
-              <span class="counter"
-                >{{ currentImgIndex + 1 }} / {{ proyecto.imagenes.length }}</span
-              >
-              <span class="carousel-ctrls__ctrl" @click="nextImage" aria-label="Siguiente"></span>
+            <div
+              class="carousel-ctrls"
+              v-if="proyecto.imagenes.length > 1">
+              <span
+                class="carousel-ctrls__ctrl"
+                @click="prevImage"
+                aria-label="Anterior"></span>
+              <span class="counter">{{ currentImgIndex + 1 }} / {{ proyecto.imagenes.length }}</span>
+              <span
+                class="carousel-ctrls__ctrl"
+                @click="nextImage"
+                aria-label="Siguiente"></span>
             </div>
           </div>
         </div>
@@ -142,7 +143,9 @@ const nextImage = () => {
             <p class="body-text">{{ proyecto.intervencion }}</p>
           </div>
 
-          <div class="info-box" v-if="proyecto.resena">
+          <div
+            class="info-box"
+            v-if="proyecto.resena">
             <span class="eyebrow">{{ t.proy.resena }}</span>
             <blockquote class="review-box">{{ proyecto.resena }}</blockquote>
           </div>
@@ -151,8 +154,12 @@ const nextImage = () => {
     </main>
   </div>
 
-  <div class="detail-page not-found" v-else>
-    <div class="container" style="text-align: center; padding-top: 150px">
+  <div
+    class="detail-page not-found"
+    v-else>
+    <div
+      class="container"
+      style="text-align: center; padding-top: 150px">
       <h2>Proyecto no encontrado</h2>
       <router-link
         to="/proyectos/vivienda"
@@ -188,8 +195,8 @@ const nextImage = () => {
   overflow-y: auto;
   background: var(--ink, #12110e);
   color: var(--cream, #f3f0e9);
-  padding-top:4rem;
-  padding-bottom:4rem
+  padding-top: 4rem;
+  padding-bottom: 4rem;
 }
 
 /* ============================================================
@@ -219,7 +226,7 @@ const nextImage = () => {
   width: 100%;
   max-width: 1400px;
   margin: 0 auto;
-  padding: .5rem clamp(20px, 4vw, 56px);
+  padding: 0.5rem clamp(20px, 4vw, 56px);
   box-sizing: border-box;
 }
 

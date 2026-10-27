@@ -39,15 +39,25 @@ const moodImg = computed(() => IMG(currentStyle.value.mb))
 </script>
 
 <template>
-  <section id="estilos" data-screen-label="02 Estilos" class="sec">
+  <section
+    id="estilos"
+    data-screen-label="02 Estilos"
+    class="sec">
     <div class="wrap">
-      <div v-reveal class="head">
+      <div
+        v-reveal
+        class="head">
         <div class="head-left">
           <div class="eyebrow">02 — {{ t.estilos.eyebrow }}</div>
           <h2 class="title">{{ t.estilos.title }}</h2>
         </div>
         <div class="tabs">
-          <button v-for="s in tabs" :key="s.id" class="tab" :style="s.style" @click="s.pick">
+          <button
+            v-for="s in tabs"
+            :key="s.id"
+            class="tab"
+            :style="s.style"
+            @click="s.pick">
             {{ s.n }} {{ s.name }}
           </button>
         </div>
@@ -60,8 +70,7 @@ const moodImg = computed(() => IMG(currentStyle.value.mb))
             :src="moodImg"
             :alt="`Moodboard ${currentStyle[store.lang].name}`"
             class="mood-img"
-            :style="{ filter: store.hot >= 0 ? 'brightness(.62)' : 'none' }"
-          />
+            :style="{ filter: store.hot >= 0 ? 'brightness(.62)' : 'none' }" />
 
           <div
             v-for="(h, i) in hotspots"
@@ -69,17 +78,19 @@ const moodImg = computed(() => IMG(currentStyle.value.mb))
             class="hotspot"
             :style="{ left: h.left, top: h.top, zIndex: h.active ? 5 : 1 }"
             @mouseenter="store.hot = i"
-            @mouseleave="store.hot = -1"
-          >
+            @mouseleave="store.hot = -1">
             <span
               class="hs-dot"
               :style="{
                 width: h.active ? '18px' : '12px',
                 height: h.active ? '18px' : '12px',
                 background: h.active ? '#cdd2c0' : 'rgba(18,17,14,.5)',
-              }"
-            ></span>
-            <span class="hs-label" :style="{ opacity: h.active ? 1 : 0 }">{{ h.label }}</span>
+              }"></span>
+            <span
+              class="hs-label"
+              :style="{ opacity: h.active ? 1 : 0 }"
+              >{{ h.label }}</span
+            >
           </div>
         </div>
 
@@ -103,14 +114,17 @@ const moodImg = computed(() => IMG(currentStyle.value.mb))
                 paddingLeft: h.active ? '12px' : '0px',
               }"
               @mouseenter="store.hot = i"
-              @mouseleave="store.hot = -1"
-            >
+              @mouseleave="store.hot = -1">
               <span style="font-size: 15px">{{ h.label }}</span>
               <span class="mat-num">{{ h.i }}</span>
             </div>
           </div>
 
-          <button class="apply" @click="scrollToId('configurador')">{{ t.estilos.cta }} →</button>
+          <button
+            class="apply"
+            @click="scrollToId('configurador')">
+            {{ t.estilos.cta }} →
+          </button>
         </div>
       </div>
     </div>

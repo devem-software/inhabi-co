@@ -1,37 +1,39 @@
 <script setup>
-import { onMounted, onUnmounted,  } from "vue";
-import LogoComponent from "@/components/LogoComponent.vue";
-import { store } from "@/composables/useInhabiStore";
+import { onMounted, onUnmounted } from 'vue'
+import LogoComponent from '@/components/LogoComponent.vue'
+import { store } from '@/composables/useInhabiStore'
 
-const emit = defineEmits(["done"]);
-let timer;
+const emit = defineEmits(['done'])
+let timer
 
 const skip = () => {
-  clearTimeout(timer);
-  cleanup();
-  emit("done");
-};
+  clearTimeout(timer)
+  cleanup()
+  emit('done')
+}
 const cleanup = () => {
-  window.removeEventListener("wheel", skip);
-  window.removeEventListener("keydown", skip);
-  window.removeEventListener("touchstart", skip);
-};
+  window.removeEventListener('wheel', skip)
+  window.removeEventListener('keydown', skip)
+  window.removeEventListener('touchstart', skip)
+}
 
 onMounted(() => {
   // Ajustado a 4000ms para permitir que las nuevas esperas y animaciones terminen
-  timer = setTimeout(() => emit("done"), 4000);
-  window.addEventListener("wheel", skip, { passive: true });
-  window.addEventListener("keydown", skip);
-  window.addEventListener("touchstart", skip, { passive: true });
-});
+  timer = setTimeout(() => emit('done'), 4000)
+  window.addEventListener('wheel', skip, { passive: true })
+  window.addEventListener('keydown', skip)
+  window.addEventListener('touchstart', skip, { passive: true })
+})
 onUnmounted(() => {
-  clearTimeout(timer);
-  cleanup();
-});
+  clearTimeout(timer)
+  cleanup()
+})
 </script>
 
 <template>
-  <div aria-hidden="true" class="intro-root">
+  <div
+    aria-hidden="true"
+    class="intro-root">
     <!-- Fondo negro que se dividirá de forma vertical -->
     <div class="panel panel-left"></div>
     <div class="panel panel-right"></div>
@@ -41,11 +43,14 @@ onUnmounted(() => {
       <div class="inner">
         <div class="logo-wrap">
           <!-- Logo animado con selectores profundos -->
-          <LogoComponent class="animated-logo" icon text />
+          <LogoComponent
+            class="animated-logo"
+            icon
+            text />
         </div>
         <!-- Subtítulo -->
         <div class="caption">
-          {{ store.lang === "en" ? "Architecture · Interiors" : "Arquitectura · Interiorismo" }}
+          {{ store.lang === 'en' ? 'Architecture · Interiors' : 'Arquitectura · Interiorismo' }}
         </div>
       </div>
     </div>
