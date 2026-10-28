@@ -31,9 +31,17 @@
   --accent-tint: 6%;
 
   --radius-lg: 1.5rem;
-  --radius-md: 1.0rem;
+  --radius-md: 1rem;
   --radius-xs: 0.5rem;
 
+  --ink: color-mix(in srgb, color-mix(in srgb, var(--accent), var(--dark)), var(--light));
+  --ink-accent: color-mix(in srgb, var(--ink), var(--accent));
+  --ink-dark: color-mix(in srgb, var(--ink), var(--dark) 97%);
+  --ink-light: color-mix(in srgb, var(--ink), var(--light) 97%);
+  --ink-muted: color-mix(in srgb, var(--ink), var(--dark));
+  --ink-soft: color-mix(in srgb, var(--ink), var(--light));
+  --ink-soft-accent: color-mix(in srgb, var(--ink-soft), var(--accent) 2%);
+  --ink-muted-accent: color-mix(in srgb, var(--ink-muted), var(--accent));
 }
 
 html,
@@ -47,6 +55,30 @@ body {
   font-size: var(--font-size);
   scroll-behavior: smooth;
   user-select: none;
+  margin: 0;
+  background: #12110e;
+  color: #f3f0e9;
+  font-family: var(--font-classic), system-ui, sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
+}
+input[type='range'] {
+  accent-color: #12110e;
 }
 
 .brand-logo {

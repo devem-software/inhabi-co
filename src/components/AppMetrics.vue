@@ -67,8 +67,8 @@ const items = computed(() =>
   .metric {
     padding: 1rem;
     border-radius: 1rem;
-    background: var(--light);
-    color: var(--dark-hover);
+    background: var(--ink-light);
+    color: var(--ink-dark);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -80,6 +80,7 @@ const items = computed(() =>
     max-width: 24vw;
     min-width: 10rem;
     flex: 0 1 22vw;
+    border: 1px solid var(--ink-muted);
 
     @include mx.movil {
       width: 25vw;
@@ -87,13 +88,13 @@ const items = computed(() =>
     }
 
     &--light {
-      background: var(--light);
-      color: var(--dark-hover);
+      background: var(--ink-light);
+      color: var(--ink-dark);
     }
 
     &--dark {
-      background: var(--dark-hover);
-      color: var(--light);
+      background: var(--ink-dark);
+      color: var(--ink-light);
     }
 
     &__label {

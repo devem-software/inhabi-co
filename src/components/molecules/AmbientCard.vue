@@ -42,10 +42,10 @@ const decrement = () => (count.value > 0 ? count.value-- : 0)
 
 <style scoped lang="scss">
 .ambient {
-  --color-text: var(--ink-muted);
+  --color-text: var(--ink);
   &.active {
     --color-text: var(--accent);
-    --box-shadow: 0 0 0.5rem 0 var(--accent);
+    --box-shadow: 0 0 0.25rem 0 var(--accent);
   }
   display: flex;
   flex-direction: row;

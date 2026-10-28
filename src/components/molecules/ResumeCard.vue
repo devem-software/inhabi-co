@@ -5,7 +5,7 @@
         class="resume__head_logo"
         icon
         text />
-      <div class="resume__head_title">Cotización - Resumen</div>
+      <div class="resume__head_title">Resumen</div>
       <div class="resume__head_actions">
         <div
           class="btn btn__small"
@@ -88,15 +88,32 @@
 
     <!-- Botón de Confirmación Fijo -->
     <div class="resume__footer">
+      <div class="resume__terms_check">
+        <input 
+          type="checkbox" 
+          id="acceptedTerms" 
+          v-model="acceptedTerms" 
+        />
+        <label for="acceptedTerms">
+          Acepto los 
+          <button type="button" class="btn__link" @click="showTermsModal = true">
+            Términos, Condiciones y Tratamiento de Datos
+          </button>
+        </label>
+      </div>
+
       <a
-        :href="whatsappUrl"
+        :href="acceptedTerms ? whatsappUrl : 'javascript:void(0)'"
         target="_blank"
         rel="noopener noreferrer"
-        class="btn btn__big"
-        style="width: fit-content; margin: auto">
+        class="btn btn__success"
+        :class="{ 'btn__disabled': !acceptedTerms }"
+      >
         Confirmar cotización vía WhatsApp
       </a>
     </div>
+    <!-- Componente Modal Importado -->
+    <TermsModal v-model:show="showTermsModal" />
   </div>
 </template>
 
@@ -105,6 +122,7 @@ import { ref, computed } from 'vue'
 import { IMG } from '@/composables/useInhabiStore'
 import AppIcons from '@/components/atoms/AppIcons.vue'
 import LogoComponent from '@/components/LogoComponent.vue'
+import TermsModal from '@/components/molecules/TermsAndConditions.vue'
 
 const props = defineProps({
   data: {
@@ -115,6 +133,9 @@ const props = defineProps({
 
 // Pestaña activa en dispositivos móviles ('resumen' | 'mensaje')
 const activeTab = ref('resumen')
+
+const acceptedTerms = ref(false)
+const showTermsModal = ref(false)
 
 // Mapeo dinámico y filtrado de ambientes activos
 const activeEspacios = computed(() => {
@@ -274,7 +295,7 @@ const show = defineModel('show', { type: Boolean, default: false })
         flex-direction: column;
         gap: 1rem;
         padding: 1rem;
-        width: 22rem;
+        width: calc(100% - 2rem);
         margin: auto;
 
         @media (min-width: 42rem) {
@@ -395,15 +416,40 @@ const show = defineModel('show', { type: Boolean, default: false })
   /* Footer con botón de acción */
   &__footer {
     padding: 0.75rem 1rem;
-    background: var(--dark);
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 2rem;
     flex-shrink: 0;
-
-    .btn__full {
-      width: 100%;
-      text-align: center;
-      display: block;
-    }
+    display:flex;
+    flex-direction: column;
+    justify-content:center;
+    align-items:center;
   }
 }
+
+// Estilos adicionales para el checkbox en ResumeCard.vue
+.resume__terms_check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.825rem;
+  color: var(--text-muted, #ccc);
+
+  input[type="checkbox"] {
+    accent-color: var(--accent);
+    width: 1.1rem;
+    height: 1.1rem;
+    cursor: pointer;
+  }
+
+  .btn__link {
+    background: none;
+    border: none;
+    color: var(--accent);
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+    font-size: inherit;
+  }
+}
+
 </style>

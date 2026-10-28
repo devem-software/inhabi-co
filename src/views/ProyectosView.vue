@@ -82,9 +82,9 @@ usePageSeo({
           {{ cat }}
         </router-link>
       </div>
-      <div class="grid-proyectos">
+      <div class="proyectos">
         <HeroCard
-          class="card-project"
+          class="proyectos___proyecto"
           v-for="(p, index) in proyectosFiltrados"
           :key="index"
           :image="p.imagenes[0]"
@@ -113,17 +113,17 @@ usePageSeo({
   margin: 2rem 0;
 }
 
-.grid-proyectos {
+.proyectos {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
   justify-content: space-around;
+  &__proyecto {
+    transition: all 0.3s ease;
+    max-width: 30rem;
+    min-width: 15rem;
+    flex: 0 1 40rem;
+  }
 }
 
-.card-project {
-  transition: all 0.3s ease;
-  max-width: 30rem;
-  min-width: 15rem;
-  flex: 0 1 40rem;
-}
 </style>

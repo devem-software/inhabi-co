@@ -73,7 +73,7 @@
 const props = defineProps({
   color: {
     type: String,
-    default: '#E6E1D6',
+    default: 'var(--accent)',
   },
   colorIcon: {
     type: String,

@@ -131,7 +131,7 @@ defineProps({
       color-mix(in srgb, var(--accent) var(--accent-tint), var(--dark))
     );
 
-    box-shadow: 0 0 0.5rem 0 var(--accent);
+    box-shadow: 0 0 0.25rem 0 var(--accent);
   }
 
   &__presentation {

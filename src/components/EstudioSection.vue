@@ -27,9 +27,8 @@ import { t } from '@/composables/useInhabiStore'
   </section>
 </template>
 
-<style scoped>
+<style lang="scss" scoped>
 .section {
-  background: #f3f0e9;
   color: #12110e;
   padding: clamp(72px, 10vw, 140px) clamp(20px, 4vw, 56px);
 }

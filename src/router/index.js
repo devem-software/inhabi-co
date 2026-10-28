@@ -63,9 +63,9 @@ export const routes = [
     name: 'remodelacion',
     component: () => import('@/views/servicios/RemodelacionView.vue'),
     meta: {
-      title: 'Servicios de arquitectura y remodelación | Inhabi',
-      description: 'Consulta nuestros servicios de arquitectura, interiorismo y remodelación en Bogotá. Un equipo de profesionales te atenderá.',
-      image: 'inhabi-servicios.jpg',
+      title: 'Inhabi - VIS',
+      description: 'Cotiza tu proyecto de remodelación de obra gris o apartamento VIS con Inhabi, elige entre nuestros combos y estilos para transformar tu espacio.',
+      image: 'inhabi-vis.jpg',
     },
   },
   {

@@ -142,6 +142,15 @@ import InfoClientCard from '@/components/molecules/InfoClientCard.vue'
 import InfoAptoCard from '@/components/molecules/InfoAptoCard.vue'
 import ResumeCard from '@/components/molecules/ResumeCard.vue'
 import { store, COMBOS, STYLES, ICON_AMBIENTS } from '@/composables/useInhabiStore.js'
+import { usePageSeo } from '@/composables/usePageSeo.js'
+
+usePageSeo({
+  title: 'Inhabi - VIS',
+  description:
+    'Cotiza tu proyecto de remodelación de obra gris o apartamento VIS con Inhabi, elige entre nuestros combos y estilos para transformar tu espacio.',
+  image: 'remodelacion.png',
+  keywords: 'remodelación, VIS, combos, estilos, Inhabi, cotización, diseño de interiores',
+})
 
 const detailsCombos = ref(COMBOS)
 const infoCombos = COMBOS.map((c) => c[store.lang])
@@ -242,7 +251,7 @@ const showConfirm = ref(false)
     background: color-mix(in srgb, var(--dark) 50%, transparent);
     backdrop-filter: blur(4px);
     width: 100%;
-    
+
     .step {
       $color: color-mix(in srgb, var(--accent), transparent);
       backdrop-filter: blur(2px);

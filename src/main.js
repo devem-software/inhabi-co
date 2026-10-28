@@ -7,8 +7,6 @@ import { parallax } from './directives/parallax'
 import { seo } from '@/data/dataSeo.js'
 
 import '@/styles/app.scss'
-import '@/styles/global.css'
-import '@/styles/system-design.css'
 
 export const createApp = ViteSSG(
   App,

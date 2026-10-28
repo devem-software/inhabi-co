@@ -19,10 +19,11 @@ const hasCta = computed(() => Boolean(props.link && props.labelLink))
 </script>
 
 <template>
-  <article class="inhabi-card">
+  <article class="card">
     <!-- Imagen de fondo -->
-    <div class="inhabi-card__media">
+    <div class="card__media">
       <img
+        class="card__media_img"
         :src="IMG(image)"
         :alt="title"
         loading="lazy" />
@@ -31,24 +32,24 @@ const hasCta = computed(() => Boolean(props.link && props.labelLink))
     <!-- Etiqueta superior opcional -->
     <span
       v-if="tag"
-      class="inhabi-card__tag"
+      class="card__tag"
       >{{ tag }}</span
     >
 
     <!-- Contenido inferior con degradado -->
-    <div class="inhabi-card__content">
-      <h3 class="inhabi-card__title">{{ title }}</h3>
+    <div class="card__content">
+      <h3 class="card__content_title">{{ title }}</h3>
 
       <p
         v-if="description"
-        class="inhabi-card__desc">
+        class="card__content_desc">
         {{ description }}
       </p>
 
       <router-link
         v-if="hasCta"
         :to="link"
-        class="inhabi-card__link btn btn__outline btn__outline_light">
+        class="card__content_link btn btn__outline btn__outline_light">
         {{ labelLink }}
       </router-link>
     </div>
@@ -59,7 +60,7 @@ const hasCta = computed(() => Boolean(props.link && props.labelLink))
 /* ============================================================
    CARD
    ============================================================ */
-.inhabi-card {
+.card {
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -73,7 +74,7 @@ const hasCta = computed(() => Boolean(props.link && props.labelLink))
     border-color: var(--ink-soft-accent);
     transform: translateY(-2px);
 
-    .inhabi-card__media img {
+    .card__media img {
       transform: scale(1.1);
     }
   }
@@ -119,28 +120,26 @@ const hasCta = computed(() => Boolean(props.link && props.labelLink))
     z-index: 2;
     padding: 1.5rem;
     background: linear-gradient(0deg, rgba(18, 17, 14, 0.95) 0%, rgba(18, 17, 14, 0.75) 50%, transparent 100%);
-  }
+    &_title {
+      margin: 0;
+      font-family: var(--font-cursive);
+      font-size: 2rem;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--light);
+    }
+    &_desc {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--ink-soft-accent);
+      overflow: hidden;
+      font-family: var(--font-classic);
+    }
 
-  &__title {
-    margin: 0;
-    font-family: var(--font-cursive);
-    font-size: 2rem;
-    font-weight: 500;
-    line-height: 1;
-    color: var(--light);
-  }
-
-  &__desc {
-    margin: 0;
-    font-size: 1rem;
-    line-height: 1.5;
-    color: var(--ink-soft-accent);
-    overflow: hidden;
-    font-family: var(--font-classic);
-  }
-
-  &__link {
-    margin-top: 1.5rem;
+    &_link {
+      margin-top: 1.5rem;
+    }
   }
 }
 </style>
