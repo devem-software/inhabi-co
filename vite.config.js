@@ -98,8 +98,8 @@ export default defineConfig(({ command, mode }) => {
           display: "standalone",
           description:
             "Diseñamos y ejecutamos proyectos de arquitectura, interiorismo y remodelación en Bogotá.",
-          theme_color: "#12110e",
-          background_color: "#d1d6c5",
+          theme_color: "#2b2a24",
+          background_color: "#f3f0e9",
           display: "standalone",
           icons: [
             { src: "icon-16x16.png", sizes: "16x16", type: "image/png" },
@@ -114,18 +114,6 @@ export default defineConfig(({ command, mode }) => {
             { src: "icon-192x192.png", sizes: "192x192", type: "image/png" },
             { src: "icon-384x384.png", sizes: "384x384", type: "image/png" },
             { src: "icon-512x512.png", sizes: "512x512", type: "image/png" },
-            {
-              src: "icon-192x192.png",
-              sizes: "192x192",
-              type: "image/png",
-              purpose: "maskable",
-            },
-            {
-              src: "icon-512x512.png",
-              sizes: "512x512",
-              type: "image/png",
-              purpose: "maskable",
-            },
           ],
         },
       }),
@@ -133,8 +121,8 @@ export default defineConfig(({ command, mode }) => {
         hostname: SITE_URL,
         readable: true, // Deja el archivo XML ordenado y fácil de leer
         exclude: ['/admin', '/404'],
-        changefreq: "weekly", // Le dice a Google que tu web cambia semanalmente
-        priority: 0.8, // Prioridad estándar de indexación
+        changefreq: "daily", // Le dice a Google que tu web cambia semanalmente
+        priority: 1, // Prioridad estándar de indexación
         dynamicRoutes: rutas, // Añade rutas dinámicas si usas un CMS
         robots: [
           {
