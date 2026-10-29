@@ -3,7 +3,7 @@
     <AppNavClean
       :cotizar="cotizar"
       :badge="badge" />
-    <main :class="['section', $slots.contact ? 'contact' : '']">
+    <main :class="['section', $slots.contact ? 'contact' : '', theme == 'dark' ? 'dark' : 'light']">
       <header class="section__head">
         <span class="section__head-eyebrow">
           <slot name="eyebrow" />
@@ -43,6 +43,11 @@ defineProps({
     type: Boolean,
     default: true,
   },
+  theme: {
+    type: String,
+    default: 'dark',
+    validator: (theme) => ['dark', 'light'].includes(theme),
+  },
 })
 </script>
 
@@ -56,6 +61,9 @@ defineProps({
 }
 
 .section {
+
+  --color-text-eyebrow: var(--ink-soft-accent);
+  --colot-text-title: var(--light)
   width: 100%;
   margin: 0 auto;
   padding: 4rem clamp(20px, 4vw, 56px) 1rem clamp(20px, 4vw, 56px);
@@ -63,17 +71,22 @@ defineProps({
   height: calc(100vh - 5rem);
   display: flex;
   flex-direction: column;
+  &.light{
+    --color-text-eyebrow:var(--ink-dark);
+    --color-text-title:var(--dark-hover);
+  }
 
   &__head {
     display: flex;
     flex-direction: column;
 
     &-eyebrow {
-      color: var(--ink-soft-accent, blue);
+      color: var(--color-text-eyebrow);
       font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 1px;
       margin-top: 1rem;
+      font-weight: 500;
     }
 
     &-title {
@@ -82,8 +95,8 @@ defineProps({
       font-weight: 300;
       letter-spacing: -0.01em;
       line-height: 1;
-      color: var(--light);
-      margin: 0.125rem 0 0 0;
+      color: var(--color-text-title);
+      margin: 0.25rem 0 0 0;
       padding-bottom: 0.5rem;
       border-bottom: 1px solid var(--ink-soft-accent);
     }

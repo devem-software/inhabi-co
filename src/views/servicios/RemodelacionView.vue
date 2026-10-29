@@ -21,7 +21,9 @@
         <div
           class="page__content"
           :class="{ 'page__content--has-complete': isCotizacionComplete }">
-          <div class="page__content_eyebrow"></div>
+          <div class="page__content_eyebrow">
+            Siempre queremos que te sientas acompañado, por lo que a continuacion te vamos a ofrecer paso a paso la eleccion de la remodelación para tu apartamento
+          </div>
 
           <!-- Paso 1: Combos -->
           <h2
@@ -127,7 +129,8 @@
       <ResumeCard
         v-model:show="showConfirm"
         v-if="showConfirm"
-        :data="cotizacion" />
+        :data="cotizacion"
+        type="remodelacion" />
     </template>
   </CleanLayout>
 </template>
@@ -148,7 +151,7 @@ usePageSeo({
   title: 'Inhabi - VIS',
   description:
     'Cotiza tu proyecto de remodelación de obra gris o apartamento VIS con Inhabi, elige entre nuestros combos y estilos para transformar tu espacio.',
-  image: 'remodelacion.png',
+  image: 'servicios-remodelacion.png',
   keywords: 'remodelación, VIS, combos, estilos, Inhabi, cotización, diseño de interiores',
 })
 
@@ -280,6 +283,11 @@ const showConfirm = ref(false)
     height: 100%;
     padding-bottom: 3rem;
     transition: padding-bottom 0.4s ease-in-out;
+    &_eyebrow{
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      margin-top: 1rem;
+      color:var(--ink-muted-accent);
+    }
 
     /* Espacio extra de 8rem al completar los campos para no sobreponer data__complete */
     &--has-complete {

@@ -1,0 +1,480 @@
+{
+  "es": {
+    "empresa": "INHABI",
+    "pais": "COLOMBIA",
+    "moneda": "COP",
+    "fecha": "2026-10-28",
+    "notas": "Cómo se calcula: el valor fijo cubre los primeros m²; cada rango siguiente se cobra solo por los m² que caen dentro de él, de forma acumulada. En el Esencial, los cinco renders corresponden al total por contratación. VIS: valor plano por m², sin mínimo, en ambos planes. Oficinas y Vivienda completa: únicamente Integral.",
+    "ui": {
+      "title": "Planes de Diseño por Área INHABI",
+      "subtitle": "Selecciona tu proyecto, ingresa el área en m² y descubre tu cotización exacta.",
+      "step1": "Proyecto",
+      "step2": "Área(m²)",
+      "step3": "Paquete",
+      "areaPlaceholder": "Ej: 85",
+      "onlyIntegral": "Solo Plan Integral",
+      "notApplicable": "No Aplica",
+      "onlyIntegralNotice": "Este proyecto está disponible únicamente en el plan Integral.",
+      "recommended": "Recomendado",
+      "summaryTitle": "Resumen de Cotización",
+      "continueBtn": "Continuar con Cotización",
+      "flatPriceLabel": "Precio plano por m²",
+      "calculatedTotalLabel": "Costo Estimado Total"
+    },
+    "planes": [
+      {
+        "id": "esencial",
+        "nombre": "Esencial",
+        "descripcion": "Ideal para proyectos que buscan una conceptualización clara y rápida."
+      },
+      {
+        "id": "integral",
+        "nombre": "Integral",
+        "descripcion": "Solución arquitectónica y técnica completa con entregables detallados."
+      }
+    ],
+    "tipos_proyecto": [
+      {
+        "id": "vivienda_vis",
+        "nombre": "VIS/VIP",
+        "tarifas": {
+          "esencial": {
+            "tipo": "plano",
+            "valor_m2": 38191
+          },
+          "integral": {
+            "tipo": "plano",
+            "valor_m2": 50400
+          }
+        },
+        "entregables": {
+          "esencial": [
+            "Cartilla de diseño",
+            "Brief de materiales",
+            "Moodboard",
+            "Plano de distribución en planta",
+            "Lectura INHABI",
+            "Cinco renders"
+          ],
+          "integral": [
+            "Cartilla de diseño",
+            "Brief de materiales",
+            "Moodboard",
+            "Plano de distribución en planta",
+            "Diez renders",
+            "Video de 30 segundos",
+            "Lectura INHABI",
+            "Detalles de carpintería",
+            "Cortes de paredes de acento",
+            "Presupuesto",
+            "Plano de luces"
+          ]
+        }
+      },
+      {
+        "id": "interiores_vivienda",
+        "nombre": "Interiores de vivienda",
+        "tarifas": {
+          "esencial": {
+            "tipo": "escalonado",
+            "base": { "hasta_m2": 65, "valor_fijo": 2500000 },
+            "rangos": [
+              { "desde_m2": 66, "hasta_m2": 100, "valor_m2_adic": 32500 },
+              { "desde_m2": 101, "hasta_m2": 200, "valor_m2_adic": 26700 },
+              { "desde_m2": 201, "hasta_m2": null, "valor_m2_adic": 21000 }
+            ]
+          },
+          "integral": {
+            "tipo": "escalonado",
+            "base": { "hasta_m2": 65, "valor_fijo": 3300000 },
+            "rangos": [
+              { "desde_m2": 66, "hasta_m2": 100, "valor_m2_adic": 42800 },
+              { "desde_m2": 101, "hasta_m2": 200, "valor_m2_adic": 35300 },
+              { "desde_m2": 201, "hasta_m2": null, "valor_m2_adic": 27700 }
+            ]
+          }
+        },
+        "entregables": {
+          "esencial": [
+            "Cartilla de diseño",
+            "Brief de materiales",
+            "Moodboard",
+            "Plano de distribución en planta",
+            "Lectura INHABI",
+            "Cinco renders"
+          ],
+          "integral": [
+            "Cartilla de diseño",
+            "Brief de materiales",
+            "Moodboard",
+            "Plano de distribución en planta",
+            "Diez renders",
+            "Video de 30 segundos",
+            "Lectura INHABI",
+            "Detalles de carpintería",
+            "Cortes de paredes de acento",
+            "Presupuesto",
+            "Plano de luces"
+          ]
+        }
+      },
+      {
+        "id": "local_comercial",
+        "nombre": "Local comercial",
+        "tarifas": {
+          "esencial": {
+            "tipo": "escalonado",
+            "base": { "hasta_m2": 40, "valor_fijo": 2650000 },
+            "rangos": [
+              { "desde_m2": 41, "hasta_m2": 100, "valor_m2_adic": 55900 },
+              { "desde_m2": 101, "hasta_m2": 250, "valor_m2_adic": 46100 },
+              { "desde_m2": 251, "hasta_m2": null, "valor_m2_adic": 36200 }
+            ]
+          },
+          "integral": {
+            "tipo": "escalonado",
+            "base": { "hasta_m2": 40, "valor_fijo": 3230000 },
+            "rangos": [
+              { "desde_m2": 41, "hasta_m2": 100, "valor_m2_adic": 68600 },
+              { "desde_m2": 101, "hasta_m2": 250, "valor_m2_adic": 56500 },
+              { "desde_m2": 251, "hasta_m2": null, "valor_m2_adic": 44400 }
+            ]
+          }
+        },
+        "entregables": {
+          "esencial": [
+            "Cartilla de diseño",
+            "Brief de materiales",
+            "Moodboard",
+            "Plano de distribución en planta",
+            "Lectura INHABI",
+            "Cinco renders",
+            "Propuesta de fachada"
+          ],
+          "integral": [
+            "Cartilla de diseño",
+            "Brief de materiales",
+            "Moodboard",
+            "Plano de distribución en planta",
+            "Diez renders",
+            "Video de 30 segundos",
+            "Lectura INHABI",
+            "Detalles de carpintería",
+            "Cortes de paredes de acento",
+            "Presupuesto",
+            "Plano de luces",
+            "Dos cortes",
+            "Fachada según aplique"
+          ]
+        }
+      },
+      {
+        "id": "oficinas",
+        "nombre": "Oficinas",
+        "tarifas": {
+          "esencial": null,
+          "integral": {
+            "tipo": "escalonado",
+            "base": { "hasta_m2": 40, "valor_fijo": 3230000 },
+            "rangos": [
+              { "desde_m2": 41, "hasta_m2": 100, "valor_m2_adic": 68600 },
+              { "desde_m2": 101, "hasta_m2": 250, "valor_m2_adic": 56500 },
+              { "desde_m2": 251, "hasta_m2": null, "valor_m2_adic": 44400 }
+            ]
+          }
+        },
+        "entregables": {
+          "esencial": [],
+          "integral": [
+            "Cartilla de diseño",
+            "Brief de materiales",
+            "Moodboard",
+            "Plano de distribución en planta",
+            "Diez renders",
+            "Video de 30 segundos",
+            "Lectura INHABI",
+            "Detalles de carpintería",
+            "Cortes de paredes de acento",
+            "Presupuesto",
+            "Plano de luces",
+            "Dos cortes"
+          ]
+        }
+      },
+      {
+        "id": "vivienda_completa",
+        "nombre": "Vivienda completa",
+        "tarifas": {
+          "esencial": null,
+          "integral": {
+            "tipo": "escalonado",
+            "base": { "hasta_m2": 65, "valor_fijo": 6825000 },
+            "rangos": [
+              { "desde_m2": 66, "hasta_m2": 150, "valor_m2_adic": 89200 },
+              { "desde_m2": 151, "hasta_m2": 300, "valor_m2_adic": 73500 },
+              { "desde_m2": 301, "hasta_m2": null, "valor_m2_adic": 57800 }
+            ]
+          }
+        },
+        "entregables": {
+          "esencial": [],
+          "integral": [
+            "Cartilla de diseño",
+            "Brief de materiales",
+            "Moodboard",
+            "Plantas de distribución por piso",
+            "Veinte renders en total",
+            "Video de 30 segundos",
+            "Lectura INHABI",
+            "Detalles de carpintería",
+            "Cortes de paredes de acento",
+            "Presupuesto",
+            "Plano de luces",
+            "Cuatro fachadas",
+            "Cuatro cortes",
+            "Plano de localización"
+          ]
+        }
+      }
+    ]
+  },
+  "en": {
+    "empresa": "INHABI",
+    "pais": "COLOMBIA",
+    "moneda": "COP",
+    "fecha": "2026-10-28",
+    "notas": "Calculation logic: the fixed rate covers the initial square meters; subsequent tiers are billed strictly per additional m² on a cumulative basis. In Essential, 5 renders apply per contract. VIS: flat per m² rate without minimums. Offices & Full Home: Comprehensive plan only.",
+    "ui": {
+      "title": "INHABI Design Plans by Area",
+      "subtitle": "Select your project type, enter your area in m², and calculate your exact quote.",
+      "step1": "Project",
+      "step2": "Area (m²)",
+      "step3": "Build",
+      "areaPlaceholder": "E.g. 85",
+      "onlyIntegral": "Comprehensive Plan Only",
+      "notApplicable": "Not Applicable",
+      "onlyIntegralNotice": "This project type is available exclusively under the Comprehensive plan.",
+      "recommended": "Recommended",
+      "summaryTitle": "Quote Summary",
+      "continueBtn": "Proceed with Quotation",
+      "flatPriceLabel": "Flat price per m²",
+      "calculatedTotalLabel": "Estimated Total Cost"
+    },
+    "planes": [
+      {
+        "id": "esencial",
+        "nombre": "Essential",
+        "descripcion": "Ideal for projects seeking quick and clear conceptualization."
+      },
+      {
+        "id": "integral",
+        "nombre": "Comprehensive",
+        "descripcion": "Complete architectural and technical solution with detailed deliverables."
+      }
+    ],
+    "tipos_proyecto": [
+      {
+        "id": "vivienda_vis",
+        "nombre": "Social Housing (VIS)",
+        "tarifas": {
+          "esencial": {
+            "tipo": "plano",
+            "valor_m2": 38191
+          },
+          "integral": {
+            "tipo": "plano",
+            "valor_m2": 50400
+          }
+        },
+        "entregables": {
+          "esencial": [
+            "Design booklet",
+            "Materials brief",
+            "Moodboard",
+            "Floor layout plan",
+            "INHABI reading",
+            "Five renders"
+          ],
+          "integral": [
+            "Design booklet",
+            "Materials brief",
+            "Moodboard",
+            "Floor layout plan",
+            "Ten renders",
+            "30-second video",
+            "INHABI reading",
+            "Carpentry details",
+            "Accent wall sections",
+            "Budget estimate",
+            "Lighting plan"
+          ]
+        }
+      },
+      {
+        "id": "interiores_vivienda",
+        "nombre": "Residential Interiors",
+        "tarifas": {
+          "esencial": {
+            "tipo": "escalonado",
+            "base": { "hasta_m2": 65, "valor_fijo": 2500000 },
+            "rangos": [
+              { "desde_m2": 66, "hasta_m2": 100, "valor_m2_adic": 32500 },
+              { "desde_m2": 101, "hasta_m2": 200, "valor_m2_adic": 26700 },
+              { "desde_m2": 201, "hasta_m2": null, "valor_m2_adic": 21000 }
+            ]
+          },
+          "integral": {
+            "tipo": "escalonado",
+            "base": { "hasta_m2": 65, "valor_fijo": 3300000 },
+            "rangos": [
+              { "desde_m2": 66, "hasta_m2": 100, "valor_m2_adic": 42800 },
+              { "desde_m2": 101, "hasta_m2": 200, "valor_m2_adic": 35300 },
+              { "desde_m2": 201, "hasta_m2": null, "valor_m2_adic": 27700 }
+            ]
+          }
+        },
+        "entregables": {
+          "esencial": [
+            "Design booklet",
+            "Materials brief",
+            "Moodboard",
+            "Floor layout plan",
+            "INHABI reading",
+            "Five renders"
+          ],
+          "integral": [
+            "Design booklet",
+            "Materials brief",
+            "Moodboard",
+            "Floor layout plan",
+            "Ten renders",
+            "30-second video",
+            "INHABI reading",
+            "Carpentry details",
+            "Accent wall sections",
+            "Budget estimate",
+            "Lighting plan"
+          ]
+        }
+      },
+      {
+        "id": "local_comercial",
+        "nombre": "Commercial Space",
+        "tarifas": {
+          "esencial": {
+            "tipo": "escalonado",
+            "base": { "hasta_m2": 40, "valor_fijo": 2650000 },
+            "rangos": [
+              { "desde_m2": 41, "hasta_m2": 100, "valor_m2_adic": 55900 },
+              { "desde_m2": 101, "hasta_m2": 250, "valor_m2_adic": 46100 },
+              { "desde_m2": 251, "hasta_m2": null, "valor_m2_adic": 36200 }
+            ]
+          },
+          "integral": {
+            "tipo": "escalonado",
+            "base": { "hasta_m2": 40, "valor_fijo": 3230000 },
+            "rangos": [
+              { "desde_m2": 41, "hasta_m2": 100, "valor_m2_adic": 68600 },
+              { "desde_m2": 101, "hasta_m2": 250, "valor_m2_adic": 56500 },
+              { "desde_m2": 251, "hasta_m2": null, "valor_m2_adic": 44400 }
+            ]
+          }
+        },
+        "entregables": {
+          "esencial": [
+            "Design booklet",
+            "Materials brief",
+            "Moodboard",
+            "Floor layout plan",
+            "INHABI reading",
+            "Five renders",
+            "Facade proposal"
+          ],
+          "integral": [
+            "Design booklet",
+            "Materials brief",
+            "Moodboard",
+            "Floor layout plan",
+            "Ten renders",
+            "30-second video",
+            "INHABI reading",
+            "Carpentry details",
+            "Accent wall sections",
+            "Budget estimate",
+            "Lighting plan",
+            "Two sections",
+            "Facade as applicable"
+          ]
+        }
+      },
+      {
+        "id": "oficinas",
+        "nombre": "Offices",
+        "tarifas": {
+          "esencial": null,
+          "integral": {
+            "tipo": "escalonado",
+            "base": { "hasta_m2": 40, "valor_fijo": 3230000 },
+            "rangos": [
+              { "desde_m2": 41, "hasta_m2": 100, "valor_m2_adic": 68600 },
+              { "desde_m2": 101, "hasta_m2": 250, "valor_m2_adic": 56500 },
+              { "desde_m2": 251, "hasta_m2": null, "valor_m2_adic": 44400 }
+            ]
+          }
+        },
+        "entregables": {
+          "esencial": [],
+          "integral": [
+            "Design booklet",
+            "Materials brief",
+            "Moodboard",
+            "Floor layout plan",
+            "Ten renders",
+            "30-second video",
+            "INHABI reading",
+            "Carpentry details",
+            "Accent wall sections",
+            "Budget estimate",
+            "Lighting plan",
+            "Two sections"
+          ]
+        }
+      },
+      {
+        "id": "vivienda_completa",
+        "nombre": "Full Home",
+        "tarifas": {
+          "esencial": null,
+          "integral": {
+            "tipo": "escalonado",
+            "base": { "hasta_m2": 65, "valor_fijo": 6825000 },
+            "rangos": [
+              { "desde_m2": 66, "hasta_m2": 150, "valor_m2_adic": 89200 },
+              { "desde_m2": 151, "hasta_m2": 300, "valor_m2_adic": 73500 },
+              { "desde_m2": 301, "hasta_m2": null, "valor_m2_adic": 57800 }
+            ]
+          }
+        },
+        "entregables": {
+          "esencial": [],
+          "integral": [
+            "Design booklet",
+            "Materials brief",
+            "Moodboard",
+            "Floor layout plans per level",
+            "Twenty total renders",
+            "30-second video",
+            "INHABI reading",
+            "Carpentry details",
+            "Accent wall sections",
+            "Budget estimate",
+            "Lighting plan",
+            "Four facades",
+            "Four sections",
+            "Location plan"
+          ]
+        }
+      }
+    ]
+  }
+}

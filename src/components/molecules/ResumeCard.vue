@@ -4,99 +4,200 @@
       <LogoComponent
         class="resume__head_logo"
         icon
-        text />
+        text
+      />
       <div class="resume__head_title">Resumen</div>
       <div class="resume__head_actions">
         <div
           class="btn btn__small"
-          @click="show = false">
+          @click="show = false"
+        >
           Cerrar
         </div>
       </div>
     </div>
 
     <div class="resume__content">
+      <!-- VISTA A: REMODELACIÓN (Carrusel de Imágenes Combo + Estilo) -->
       <div
+        v-if="type === 'remodelacion'"
         class="resume__content_images"
-        :class="{ 'is-hidden-mobile': activeTab !== 'resumen' }">
+        :class="{ 'is-hidden-mobile': activeTab !== 'resumen' }"
+      >
         <div class="resume__content_images--title">
           <AppIcons
             size="24"
             icon="combos"
             :combo="data.combo"
-            fill="var(--accent)" />
+            fill="var(--accent)"
+          />
           {{ data.combo }} <strong style="margin: 0 0.5rem">|</strong>
           <AppIcons
             size="24"
             icon="estilo"
             :estilo="data.estilo"
-            fill="var(--accent)" />
+            fill="var(--accent)"
+          />
           {{ data.estilo }}
         </div>
+
         <div class="resume__content_images--wrapper">
-          <div class="resume__content_images--img">
-            <img
-              :src="IMG(`combos/${data.estilo}/bano/${data.combo}`)"
-              alt="Vista Baño" />
-          </div>
-          <div class="resume__content_images--img">
-            <img
-              :src="IMG(`combos/${data.estilo}/cocina/${data.combo}`)"
-              alt="Vista Cocina" />
+          <!-- Visor de imagen activa -->
+          <div class="carousel__viewport">
+            <Transition name="slide" mode="out-in">
+              <div :key="currentImageIndex" class="carousel__slide">
+                <img
+                  :src="imagesList[currentImageIndex]?.src"
+                  :alt="imagesList[currentImageIndex]?.alt"
+                />
+                <span class="carousel__tag">{{ imagesList[currentImageIndex]?.label }}</span>
+              </div>
+            </Transition>
+
+            <!-- Botones de navegación (solo se muestran si hay más de 1 imagen) -->
+            <template v-if="imagesList.length > 1">
+              <button
+                type="button"
+                class="carousel__btn carousel__btn--prev"
+                @click="prevImage"
+                aria-label="Imagen anterior"
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                class="carousel__btn carousel__btn--next"
+                @click="nextImage"
+                aria-label="Siguiente imagen"
+              >
+                ›
+              </button>
+
+              <!-- Indicadores de puntos (dots) -->
+              <div class="carousel__dots">
+                <button
+                  v-for="(_, idx) in imagesList"
+                  :key="idx"
+                  type="button"
+                  class="carousel__dot"
+                  :class="{ 'carousel__dot--active': idx === currentImageIndex }"
+                  @click="currentImageIndex = idx"
+                ></button>
+              </div>
+            </template>
           </div>
         </div>
       </div>
 
+      <!-- VISTA B: DISEÑO (Entregables Incluidos) -->
       <div
+        v-else-if="type === 'diseno'"
+        class="resume__content_deliverables"
+        :class="{ 'is-hidden-mobile': activeTab !== 'resumen' }"
+      >
+        <div class="resume__content_deliverables--title">
+          {{ data.proyectoNombre || 'Proyecto de Diseño' }}
+          <strong style="margin: 0 0.5rem">|</strong>
+          {{ data.planNombre || 'Integral' }}
+        </div>
+        <div class="resume__content_deliverables--wrapper">
+          <div class="deliverables_card">
+            <div class="deliverables_card_header">Entregables Incluidos</div>
+            <ul class="deliverables_list">
+              <li
+                v-for="(item, idx) in (data.entregables || [])"
+                :key="idx"
+              >
+                {{ item }}
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECCIÓN LATERAL: AMBIENTES O ESPECIFICACIONES -->
+      <div
+        v-if="type === 'remodelacion'"
         class="resume__content_ambients"
-        :class="{ 'is-hidden-mobile': activeTab !== 'resumen' }">
+        :class="{ 'is-hidden-mobile': activeTab !== 'resumen' }"
+      >
         <div
           class="resume__content_ambients_ambient"
           v-for="espacio in activeEspacios"
-          :key="espacio.key">
+          :key="espacio.key"
+        >
           <AppIcons
             class="resume__content_ambients_ambient--icon"
             :icon="espacio.nombre"
-            size="20" />
+            size="20"
+          />
           <span>{{ espacio.count }} {{ espacio.label }}</span>
         </div>
       </div>
 
       <div
+        v-else-if="type === 'diseno'"
+        class="resume__content_specs"
+        :class="{ 'is-hidden-mobile': activeTab !== 'resumen' }"
+      >
+        <div class="spec_item">
+          <span class="spec_label">Ubicación</span>
+          <strong class="spec_value">{{ data.datos?.apartamento?.ciudad || 'N/A' }}</strong>
+        </div>
+        <div class="spec_item">
+          <span class="spec_label">Área del Proyecto</span>
+          <strong class="spec_value">{{ data.area || 0 }} m²</strong>
+        </div>
+        <div class="spec_item highlight">
+          <span class="spec_label">Inversión Estimada</span>
+          <strong class="spec_value">{{ data.costoFormateado }}</strong>
+        </div>
+      </div>
+
+      <!-- PREVISUALIZACIÓN DEL MENSAJE -->
+      <div
         class="resume__content_message"
-        :class="{ 'is-hidden-mobile': activeTab !== 'mensaje' }">
+        :class="{ 'is-hidden-mobile': activeTab !== 'mensaje' }"
+      >
         <pre class="message_preview">{{ message }}</pre>
       </div>
     </div>
 
+    <!-- PESTAÑAS MOBILE -->
     <div class="resume__tabs">
       <button
         type="button"
         class="resume__tabs_btn"
         :class="{ 'resume__tabs_btn--active': activeTab === 'resumen' }"
-        @click="activeTab = 'resumen'">
+        @click="activeTab = 'resumen'"
+      >
         Resumen
       </button>
       <button
         type="button"
         class="resume__tabs_btn"
         :class="{ 'resume__tabs_btn--active': activeTab === 'mensaje' }"
-        @click="activeTab = 'mensaje'">
+        @click="activeTab = 'mensaje'"
+      >
         Detalle
       </button>
     </div>
 
-    <!-- Botón de Confirmación Fijo -->
+    <!-- FOOTER Y ACCIONES -->
     <div class="resume__footer">
       <div class="resume__terms_check">
-        <input 
-          type="checkbox" 
-          id="acceptedTerms" 
-          v-model="acceptedTerms" 
+        <input
+          type="checkbox"
+          id="acceptedTerms"
+          v-model="acceptedTerms"
         />
         <label for="acceptedTerms">
-          Acepto los 
-          <button type="button" class="btn__link" @click="showTermsModal = true">
+          Acepto los
+          <button
+            type="button"
+            class="btn__link"
+            @click="showTermsModal = true"
+          >
             Términos, Condiciones y Tratamiento de Datos
           </button>
         </label>
@@ -108,18 +209,19 @@
         rel="noopener noreferrer"
         class="btn btn__success"
         :class="{ 'btn__disabled': !acceptedTerms }"
+        @click="handleConfirm"
       >
         Confirmar cotización vía WhatsApp
       </a>
     </div>
-    <!-- Componente Modal Importado -->
+
     <TermsModal v-model:show="showTermsModal" />
   </div>
 </template>
 
 <script setup>
 import { ref, computed } from 'vue'
-import { IMG } from '@/composables/useInhabiStore'
+import { IMG, WA } from '@/composables/useInhabiStore'
 import AppIcons from '@/components/atoms/AppIcons.vue'
 import LogoComponent from '@/components/LogoComponent.vue'
 import TermsModal from '@/components/molecules/TermsAndConditions.vue'
@@ -129,15 +231,57 @@ const props = defineProps({
     type: Object,
     default: () => ({}),
   },
+  type: {
+    type: String,
+    default: 'remodelacion',
+    validator: (val) => ['remodelacion', 'diseno'].includes(val),
+  },
 })
 
-// Pestaña activa en dispositivos móviles ('resumen' | 'mensaje')
-const activeTab = ref('resumen')
+const emit = defineEmits(['select'])
 
+const show = defineModel('show', { type: Boolean, default: false })
+const activeTab = ref('resumen')
 const acceptedTerms = ref(false)
 const showTermsModal = ref(false)
 
-// Mapeo dinámico y filtrado de ambientes activos
+// Estado del carrusel de imágenes
+const currentImageIndex = ref(0)
+
+const imagesList = computed(() => {
+  if (props.type !== 'remodelacion' || !props.data?.combo || !props.data?.estilo) return []
+  return [
+    {
+      src: IMG(`combos/${props.data.estilo}/bano/${props.data.combo}`),
+      alt: 'Vista Baño',
+      label: 'Baño',
+    },
+    {
+      src: IMG(`combos/${props.data.estilo}/cocina/${props.data.combo}`),
+      alt: 'Vista Cocina',
+      label: 'Cocina',
+    },
+  ]
+})
+
+const nextImage = () => {
+  if (imagesList.value.length === 0) return
+  currentImageIndex.value = (currentImageIndex.value + 1) % imagesList.value.length
+}
+
+const prevImage = () => {
+  if (imagesList.value.length === 0) return
+  currentImageIndex.value =
+    (currentImageIndex.value - 1 + imagesList.value.length) % imagesList.value.length
+}
+
+const clienteNombreCompleto = computed(() => {
+  const p = props.data?.datos?.personales || {}
+  const nombre = p.nombre || ''
+  const apellido = p.apellido || ''
+  return `${nombre} ${apellido}`.trim() || 'Cliente'
+})
+
 const activeEspacios = computed(() => {
   if (!props.data?.espacios) return []
 
@@ -160,10 +304,31 @@ const activeEspacios = computed(() => {
     })
 })
 
-// Generación del mensaje formateado
 const message = computed(() => {
   const p = props.data?.datos?.personales || {}
   const a = props.data?.datos?.apartamento || {}
+
+  if (props.type === 'diseno') {
+    return `Hola, mi nombre es *${p.nombre || ''} ${p.apellido || ''}*
+Estoy interesad@ en realizar un proyecto de diseño con inhabi.co
+
+Quisiera que revisaran esta cotización para iniciar con nuestro proyecto:
+
+*Proyecto:* ${props.data?.proyectoNombre || 'N/A'}
+*Plan:* ${props.data?.planNombre || 'N/A'}
+*Inversión Estimada:* ${props.data?.costoFormateado || 'N/A'}
+
+*Datos Personales:*
+Nombre: ${p.nombre || ''} ${p.apellido || ''}
+Teléfono: ${p.telefono || ''}
+Correo: ${p.email || ''}
+
+*Datos del Inmueble:*
+Dirección: ${a.direccion || ''}
+Ciudad: ${a.ciudad || ''}
+Área: ${props.data?.area || a.area || 0} m²
+Altura: ${a.altura || 2.4} m`
+  }
 
   return `Hola, mi nombre es *${p.nombre || ''}*
 Estoy interesad@ en realizar una cotización con inhabi.co
@@ -189,14 +354,14 @@ Ciudad: ${a.ciudad || ''}
 Altura: ${a.altura || ''}`
 })
 
-// Enlace codificado para la API de WhatsApp
 const whatsappUrl = computed(() => {
-  const phone = '573142670224'
-  return `https://wa.me/${phone}?text=${encodeURIComponent(message.value)}`
+  return `https://wa.me/${WA}?text=${encodeURIComponent(message.value)}`
 })
 
-// Control de visibilidad mediante v-model:show
-const show = defineModel('show', { type: Boolean, default: false })
+const handleConfirm = () => {
+  if (!acceptedTerms.value) return
+  emit('select')
+}
 </script>
 
 <style lang="scss" scoped>
@@ -225,8 +390,8 @@ const show = defineModel('show', { type: Boolean, default: false })
     height: 3.5rem;
     &_logo {
       height: 1.1rem;
-      :deep(*){
-        fill:var(--dark-hover);
+      :deep(*) {
+        fill: var(--dark-hover);
       }
     }
   }
@@ -239,7 +404,6 @@ const show = defineModel('show', { type: Boolean, default: false })
     flex-direction: column;
     gap: 1.25rem;
 
-    /* Estructura CSS Grid para escritorio */
     @media (min-width: 42rem) {
       display: grid;
       grid-template-areas:
@@ -252,13 +416,13 @@ const show = defineModel('show', { type: Boolean, default: false })
       width: 100%;
     }
 
-    /* Ocultamiento condicional exclusivo de Mobile */
     @media (max-width: 41.98rem) {
       .is-hidden-mobile {
         display: none !important;
       }
     }
 
+    /* CONTENEDOR DE IMÁGENES / CARRUSEL */
     &_images {
       border: 1px solid var(--accent);
       border-radius: var(--radius-md);
@@ -271,7 +435,6 @@ const show = defineModel('show', { type: Boolean, default: false })
       }
 
       &--title {
-        text-transform: capitalize;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -291,30 +454,72 @@ const show = defineModel('show', { type: Boolean, default: false })
       }
 
       &--wrapper {
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
         padding: 1rem;
-        width: calc(100% - 2rem);
-        margin: auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+      }
+    }
 
-        @media (min-width: 42rem) {
-          flex-direction: column;
-          width: 35rem;
-          margin: auto;
-        }
+    &_deliverables {
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+
+      @media (min-width: 42rem) {
+        grid-area: images;
       }
 
-      &--img {
-        position: relative;
-        aspect-ratio: 16/9;
-        width: 100%;
+      &--title {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 3rem;
+        background: var(--accent);
+        padding: 0 1rem;
+        color: var(--dark-hover);
+        font-weight: 900;
+        font-family: var(--font-cursive);
+        font-size: 1.25rem;
+        font-style: italic;
+      }
 
-        img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          border-radius: 0.5rem;
+      &--wrapper {
+        padding: 1rem;
+        overflow-y: auto;
+
+        .deliverables_card {
+          &_header {
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+          }
+
+          .deliverables_list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+
+            li {
+              font-size: 0.95rem;
+              color: #eee;
+              padding-bottom: 0.4rem;
+              border-bottom: 1px dashed color-mix(in srgb, var(--accent) 30%, transparent);
+
+              &:last-child {
+                border-bottom: none;
+              }
+            }
+          }
         }
       }
     }
@@ -355,6 +560,45 @@ const show = defineModel('show', { type: Boolean, default: false })
       }
     }
 
+    &_specs {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+
+      @media (min-width: 42rem) {
+        grid-area: ambients;
+      }
+
+      .spec_item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 0.75rem 1rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--accent);
+
+        .spec_label {
+          color: #ccc;
+          font-size: 0.95rem;
+        }
+
+        .spec_value {
+          color: #fff;
+          font-size: 1.1rem;
+        }
+
+        &.highlight {
+          background: color-mix(in srgb, var(--accent) 15%, transparent);
+
+          .spec_value {
+            color: var(--accent);
+            font-size: 1.25rem;
+          }
+        }
+      }
+    }
+
     &_message {
       display: flex;
       flex-direction: column;
@@ -380,7 +624,6 @@ const show = defineModel('show', { type: Boolean, default: false })
     }
   }
 
-  /* Pestañas de navegación Mobile */
   &__tabs {
     overflow: hidden;
     display: flex;
@@ -391,7 +634,7 @@ const show = defineModel('show', { type: Boolean, default: false })
     border-radius: var(--radius-md);
 
     @media (min-width: 42rem) {
-      display: none; // Se oculta en pantallas grandes
+      display: none;
     }
 
     &_btn {
@@ -413,19 +656,128 @@ const show = defineModel('show', { type: Boolean, default: false })
     }
   }
 
-  /* Footer con botón de acción */
   &__footer {
-    padding: 0.75rem 1rem;
-    padding-bottom: 2rem;
+    padding: 0.75rem 1rem 2rem;
     flex-shrink: 0;
-    display:flex;
+    display: flex;
     flex-direction: column;
-    justify-content:center;
-    align-items:center;
+    justify-content: center;
+    align-items: center;
   }
 }
 
-// Estilos adicionales para el checkbox en ResumeCard.vue
+/* ESTILOS DEL CARRUSEL DE IMÁGENES */
+.carousel {
+  &__viewport {
+    position: relative;
+    width: 100%;
+    max-width: 36rem;
+    aspect-ratio: 16 / 9;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__slide {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  &__tag {
+    position: absolute;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    background: rgba(0, 0, 0, 0.7);
+    color: var(--accent);
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    border: 1px solid var(--accent);
+    backdrop-filter: blur(4px);
+  }
+
+  &__btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.6);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    z-index: 2;
+
+    &:hover {
+      background: var(--accent);
+      color: var(--dark-hover);
+    }
+
+    &--prev {
+      left: 0.5rem;
+    }
+
+    &--next {
+      right: 0.5rem;
+    }
+  }
+
+  &__dots {
+    position: absolute;
+    bottom: 0.75rem;
+    right: 0.75rem;
+    display: flex;
+    gap: 0.4rem;
+    z-index: 2;
+  }
+
+  &__dot {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &--active {
+      background: var(--accent);
+      transform: scale(1.2);
+    }
+  }
+}
+
+/* Transición suave para las imágenes */
+.slide-enter-active,
+.slide-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.slide-enter-from,
+.slide-leave-to {
+  opacity: 0;
+}
+
 .resume__terms_check {
   display: flex;
   align-items: center;
@@ -434,7 +786,7 @@ const show = defineModel('show', { type: Boolean, default: false })
   font-size: 0.825rem;
   color: var(--text-muted, #ccc);
 
-  input[type="checkbox"] {
+  input[type='checkbox'] {
     accent-color: var(--accent);
     width: 1.1rem;
     height: 1.1rem;
@@ -452,4 +804,8 @@ const show = defineModel('show', { type: Boolean, default: false })
   }
 }
 
+.btn__disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
 </style>

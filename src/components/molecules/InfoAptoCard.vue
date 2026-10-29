@@ -9,7 +9,9 @@
     </div>
 
     <div class="card__fields">
-      <div class="card__field">
+      <div
+        class="card__field"
+        v-id="direccion">
         <label>Dirección</label>
         <input
           type="text"
@@ -17,7 +19,9 @@
           placeholder="Calle / Cra / Tv..." />
       </div>
 
-      <div class="card__field">
+      <div
+        class="card__field"
+        v-if="ciudad">
         <label>Ciudad</label>
         <input
           type="text"
@@ -26,7 +30,9 @@
       </div>
 
       <!-- Campo con Slider de Área (20m² a 120m²) -->
-      <div class="card__field card__field--full">
+      <div
+        :class="[ 'card__field card__field--full', !areaEnabled ? 'card__field_disabled' : '']"
+        v-if="area">
         <div class="card__field_header">
           <label>Área aproximada</label>
           <span class="card__field_value">{{ apartamento.area || 20 }} m²</span>
@@ -44,7 +50,9 @@
         </div>
       </div>
 
-      <div class="card__field card__field--full">
+      <div
+        :class="['card__field card__field--full', !alturaEnabled ? 'card__field_disabled' : '']"
+>
         <div class="card__field_header">
           <label>Área aproximada</label>
           <span class="card__field_value">{{ apartamento.altura || 2.4 }} m²</span>
@@ -73,6 +81,30 @@ defineProps({
   sizeIcon: {
     type: Number,
     default: 18,
+  },
+  altura: {
+    type: Boolean,
+    default: true,
+  },
+  area: {
+    type: Boolean,
+    default: true,
+  },
+  direccion: {
+    type: Boolean,
+    default: true,
+  },
+  ciudad: {
+    type: Boolean,
+    default: true,
+  },
+  alturaEnabled: {
+    type: Boolean,
+    default: true,
+  },
+  areaEnabled: {
+    type: Boolean,
+    default: true,
   },
 })
 
@@ -155,6 +187,11 @@ const isComplete = computed(() => {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
+
+    &_disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
 
     &--full {
       grid-column: 1 / -1;
