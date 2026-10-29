@@ -253,15 +253,6 @@ usePageSeo({
   keywords: 'diseño de interiores, arquitectura, visualización, profesional, Inhabi, cotización',
 })
 
-const props = defineProps({
-  lang: {
-    type: String,
-    default: 'es',
-    validator: (val) => ['es', 'en'].includes(val),
-  },
-})
-
-const emit = defineEmits(['select'])
 
 const espacio = defineModel('espacio', {
   type: Object,

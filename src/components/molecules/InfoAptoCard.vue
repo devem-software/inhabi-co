@@ -11,7 +11,7 @@
     <div class="card__fields">
       <div
         class="card__field"
-        v-id="direccion">
+        id="direccion">
         <label>Dirección</label>
         <input
           type="text"
@@ -21,6 +21,7 @@
 
       <div
         class="card__field"
+        id="ciudad"
         v-if="ciudad">
         <label>Ciudad</label>
         <input

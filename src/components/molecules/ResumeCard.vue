@@ -229,7 +229,7 @@ import TermsModal from '@/components/molecules/TermsAndConditions.vue'
 const props = defineProps({
   data: {
     type: Object,
-    default: () => ({}),
+    default: () => [],
   },
   type: {
     type: String,
