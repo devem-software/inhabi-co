@@ -1,23 +1,20 @@
 <template>
   <CleanLayout
     badge="diseño"
-    theme="light"
-  >
+    theme="light">
     <template #eyebrow>Visualiza el potencial de tu espacio</template>
     <template #title>Inhabi - Diseño</template>
     <template #content>
       <div
         class="page"
-        v-if="catalog"
-      >
+        v-if="catalog">
         <!-- Barra de navegación fija / Pasos -->
         <div class="page__selection">
           <a
             v-for="(s, i) in steps"
             :key="i"
             :href="`#${s.id}`"
-            :class="['step', s.selected ? 'accent' : '']"
-          >
+            :class="['step', s.selected ? 'accent' : '']">
             {{ s.label }}
           </a>
         </div>
@@ -25,15 +22,13 @@
         <!-- Contenedor principal -->
         <div
           class="page__content"
-          :class="{ 'page__content--has-complete': isSelectionComplete }"
-        >
+          :class="{ 'page__content--has-complete': isSelectionComplete }">
           <div class="page__content_eyebrow"></div>
 
           <!-- Paso 1: Tipo de Proyecto -->
           <h2
             class="page__content_step"
-            id="proyecto"
-          >
+            id="proyecto">
             1. {{ catalog.ui.step1 }}
           </h2>
           <div class="projects-grid">
@@ -42,13 +37,11 @@
               :key="proyecto.id"
               class="project-card"
               :class="{ 'project-card--active': proyectoSeleccionadoId === proyecto.id }"
-              @click="seleccionarProyecto(proyecto)"
-            >
+              @click="seleccionarProyecto(proyecto)">
               <div class="project-card__title">{{ proyecto.nombre }}</div>
               <div
                 class="project-card__badge"
-                v-if="!proyecto.tarifas.esencial"
-              >
+                v-if="!proyecto.tarifas.esencial">
                 {{ catalog.ui.onlyIntegral }}
               </div>
             </div>
@@ -57,8 +50,7 @@
           <!-- Paso 2: Ingreso de Área (m²) -->
           <h2
             class="page__content_step"
-            id="area"
-          >
+            id="area">
             2. {{ catalog.ui.step2 }}
           </h2>
           <div class="area">
@@ -73,8 +65,7 @@
                 step="1"
                 :value="areaActual"
                 @input="actualizarArea"
-                class="area__slider_input"
-              />
+                class="area__slider_input" />
               <div class="area__slider_value">{{ areaActual }} m²</div>
             </div>
             <div class="area__slider_labels">
@@ -86,8 +77,7 @@
           <!-- Paso 3: Selección de Plan -->
           <h2
             class="page__content_step"
-            id="plan"
-          >
+            id="plan">
             3. {{ catalog.ui.step3 }}
           </h2>
           <div class="planes-grid">
@@ -98,39 +88,33 @@
                 'plan-card--active': planSeleccionado === 'esencial',
                 'plan-card--disabled': !proyectoActual || !proyectoActual.tarifas.esencial,
               }"
-              @click="proyectoActual?.tarifas.esencial && seleccionarPlan('esencial')"
-            >
+              @click="proyectoActual?.tarifas.esencial && seleccionarPlan('esencial')">
               <div class="plan-card__header">
                 <h3>{{ getPlanNombre('esencial') }}</h3>
                 <div
                   class="plan-card__price"
-                  v-if="proyectoActual?.tarifas.esencial"
-                >
+                  v-if="proyectoActual?.tarifas.esencial">
                   {{ formatPrecio(costoEsencial) }}
                 </div>
                 <div
                   class="plan-card__price plan-card__price--unavailable"
-                  v-else
-                >
+                  v-else>
                   {{ catalog.ui.notApplicable }}
                 </div>
               </div>
 
               <p
                 class="plan-card__notice"
-                v-if="proyectoActual && !proyectoActual.tarifas.esencial"
-              >
+                v-if="proyectoActual && !proyectoActual.tarifas.esencial">
                 {{ catalog.ui.onlyIntegralNotice }}
               </p>
 
               <ul
                 v-else-if="proyectoActual"
-                class="plan-card__list"
-              >
+                class="plan-card__list">
                 <li
                   v-for="(item, idx) in proyectoActual.entregables.esencial"
-                  :key="idx"
-                >
+                  :key="idx">
                   {{ item }}
                 </li>
               </ul>
@@ -143,33 +127,28 @@
                 'plan-card--active': planSeleccionado === 'integral',
                 'plan-card--disabled': !proyectoActual,
               }"
-              @click="proyectoActual && seleccionarPlan('integral')"
-            >
+              @click="proyectoActual && seleccionarPlan('integral')">
               <div class="plan-card__ribbon">{{ catalog.ui.recommended }}</div>
               <div class="plan-card__header">
                 <h3>{{ getPlanNombre('integral') }}</h3>
                 <div
                   class="plan-card__price"
-                  v-if="proyectoActual"
-                >
+                  v-if="proyectoActual">
                   {{ formatPrecio(costoIntegral) }}
                 </div>
                 <div
                   class="plan-card__price plan-card__price--unavailable"
-                  v-else
-                >
+                  v-else>
                   {{ catalog.ui.notApplicable }}
                 </div>
               </div>
 
               <ul
                 v-if="proyectoActual"
-                class="plan-card__list"
-              >
+                class="plan-card__list">
                 <li
                   v-for="(item, idx) in proyectoActual.entregables.integral"
-                  :key="idx"
-                >
+                  :key="idx">
                   {{ item }}
                 </li>
               </ul>
@@ -179,42 +158,33 @@
           <!-- Paso 4: Datos Personales y del Inmueble -->
           <h2
             class="page__content_step"
-            id="datos"
-          >
+            id="datos">
             4. Llena con tus datos
           </h2>
           <div class="data">
             <InfoClientCard
               class="data__item"
-              v-model:personales="cotizacion.datos.personales"
-            />
+              v-model:personales="cotizacion.datos.personales" />
             <InfoAptoCard
               class="data__item"
               v-model:apartamento="cotizacion.datos.apartamento"
               :areaEnabled="false"
-              :alturaEnabled="false"
-            />
+              :alturaEnabled="false" />
           </div>
 
           <!-- Banner Fijo Inferior al Tener Selección Completa -->
           <Transition name="fade">
             <div
               v-if="isSelectionComplete"
-              class="data__complete_bar"
-            >
+              class="data__complete_bar">
               <div class="data__complete_bar_info">
-                <div class="data__complete_bar_title">
-                  {{ proyectoActual?.nombre }} — {{ getPlanNombre(planSeleccionado) }}
-                </div>
-                <div class="data__complete_bar_price">
-                  {{ areaActual }} m² | Total: {{ formatPrecio(costoSeleccionado) }} {{ catalog.moneda }}
-                </div>
+                <div class="data__complete_bar_title">{{ proyectoActual?.nombre }} — {{ getPlanNombre(planSeleccionado) }}</div>
+                <div class="data__complete_bar_price">{{ areaActual }} m² | Total: {{ formatPrecio(costoSeleccionado) }} {{ catalog.moneda }}</div>
               </div>
               <button
                 type="button"
                 class="btn btn__big btn__success"
-                @click="showResumeModal = true"
-              >
+                @click="showResumeModal = true">
                 REVISAR RESUMEN Y CONTINUAR
               </button>
             </div>
@@ -227,8 +197,7 @@
           v-model:show="showResumeModal"
           type="diseno"
           :data="resumePayload"
-          @select="emitirSeleccion"
-        />
+          @select="emitirSeleccion" />
       </div>
     </template>
   </CleanLayout>
@@ -247,12 +216,10 @@ import datosPlanes from '@/data/servicios/diseno.json'
 
 usePageSeo({
   title: 'Inhabi - Diseño',
-  description:
-    'Visualiza el potencial de tu espacio con Inhabi, cotiza tu proyecto de diseño de interiores y arquitectura.',
+  description: 'Visualiza el potencial de tu espacio con Inhabi, cotiza tu proyecto de diseño de interiores y arquitectura.',
   image: 'servicios-diseno.png',
   keywords: 'diseño de interiores, arquitectura, visualización, profesional, Inhabi, cotización',
 })
-
 
 const espacio = defineModel('espacio', {
   type: Object,
@@ -295,7 +262,7 @@ watch(
       cotizacion.value.datos.apartamento.area = newArea
     }
   },
-  { immediate: true }
+  { immediate: true },
 )
 
 const areaActual = computed(() => cotizacion.value.datos.apartamento?.area || 20)
@@ -405,12 +372,7 @@ const steps = computed(() => [
 ])
 
 const isSelectionComplete = computed(() => {
-  return (
-    Boolean(proyectoSeleccionadoId.value) &&
-    Boolean(areaModificada.value) &&
-    Boolean(planSeleccionado.value) &&
-    isDatosComplete.value
-  )
+  return Boolean(proyectoSeleccionadoId.value) && Boolean(areaModificada.value) && Boolean(planSeleccionado.value) && isDatosComplete.value
 })
 
 const getPlanNombre = (planId) => {
@@ -504,7 +466,7 @@ const emitirSeleccion = () => {
     padding-bottom: 3rem;
     transition: padding-bottom 0.4s ease-in-out;
     width: 100%;
-    max-width:64rem;
+    max-width: 64rem;
     margin: 0 auto;
 
     &--has-complete {
