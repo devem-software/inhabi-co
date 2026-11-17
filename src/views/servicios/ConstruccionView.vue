@@ -12,7 +12,7 @@ import { usePageSeo } from '@/composables/usePageSeo.js'
 usePageSeo({
   title: 'Inhabi - Construcción',
   description:
-    'Quieres empezar un nuevo sueño?, contactanos y te ayudaremos a construir tu proyecto de vivienda, oficina o apartamento. Nuestro equipo de profesionales te acompañará en cada paso del proceso de construcción, asegurando que tu proyecto se realice con calidad y eficiencia.',
+    '¿Quieres empezar un nuevo sueño? Contáctanos y te ayudaremos a construir tu proyecto de vivienda, oficina o apartamento. Nuestro equipo de profesionales te acompañará en cada paso del proceso de construcción, asegurando que tu proyecto se realice con calidad y eficiencia.',
   image: 'servicios-construccion.jpg',
   keywords: 'construcción, profesional, oficina, apartamento, hogar, Inhabi, cotización, diseño de interiores',
 })

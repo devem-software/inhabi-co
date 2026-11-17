@@ -158,7 +158,7 @@ const langAria = computed(() => (store.lang === 'es' ? 'Switch to English' : 'Ca
       </button>
 
       <router-link
-        to="/cotiza"
+        to="/servicios/remodelacion"
         class="nav-cta"
         @click="closeMenu">
         {{ t.nav.cotizar }}
@@ -237,7 +237,7 @@ const langAria = computed(() => (store.lang === 'es' ? 'Switch to English' : 'Ca
           </button>
 
           <router-link
-            to="/cotiza"
+            to="/servicios/remodelacion"
             class="btn"
             @click="closeMenu">
             {{ t.nav.cotizar }}

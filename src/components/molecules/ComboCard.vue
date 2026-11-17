@@ -7,7 +7,7 @@
       <div class="combo__presentation_description">
         <div :class="['combo__presentation_description--title', selected ? 'select' : '']">
           <AppIcons
-          class="combo__presentation_description--title-icon"
+            class="combo__presentation_description--title-icon"
             icon="combos"
             :combo="title" />
           {{ title }}
@@ -123,7 +123,6 @@ const viewList = ref(false)
   --combo-img-bg: linear-gradient(var(--light), var(--dark-soft));
 
   position: relative;
-  max-width: 30rem;
   width: 100%;
   overflow: hidden;
   border: 1px solid var(--combo-border);
@@ -183,9 +182,9 @@ const viewList = ref(false)
         font-family: var(--font-cursive);
         font-size: 2.5rem;
         text-transform: uppercase;
-        &-icon{
+        &-icon {
           :deep(path) {
-            fill:var(--combo-accent);
+            fill: var(--combo-accent);
           }
         }
       }

@@ -1,5 +1,5 @@
 <template>
-  <div :class="['card', isComplete ? 'active' : '']">
+  <div :class="['card', isComplete ? 'active' : '', theme == 'dark' ? 'dark' : 'light']">
     <div class="card__title">
       <AppIcon
         icon="home"
@@ -32,7 +32,7 @@
 
       <!-- Campo con Slider de Área (20m² a 120m²) -->
       <div
-        :class="[ 'card__field card__field--full', !areaEnabled ? 'card__field_disabled' : '']"
+        :class="['card__field card__field--full', !areaEnabled ? 'card__field_disabled' : '']"
         v-if="area">
         <div class="card__field_header">
           <label>Área aproximada</label>
@@ -51,9 +51,7 @@
         </div>
       </div>
 
-      <div
-        :class="['card__field card__field--full', !alturaEnabled ? 'card__field_disabled' : '']"
->
+      <div :class="['card__field card__field--full', !alturaEnabled ? 'card__field_disabled' : '']">
         <div class="card__field_header">
           <label>Área aproximada</label>
           <span class="card__field_value">{{ apartamento.altura || 2.4 }} m²</span>
@@ -79,6 +77,10 @@ import { computed, onMounted } from 'vue'
 import AppIcon from '@/components/atoms/AppIcons.vue'
 
 defineProps({
+  theme: {
+    type: String,
+    default: 'dark',
+  },
   sizeIcon: {
     type: Number,
     default: 18,
@@ -134,10 +136,21 @@ const isComplete = computed(() => {
 <style lang="scss" scoped>
 .card {
   --color-text: var(--ink-muted);
+  --background: var(--light);
+  &.dark {
+    --color-text: var(--ink-muted-accent);
+    --background: var(--dark);
+  }
 
   &.active {
-    --color-text: var(--accent);
+    --color-text: var(--ink-dark);
     --box-shadow: 0 0 0.5rem 0 var(--accent);
+    border-color: var(--accent);
+    background:var(--accent);
+    input[type="text"] {
+      background:var(--light) ;
+      color: var(--ink-dark) ;
+    }
   }
 
   display: flex;
@@ -146,7 +159,6 @@ const isComplete = computed(() => {
   padding: 1rem;
   border-radius: 1rem;
   border: 1px solid var(--color-text);
-  box-shadow: var(--box-shadow, none);
   transition: all 0.2s ease-in-out;
   &:hover {
     border-color: var(--accent);
@@ -157,6 +169,8 @@ const isComplete = computed(() => {
     flex-direction: row;
     align-items: center;
     gap: 0.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-text);
 
     &_icon {
       width: 3rem;
@@ -164,6 +178,7 @@ const isComplete = computed(() => {
       display: flex;
       justify-content: center;
       align-items: center;
+      opacity: 1;
 
       &:deep(path) {
         fill: var(--color-text);
@@ -212,23 +227,26 @@ const isComplete = computed(() => {
     }
 
     label {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-family: var(--font-classic);
+      font-size: .8rem;
+      font-weight: 700;
       color: var(--color-text);
       text-transform: uppercase;
     }
 
-    input[type='text'] {
-      background: var(--dark-soft);
-      border: 1px solid var(--color-text);
+    input[type="text"] {
+      background: color-mix(in srgb, var(--background), transparent 90%);
       border-radius: 0.5rem;
       padding: 0.5rem 0.75rem;
-      color: var(--light);
-      font-family: var(--font-sans);
+      color: var(--color-text);
+      font-weight: 700;
+      font-family: var(--font-classic);
       outline: none;
+      border: 1px solid var(--accent);
 
       &:focus {
-        border-color: var(--accent);
+        border: 1px solid var(--color-text);
+        background: color-mix(in srgb, var(--background) 30%, transparent);
       }
     }
   }
@@ -239,7 +257,7 @@ const isComplete = computed(() => {
     width: 100%;
     height: 0.5rem;
     border-radius: 0.25rem;
-    background: var(--dark-hover, rgba(255, 255, 255, 0.1));
+    background: var(--ink-soft-accent);
     outline: none;
     margin-top: 0.5rem;
     cursor: pointer;
@@ -250,6 +268,7 @@ const isComplete = computed(() => {
       height: 1.25rem;
       border-radius: 50%;
       background: var(--color-text);
+      border: 2px solid var(--background);
       cursor: pointer;
       transition: transform 0.1s ease;
     }
@@ -261,9 +280,9 @@ const isComplete = computed(() => {
     &_labels {
       display: flex;
       justify-content: space-between;
-      font-family: var(--font-mono);
+      font-family: var(--font-classic);
       font-size: 0.7rem;
-      color: var(--ink-muted);
+      color: var(--color-text);
       margin-top: 0.25rem;
     }
   }

@@ -1,5 +1,5 @@
 <template>
-  <div :class="['card', isComplete ? 'active' : '']">
+  <div :class="['card', isComplete ? 'active' : '', theme == 'dark' ? 'dark' : 'light']">
     <div class="card__title">
       <AppIcon
         icon="usercard"
@@ -46,6 +46,10 @@ import { computed } from 'vue'
 import AppIcon from '@/components/atoms/AppIcons.vue'
 
 defineProps({
+  theme: {
+    type: String,
+    default: 'dark',
+  },
   sizeIcon: {
     type: Number,
     default: 18,
@@ -71,10 +75,21 @@ const isComplete = computed(() => {
 <style lang="scss" scoped>
 .card {
   --color-text: var(--ink-muted);
+  --background: var(--light);
+  &.dark {
+    --color-text: var(--ink-muted-accent);
+    --background: var(--dark);
+  }
 
   &.active {
-    --color-text: var(--accent);
+    --color-text: var(--ink-dark);
     --box-shadow: 0 0 0.5rem 0 var(--accent);
+    border-color: var(--accent);
+    background: var(--accent);
+    input {
+      background: var(--light);
+      color: var(--ink-dark);
+    }
   }
 
   display: flex;
@@ -83,7 +98,6 @@ const isComplete = computed(() => {
   padding: 1rem;
   border-radius: 1rem;
   border: 1px solid var(--color-text);
-  box-shadow: var(--box-shadow, none);
   transition: all 0.2s ease-in-out;
   &:hover {
     border-color: var(--accent);
@@ -94,6 +108,8 @@ const isComplete = computed(() => {
     flex-direction: row;
     align-items: center;
     gap: 0.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-text);
 
     &_icon {
       width: 3rem;
@@ -127,23 +143,26 @@ const isComplete = computed(() => {
     gap: 0.25rem;
 
     label {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-family: var(--font-classic);
+      font-size: 0.8rem;
+      font-weight: 700;
       color: var(--color-text);
       text-transform: uppercase;
     }
 
     input {
-      background: var(--dark-soft);
-      border: 1px solid var(--color-text);
+      background: color-mix(in srgb, var(--background), transparent 90%);
       border-radius: 0.5rem;
       padding: 0.5rem 0.75rem;
-      color: var(--light);
-      font-family: var(--font-sans);
+      color: var(--color-text);
+      font-weight: 700;
+      font-family: var(--font-classic);
       outline: none;
+      border: 1px solid var(--accent);
 
       &:focus {
-        border-color: var(--accent);
+        border: 1px solid var(--color-text);
+        background: color-mix(in srgb, var(--background) 50%, transparent);
       }
     }
   }

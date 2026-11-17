@@ -11,6 +11,9 @@
         <h1 class="section__head-title">
           <slot name="title" />
         </h1>
+        <p class="section_head-subtitle">
+          <slot name="subtitle"/>
+        </p>
       </header>
 
       <nav
@@ -106,6 +109,8 @@ defineProps({
     margin: 1rem 0;
   }
   &__content {
+  max-width: 90rem;
+  margin:auto
   }
   &__contact {
     position: absolute;

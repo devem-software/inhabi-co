@@ -146,7 +146,7 @@ const handleShareClick = async (event, networkId) => {
   flex-direction: row;
   gap: 1rem;
   position: relative;
-  border-bottom: 1px solid var(--ink-soft-accent, #ccc);
+  border-bottom: 1px solid var(--ink-muted, #ccc);
   width: fit-content;
   padding-right: 2vw;
   padding-bottom: 1vh;
@@ -162,7 +162,7 @@ const handleShareClick = async (event, networkId) => {
     font-weight: 500;
     font-size: 0.75rem;
     text-transform: uppercase;
-    color: var(--ink-soft-accent, #666);
+    color: var(--ink-muted, #666);
     margin-right: auto;
   }
 
@@ -174,6 +174,9 @@ const handleShareClick = async (event, networkId) => {
     justify-content: center;
     align-items: center;
     border-radius: 0.5rem;
+    :deep(.svg__wrapper) {
+      fill: var(--ink-muted);
+    }
     transition:
       transform 0.2s ease,
       background-color 0.2s ease;
@@ -183,7 +186,7 @@ const handleShareClick = async (event, networkId) => {
       transform: translateY(-2px);
 
       :deep(.svg__wrapper) {
-        fill: var(--light, #ffffff) !important;
+        fill: var(--dark, #ffffff) !important;
       }
     }
   }

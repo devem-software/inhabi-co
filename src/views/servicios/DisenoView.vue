@@ -2,8 +2,9 @@
   <CleanLayout
     badge="diseño"
     theme="light">
-    <template #eyebrow>Visualiza el potencial de tu espacio</template>
-    <template #title>Inhabi - Diseño</template>
+    <template #eyebrow>{{catalog.ui.eyebrow}}</template>
+    <template #title>{{catalog.ui.title}}</template>
+    <template #subtitle>{{catalog.ui.subtitle}}</template>
     <template #content>
       <div
         class="page"
@@ -15,7 +16,7 @@
             :key="i"
             :href="`#${s.id}`"
             :class="['step', s.selected ? 'accent' : '']">
-            {{ s.label }}
+            {{ s.id.toUpperCase() }}
           </a>
         </div>
 
@@ -56,6 +57,7 @@
           <div class="area">
             <div class="area__title">
               <label>Área aproximada</label>
+              <div class="area__title_value">{{ areaActual }} m²</div>
             </div>
             <div class="area__slider">
               <input
@@ -66,7 +68,6 @@
                 :value="areaActual"
                 @input="actualizarArea"
                 class="area__slider_input" />
-              <div class="area__slider_value">{{ areaActual }} m²</div>
             </div>
             <div class="area__slider_labels">
               <span>{{ espacio.min || 14 }} m²</span>
@@ -122,13 +123,13 @@
 
             <!-- Plan Integral -->
             <div
-              class="plan-card plan-card--featured"
+              class="plan-card"
               :class="{
                 'plan-card--active': planSeleccionado === 'integral',
                 'plan-card--disabled': !proyectoActual,
               }"
               @click="proyectoActual && seleccionarPlan('integral')">
-              <div class="plan-card__ribbon">{{ catalog.ui.recommended }}</div>
+              <div class="plan-card__ribbon btn btn__big btn__outine">{{ catalog.ui.recommended }}</div>
               <div class="plan-card__header">
                 <h3>{{ getPlanNombre('integral') }}</h3>
                 <div
@@ -159,13 +160,15 @@
           <h2
             class="page__content_step"
             id="datos">
-            4. Llena con tus datos
+            4. {{catalog.ui.step4}}
           </h2>
           <div class="data">
             <InfoClientCard
+              theme="light"
               class="data__item"
               v-model:personales="cotizacion.datos.personales" />
             <InfoAptoCard
+              theme="light"
               class="data__item"
               v-model:apartamento="cotizacion.datos.apartamento"
               :areaEnabled="false"
@@ -185,7 +188,7 @@
                 type="button"
                 class="btn btn__big btn__success"
                 @click="showResumeModal = true">
-                REVISAR RESUMEN Y CONTINUAR
+                {{catalog.ui.seeResume}}
               </button>
             </div>
           </Transition>
@@ -216,7 +219,7 @@ import datosPlanes from '@/data/servicios/diseno.json'
 
 usePageSeo({
   title: 'Inhabi - Diseño',
-  description: 'Visualiza el potencial de tu espacio con Inhabi, cotiza tu proyecto de diseño de interiores y arquitectura.',
+  description: 'Visualiza el potencial de tu espacio con Inhabi; cotiza tu proyecto de diseño de interiores y arquitectura.',
   image: 'servicios-diseno.png',
   keywords: 'diseño de interiores, arquitectura, visualización, profesional, Inhabi, cotización',
 })
@@ -543,7 +546,10 @@ const emitirSeleccion = () => {
     border-color: var(--ink);
     background: var(--accent);
     box-shadow: 0 0.5rem 0.5rem -0.25rem var(--accent);
-    color: var(--dark);
+    color: var(--ink-muted);
+    .project-card__badge{
+      border:1px solid var(--ink-muted);
+    }
 
     &:hover {
       box-shadow: 0 0.5rem 0.5rem -0.25rem var(--accent);
@@ -551,34 +557,47 @@ const emitirSeleccion = () => {
   }
 
   &__title {
-    font-family: var(--font-cursive);
+    font-family: var(--font-classic);
     font-size: clamp(1.315rem, 2vw, 2rem);
     color: var(--dark-hover);
-    font-weight: 300;
+    font-weight: 500;
     text-align: center;
   }
 
   &__badge {
     font-size: 0.75rem;
-    background-color: var(--ink-accent);
+    background-color: var(--accent);
     color: var(--dark);
     padding: 0.25rem 0.6rem;
     border-radius: 0.5rem;
     font-weight: 700;
+    box-shadow: 0 .125rem .25rem -2px var(--ink-muted);
   }
 }
 
 .area {
-  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   justify-content: center;
   align-items: center;
+  width: 100%;
+  max-width: 30rem;
+  min-width: 20rem;
+  margin: 0 auto;
 
   &__title {
     color: var(--ink-dark);
     font-weight: 500;
+    display:flex;
+    flex-direction: row;
+    width: 100%;
+    justify-content: space-between;
+    align-items:center;
+    &_value{
+      font-size: 2rem;
+      font-family: var(--font-cursive);
+    }
   }
 
   &__slider {
@@ -593,6 +612,27 @@ const emitirSeleccion = () => {
     &_input {
       width: 100%;
       cursor: pointer;
+      background: var(--light);
+      border: 1px solid var(--accent);
+      appearance: none;
+      appearance: none;
+      height: 0.5rem;
+      border-radius: 0.25rem;
+      outline: none;
+      &::-webkit-slider-thumb {
+        appearance: none;
+        width: 1.25rem;
+        height: 1.25rem;
+        border-radius: 50%;
+        background: var(--ink-accent);
+        box-shadow: 0 0.185rem 0.25rem -2px var(--ink-dark);
+        cursor: pointer;
+        transition: transform 0.1s ease;
+      }
+
+      &::-webkit-slider-thumb:hover {
+        transform: scale(1.15);
+      }
     }
 
     &_value {
@@ -619,8 +659,8 @@ const emitirSeleccion = () => {
   width: 100%;
   min-width: 20rem;
   max-width: 30rem;
-  background: color-mix(in srgb, var(--dark) 30%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+  background: var(--light);
+  border: 1px solid var(--accent);
   border-radius: 1rem;
   padding: 2rem;
   cursor: pointer;
@@ -635,45 +675,48 @@ const emitirSeleccion = () => {
   &--active {
     border-color: var(--accent);
     background: color-mix(in srgb, var(--accent) 10%, transparent);
+    background: var(--accent);
     box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 20%, transparent);
+    * {
+      color: var(--dark-hover) !important;
+    }
   }
 
   &--disabled {
-    opacity: 0.5;
+    opacity: 0.25;
     cursor: not-allowed;
-    border-color: transparent;
   }
 
   &__ribbon {
     position: absolute;
-    top: -0.75rem;
+    top: -1.5rem;
+    height:3rem;
     right: 1.5rem;
-    background-color: var(--accent);
     color: var(--dark);
-    font-size: 0.8rem;
-    font-weight: bold;
-    padding: 0.25rem 0.75rem;
-    border-radius: 0.5rem;
+    box-shadow: 0 .125rem .25rem -2px var(--ink-muted);
+    border:1px solid var(--ink-soft-accent);
   }
 
   &__header {
-    margin-bottom: 1.5rem;
+    // margin-bottom: 1.5rem;
 
     h3 {
       font-size: 1.5rem;
-      margin-bottom: 0.5rem;
     }
   }
 
   &__price {
-    font-size: 1.8rem;
     font-weight: bold;
-    color: var(--accent);
+    color: var(--ink-muted-accent);
+    font-family: var(--font-cursive);
+    font-size:2.5rem;
+    margin: 1.5rem 0;
 
     &--unavailable {
-      font-size: 1.1rem;
+      font-size: 1.25rem;
       opacity: 0.6;
       color: inherit;
+      display:none;
     }
   }
 
@@ -691,6 +734,8 @@ const emitirSeleccion = () => {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+    font-weight: 700;
+    color: var(--ink-muted);
 
     li {
       font-size: 0.95rem;

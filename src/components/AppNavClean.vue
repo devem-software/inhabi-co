@@ -17,8 +17,8 @@
     <div class="nav__actions">
       <router-link
         v-if="props.cotizar"
-        to="/cotiza"
-        class="nav__actions_action btn btn__small">
+        to="/servicios/remodelacion"
+        class="nav__actions_action btn">
         {{ t.nav.cotizar }}
       </router-link>
     </div>

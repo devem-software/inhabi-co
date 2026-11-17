@@ -169,7 +169,7 @@ const nextImage = () => {
       >
     </div>
   </div>
-  <ContactButton :message="encodeURIComponent(t.hola)" />
+  <ContactButton :message="t.hola" />
 </template>
 
 <style scoped lang="scss">
@@ -193,8 +193,8 @@ const nextImage = () => {
   flex-direction: column;
   min-height: 100vh;
   overflow-y: auto;
-  background: var(--ink, #12110e);
-  color: var(--cream, #f3f0e9);
+  background: var(--light);
+  color: var(--dark);
   padding-top: 4rem;
   padding-bottom: 4rem;
 }
@@ -234,11 +234,11 @@ const nextImage = () => {
   width: 100%;
   margin: 0 0 20px 0;
   padding-bottom: 16px;
-  border-bottom: 1px solid rgba(243, 240, 233, 0.15);
   font-family: 'Instrument Serif', serif;
   font-weight: 400;
   font-size: clamp(28px, 4vw, 56px);
   line-height: 1;
+  color: var(--ink-dark);
 }
 
 /* ============================================================
@@ -285,7 +285,7 @@ const nextImage = () => {
   width: 7rem;
   height: 2rem;
   padding: 0 0.25rem;
-  background: color-mix(in srgb, var(--dark-soft), transparent);
+  background: color-mix(in srgb, var(--ink-muted), transparent);
   backdrop-filter: blur(0.5rem);
   border-radius: 2rem;
 
@@ -297,8 +297,7 @@ const nextImage = () => {
     width: 1.5rem;
     height: 1.5rem;
     font-size: 2rem;
-    color: var(--light-accent);
-    background: var(--ink-soft-accent);
+    background: var(--dark);
     border-radius: 2rem;
     cursor: pointer;
     &::before {
@@ -328,7 +327,7 @@ const nextImage = () => {
 
   .counter {
     @include mono-label($weight: 500);
-    color: var(--light-accent);
+    color: var(--ink-dark);
   }
 }
 
@@ -344,7 +343,7 @@ const nextImage = () => {
   @include mono-label($size: 10px, $tracking: 0.2em);
   display: block;
   margin-bottom: 6px;
-  color: var(--light);
+  color: var(--ink-dark);
 }
 
 .body-text {
@@ -352,17 +351,17 @@ const nextImage = () => {
   font-size: 1rem;
   font-weight: 500;
   line-height: 1.5;
-  color: var(--ink-soft-accent);
+  color: var(--dark);
 }
 
 .review-box {
   margin: 0;
   padding-left: 1rem;
-  border-left: 4px solid var(--light);
+  border-left: 4px solid var(--ink-accent);
   font-family: var(--font-cursive);
   font-size: 1.25rem;
   line-height: 1.3;
-  color: var(--ink-soft-accent);
+  color: var(--ink-dark);
 }
 
 /* ============================================================

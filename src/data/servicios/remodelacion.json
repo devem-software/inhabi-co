@@ -1,0 +1,54 @@
+{
+  "es": {
+    "badge": "VIS",
+    "eyebrow": "Diseños que inspiran",
+    "title": "Inhabi - Remodelación VIS",
+    "subtitle": "Siempre queremos que te sientas acompañado, por lo que a continuación te vamos a ofrecer paso a paso la elección de la remodelación para tu apartamento",
+    "steps": {
+      "combo": "Combo",
+      "style": "Estilo",
+      "ambients": "Ambientes",
+      "data": "Datos"
+    },
+    "titles": {
+      "step1": "Escoge un combo",
+      "step2": "Selecciona un estilo",
+      "step3": "Elige los espacios que vas a remodelar",
+      "step4": "Llena con tus datos"
+    },
+    "actions": {
+      "choose": "Elegir",
+      "chosen": "Elegido"
+    },
+    "complete": {
+      "message": "Revisa la información antes de continuar",
+      "button": "ENVÍANOS TU PROYECTO, DEL RESTO NOS ENCARGAMOS NOSOTROS"
+    }
+  },
+  "en": {
+    "badge": "VIS",
+    "eyebrow": "Designs that inspire",
+    "title": "Inhabi - VIS Remodeling",
+    "subtitle": "We always want you to feel supported, so below we will guide you step by step through choosing the remodeling for your apartment",
+    "steps": {
+      "combo": "Combo",
+      "style": "Style",
+      "ambients": "Spaces",
+      "data": "Details"
+    },
+    "titles": {
+      "step1": "Choose a combo",
+      "step2": "Select a style",
+      "step3": "Choose the spaces you want to remodel",
+      "step4": "Enter your details"
+    },
+    "actions": {
+      "choose": "Choose",
+      "chosen": "Chosen"
+    },
+    "complete": {
+      "message": "Review your information before continuing",
+      "button": "SEND US YOUR PROJECT, WE'LL TAKE CARE OF THE REST"
+    }
+  }
+}

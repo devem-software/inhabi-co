@@ -2,8 +2,9 @@
   <CleanLayout
     badge="VIS"
     :cotizar="false">
-    <template #eyebrow>Diseños que inspiran</template>
-    <template #title>Inhabi - Remodelación VIS</template>
+    <template #eyebrow>{{catalog.eyebrow}}</template>
+    <template #title>{{catalog.title}}</template>
+    <template #subtitle>{{catalog.subtitle}}</template>
     <template #content>
       <div class="page">
         <!-- Barra de progreso / Pasos -->
@@ -21,15 +22,11 @@
         <div
           class="page__content"
           :class="{ 'page__content--has-complete': isCotizacionComplete }">
-          <div class="page__content_eyebrow">
-            Siempre queremos que te sientas acompañado, por lo que a continuacion te vamos a ofrecer paso a paso la eleccion de la remodelación para tu apartamento
-          </div>
-
           <!-- Paso 1: Combos -->
           <h2
             class="page__content_step"
             id="combo">
-            1. Escoge un combo
+            1. {{catalog.titles.step1}}
           </h2>
           <div class="combos">
             <ComboCard
@@ -55,7 +52,7 @@
           <h2
             class="page__content_step"
             id="estilo">
-            2. Selecciona un estilo
+            2. {{catalog.titles.step2}}
           </h2>
           <div class="styles">
             <StyleCard
@@ -81,7 +78,7 @@
           <h2
             class="page__content_step"
             id="ambientes">
-            3. Elige los espacios que vas a remodelar
+            3. {{catalog.titles.step3}}
           </h2>
           <div class="ambients">
             <AmbientCard
@@ -96,7 +93,7 @@
           <h2
             class="page__content_step"
             id="datos">
-            4. Llena con tus datos
+            4. {{catalog.titles.step4}}
           </h2>
           <div class="data">
             <InfoClientCard
@@ -112,12 +109,12 @@
             <div
               v-if="isCotizacionComplete"
               class="data__complete">
-              <div class="data__complete_title">Revisa la información antes de continuar</div>
+              <div class="data__complete_title">{{catalog.complete.message}}</div>
               <div>
                 <div
                   class="data__complete_btn btn btn__big btn__success"
                   @click="showConfirm = true">
-                  ENVÍANOS TU PROYECTO, DEL RESTO NOS ENCARGAMOS NOSOTROS
+                  {{catalog.complete.button}}
                 </div>
               </div>
             </div>
@@ -146,6 +143,9 @@ import InfoAptoCard from '@/components/molecules/InfoAptoCard.vue'
 import ResumeCard from '@/components/molecules/ResumeCard.vue'
 import { store, COMBOS, STYLES, ICON_AMBIENTS } from '@/composables/useInhabiStore.js'
 import { usePageSeo } from '@/composables/usePageSeo.js'
+import datosRemodelacion from '@/data/servicios/remodelacion.json'
+
+const catalog = computed(() => datosRemodelacion[store.lang] || datosRemodelacion.es)
 
 usePageSeo({
   title: 'Inhabi - VIS',
@@ -323,7 +323,7 @@ const showConfirm = ref(false)
   &__item {
     width: 100%;
     min-width: 20rem;
-    max-width: 30rem;
+    max-width: 22rem;
   }
 }
 
@@ -334,11 +334,6 @@ const showConfirm = ref(false)
   gap: 2rem;
 }
 
-.data__item {
-  display: flex;
-  flex-direction: column;
-  width: 40rem;
-}
 
 .data {
   &__complete {
