@@ -47,10 +47,9 @@ const onScroll = () => {
 }
 
 onMounted(() => {
-  // Comprobamos el sessionStorage solo cuando ya estamos en el navegador
-  // const hasSeenIntro = sessionStorage.getItem(STORAGE_INTRO_KEY) === 'true'
-  // showIntro.value = !hasSeenIntro
-  showIntro.value = true
+  Comprobamos el sessionStorage solo cuando ya estamos en el navegador
+  const hasSeenIntro = sessionStorage.getItem(STORAGE_INTRO_KEY) === 'true'
+  showIntro.value = !hasSeenIntro
 
   window.addEventListener('scroll', onScroll, { passive: true })
   onScroll()
