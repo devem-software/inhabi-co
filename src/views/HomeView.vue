@@ -16,7 +16,11 @@ import ContactButton from '@/components/atoms/ContactButton.vue'
 import { usePageSeo } from '@/composables/usePageSeo.js'
 
 usePageSeo({
-  title: 'Inhabi.co',
+  title: 'Inhabi | Diseño de Interiores, Arquitectura y Remodelación en Bogotá',
+  description:
+    'Transformamos espacios con diseño de interiores, arquitectura, construcción y remodelación integral de apartamentos VIS y residenciales en Bogotá. ¡Cotiza tu proyecto con Inhabi!',
+  image: 'inhabi-home.jpg',
+  keywords: 'Inhabi, diseño de interiores, arquitectura, remodelación de apartamentos, acabados VIS, renovación integral, construcción, Bogotá',
 })
 
 /* Control del intro de la página */
@@ -44,8 +48,9 @@ const onScroll = () => {
 
 onMounted(() => {
   // Comprobamos el sessionStorage solo cuando ya estamos en el navegador
-  const hasSeenIntro = sessionStorage.getItem(STORAGE_INTRO_KEY) === 'true'
-  showIntro.value = !hasSeenIntro
+  // const hasSeenIntro = sessionStorage.getItem(STORAGE_INTRO_KEY) === 'true'
+  // showIntro.value = !hasSeenIntro
+  showIntro.value = true
 
   window.addEventListener('scroll', onScroll, { passive: true })
   onScroll()

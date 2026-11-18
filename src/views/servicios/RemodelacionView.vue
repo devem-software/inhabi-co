@@ -148,11 +148,11 @@ import datosRemodelacion from '@/data/servicios/remodelacion.json'
 const catalog = computed(() => datosRemodelacion[store.lang] || datosRemodelacion.es)
 
 usePageSeo({
-  title: 'Inhabi - VIS',
+  title: 'Inhabi - Remodelación VIS y Obra Gris',
   description:
-    'Cotiza tu proyecto de remodelación de obra gris o apartamento VIS con Inhabi, elige entre nuestros combos y estilos para transformar tu espacio.',
+    'Cotiza la remodelación de tu apartamento VIS o en obra gris con Inhabi y elige entre nuestros paquetes y estilos para transformar tu hogar.',
   image: 'servicios-remodelacion.png',
-  keywords: 'remodelación, VIS, combos, estilos, Inhabi, cotización, diseño de interiores',
+  keywords: 'remodelación, obra gris, VIS, apartamentos VIS, paquetes, estilos, Inhabi, cotización, diseño de interiores, Bogotá',
 })
 
 const detailsCombos = ref(COMBOS)

@@ -11,11 +11,9 @@ const props = defineProps({
   altPrefix: { type: String, default: 'Cliente' },
   repeat: { type: Number, default: 2 },
   pauseOnHover: { type: Boolean, default: true },
-  /** Si es false, la marquesina se anima incluso con prefers-reduced-motion */
   respectReducedMotion: { type: Boolean, default: true },
 })
 
-/* ── Normalización + resolución única de IMG() ───────────── */
 const items = computed(() =>
   props.images.map((item, i) => {
     const isObj = item && typeof item === 'object'
@@ -25,7 +23,6 @@ const items = computed(() =>
   }),
 )
 
-/* ── Repetimos el set N veces para cubrir el viewport ────── */
 const loop = computed(() => {
   const out = []
   for (let r = 0; r < props.repeat; r++) {
@@ -47,7 +44,6 @@ const rootStyle = computed(() => ({
   '--marquee-duration': `${props.duration}s`,
 }))
 
-/* ── Animación con Web Animations API ────────────────────── */
 </script>
 
 <template>
@@ -81,9 +77,6 @@ const rootStyle = computed(() => ({
 </template>
 
 <style scoped>
-/* ============================================================
-   MARQUEE — sin @keyframes, la animación la maneja WAAPI
-   ============================================================ */
 
 .marquee-section {
   width: 100%;

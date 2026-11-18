@@ -1170,9 +1170,11 @@ function copyColor(hex, token) {
 import { usePageSeo } from '@/composables/usePageSeo.js'
 
 usePageSeo({
-  title: 'Inhabi - Guia de diseño',
-  description: 'Guia de diseño de Inhabi, los detalles uno de los pilares de nuestro trabajo',
+  title: 'Inhabi - Guía de Diseño y Estándares Visuales',
+  description:
+    'Explora la guía de diseño de Inhabi: tipografía, paleta cromática y estándares visuales que reflejan el cuidado por los detalles en cada proyecto.',
   image: '/seo/inhabi-social.jpg',
+  keywords: 'guía de diseño, sistema de diseño, identidad de marca, diseño de interiores, arquitectura, Inhabi, Bogotá',
 }) // ← toma title/description/image de route.meta
 </script>
 

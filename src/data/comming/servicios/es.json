@@ -6,8 +6,14 @@
       "img": "diseno",
       "title": "DISEÑO",
       "kw": "CONCEPTO · IDENTIDAD · ESPACIO",
-      "d": "Traducimos tu forma de habitar en un proyecto único — presencial o remoto. Exploramos materiales, luz y proporción para crear espacios que se sienten tan bien como se ven.",
-      "list": ["Diseño arquitectónico", "Diseño de interiores", "Mobiliario a medida", "Visualización 3D", "Diseño remoto internacional"]
+      "d": "Traducimos tu forma de habitar en un proyecto único, presencial o remoto. Exploramos materiales, luz y proporción para crear espacios que se sienten tan bien como se ven.",
+      "list": [
+        "Diseño arquitectónico",
+        "Diseño de interiores",
+        "Mobiliario a medida",
+        "Visualización 3D",
+        "Diseño remoto internacional"
+      ]
     },
     {
       "id": "remodelacion",
@@ -15,8 +21,13 @@
       "img": "remodelacion",
       "title": "REMODELACIÓN DE OBRA GRIS",
       "kw": "ESTRUCTURA · EFICIENCIA · 60 DÍAS",
-      "d": "Transformamos el espacio desde cero: pisos, paredes, techos y acabados, en un plazo máximo de 60 días. Un solo equipo, un solo presupuesto, un solo responsable de principio a fin.",
-      "list": ["Pisos y paredes", "Instalaciones", "Acabados", "Entrega en 60 días"]
+      "d": "Transformamos el espacio desde cero: pisos, paredes, techos y acabados en un plazo máximo de 60 días. Un solo equipo, un solo presupuesto, un solo responsable de principio a fin.",
+      "list": [
+        "Pisos y paredes",
+        "Instalaciones",
+        "Acabados",
+        "Entrega en 60 días"
+      ]
     },
     {
       "id": "integral",
@@ -25,7 +36,12 @@
       "title": "REMODELACIÓN INTEGRAL",
       "kw": "TRANSFORMACIÓN · DETALLE · CONFIANZA",
       "d": "Renovamos espacios ya construidos con el mismo rigor de un proyecto de diseño desde cero: cocinas, baños, mobiliario a medida y acabados de alto nivel.",
-      "list": ["Cocinas y baños", "Mobiliario a medida", "Acabados de alto nivel", "Acompañamiento en cada etapa"]
+      "list": [
+        "Cocinas y baños",
+        "Mobiliario a medida",
+        "Acabados de alto nivel",
+        "Acompañamiento en cada etapa"
+      ]
     },
     {
       "id": "construccion",
@@ -34,7 +50,11 @@
       "title": "DISEÑO Y CONSTRUCCIÓN",
       "kw": "INTEGRAL · PRECISIÓN · UN SOLO RESPONSABLE",
       "d": "Diseñamos y construimos el mismo proyecto, de principio a fin, bajo evaluación previa de alcance y presupuesto.",
-      "list": ["Proyectos integrales", "Obra bajo nuestro propio diseño", "Evaluación previa de viabilidad"]
+      "list": [
+        "Proyectos integrales",
+        "Obra bajo nuestro propio diseño",
+        "Evaluación previa de viabilidad"
+      ]
     },
     {
       "id": "consultoria",
@@ -42,8 +62,13 @@
       "img": "consultoria",
       "title": "CONSULTORÍA",
       "kw": "ESTRATEGIA · VIABILIDAD · VALOR",
-      "d": "Acompañamos tu proyecto con criterio técnico y estratégico. Evaluamos viabilidad, alcance y presupuesto antes de invertir el primer peso.",
-      "list": ["Estudios de viabilidad", "Presupuestos y cronogramas", "Interventoría", "Recibo de obra (antes y después de la entrega)"]
+      "d": "Acompañamos tu proyecto con criterio técnico y estratégico. Evaluamos viabilidad, alcance y presupuesto antes de que inviertas el primer peso.",
+      "list": [
+        "Estudios de viabilidad",
+        "Presupuestos y cronogramas",
+        "Interventoría",
+        "Recibo de obra (antes y después de la entrega)"
+      ]
     }
   ]
 }

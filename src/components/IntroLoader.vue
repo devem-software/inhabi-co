@@ -1,217 +1,168 @@
 <script setup>
-import { onMounted, onUnmounted } from 'vue'
+import { onMounted, ref } from 'vue'
 import LogoComponent from '@/components/LogoComponent.vue'
-import { store } from '@/composables/useInhabiStore'
 
-const emit = defineEmits(['done'])
-let timer
+const emit = defineEmits(['finished'])
 
-const skip = () => {
-  clearTimeout(timer)
-  cleanup()
-  emit('done')
-}
-const cleanup = () => {
-  window.removeEventListener('wheel', skip)
-  window.removeEventListener('keydown', skip)
-  window.removeEventListener('touchstart', skip)
-}
+const phase = ref('init')
+const isVisible = ref(true)
 
-onMounted(() => {
-  // Ajustado a 4000ms para permitir que las nuevas esperas y animaciones terminen
-  timer = setTimeout(() => emit('done'), 4000)
-  window.addEventListener('wheel', skip, { passive: true })
-  window.addEventListener('keydown', skip)
-  window.addEventListener('touchstart', skip, { passive: true })
-})
-onUnmounted(() => {
-  clearTimeout(timer)
-  cleanup()
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
+onMounted(async () => {
+  // Primer frame limpio con persianas en height: 0px
+  await new Promise((resolve) => requestAnimationFrame(resolve))
+  await new Promise((resolve) => requestAnimationFrame(resolve))
+
+  // 1. Persianas cerradas crecen verticalmente desde el centro hasta 100%
+  phase.value = 'grow'
+  await wait(1000)
+
+  // 2. Persianas se abren hacia los lados revelando el logo detrás (escala 50% -> 100%)
+  phase.value = 'open'
+  await wait(800)
+
+  // 3. Pausa breve con el logo al 100%
+  await wait(300)
+
+  // 4. Desvanecimiento suave revelando la página
+  phase.value = 'reveal'
+  await wait(500)
+
+  isVisible.value = false
+  emit('finished')
 })
 </script>
 
 <template>
   <div
+    v-if="isVisible"
+    class="preloader"
+    :class="`is-${phase}`"
     aria-hidden="true"
-    class="intro-root">
-    <!-- Fondo negro que se dividirá de forma vertical -->
-    <div class="panel panel-left"></div>
-    <div class="panel panel-right"></div>
-
-    <!-- Contenedor general -->
-    <div class="center">
-      <div class="inner">
-        <div class="logo-wrap">
-          <!-- Logo animado con selectores profundos -->
-          <LogoComponent
-            class="animated-logo"
-            icon
-            text />
-        </div>
-        <!-- Subtítulo -->
-        <div class="caption">
-          {{ store.lang === 'en' ? 'Architecture · Interiors' : 'Arquitectura · Interiorismo' }}
-        </div>
+  >
+    <!-- Capa 1 (Debajo de las persianas): Logo centrado que escala de 50% a 100% -->
+    <div class="preloader__stage">
+      <div class="preloader__logo">
+        <LogoComponent icon text/>
       </div>
+    </div>
+
+    <!-- Capa 2 (Encima del logo): Persianas con bordes internos crimson -->
+    <div class="preloader__blinds">
+      <div class="preloader__blind preloader__blind--left" style="border-right:1px solid var(--color-border)"></div>
+      <div class="preloader__blind preloader__blind--right" style="border-left:1px solid var(--color-border)"></div>
     </div>
   </div>
 </template>
 
-<style scoped>
-.intro-root {
+<style scoped lang="scss">
+
+
+.preloader {
+  --color-border: var(--ink-accent);
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: 9999;
+  overflow: hidden;
+  background-color: var(--dark);
+  pointer-events: all;
+  opacity: 1;
+  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &.is-reveal {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* Capa trasera: z-index 1 para estar siempre debajo de las persianas */
+.preloader__stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--dark);
+  visibility: hidden;
+}
+
+/* Se hace visible justo cuando las persianas ya cubrieron el 100% y empiezan a abrirse */
+.preloader.is-open .preloader__stage,
+.preloader.is-reveal .preloader__stage {
+  visibility: visible;
+}
+
+.preloader__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(15rem, 26vw, 50%);
+  min-height: 80px;
+  transform: scale(0.5);
+  transform-origin: center center;
+  will-change: transform;
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+
+  :deep(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.preloader.is-open .preloader__logo,
+.preloader.is-reveal .preloader__logo {
+  transform: scale(1);
+}
+
+/* Capa delantera: z-index 2 para tapar el logo mientras crecen y revelarlo al abrirse */
+.preloader__blinds {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   pointer-events: none;
 }
 
-/* EFECTO PERSIANA (Inicia en 2.8s tras las esperas) */
-.panel {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50.5%;
-  background: #1b1a16;
-}
-.panel-left {
-  left: 0;
-  animation: slideOutLeft 0.8s cubic-bezier(0.76, 0, 0.24, 1) 2.8s forwards;
-}
-.panel-right {
-  right: 0;
-  animation: slideOutRight 0.8s cubic-bezier(0.76, 0, 0.24, 1) 2.8s forwards;
+.preloader__blind {
+  width: 50%;
+  height: 0px;
+  background-color: var(--dark-muted);
+  transform: translateX(0);
+  transition:
+    height 1s cubic-bezier(0.76, 0, 0.24, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Contenedor central (logo y texto), desaparece al abrirse el fondo */
-.center {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: fadeOutCenter 0.4s ease 2.8s forwards;
-}
-.inner {
-  position: relative;
-  width: min(760px, 78vw);
-  display: grid;
-  gap: clamp(18px, 2vw, 28px);
-}
-.logo-wrap {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.preloader.is-open .preloader__blind--left,
+.preloader.is-reveal .preloader__blind--left {
+  border-right: 1px solid var(--color-border);
 }
 
-/*
-  EL LOGO (Contenedor general)
-  Ajustado al 36% para que el icono quede en el centro geométrico perfecto.
-*/
-.animated-logo {
-  width: 100%;
-  /* EL CAMBIO ESTÁ AQUÍ */
-  transform: translateX(40%);
-  animation: centerFullLogo 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.5s forwards;
+.preloader.is-open .preloader__blind--right,
+.preloader.is-reveal .preloader__blind--right {
+  border-left: 1px solid var(--color-border);
 }
 
-/*
-  EL ICONO
-*/
-.animated-logo :deep(.logo__icon) {
-  opacity: 0;
-  /* Ajustamos el transform-origin para que coincida con el centro real del icono */
-  transform-origin: 14% 50%;
-  animation:
-    iconAppear 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards,
-    iconToWhite 0.3s ease-in 1.2s forwards;
+/* Paso 1: Crecen verticalmente hasta el 100% */
+.preloader.is-grow .preloader__blind,
+.preloader.is-open .preloader__blind,
+.preloader.is-reveal .preloader__blind {
+  height: 100%;
 }
 
-/*
-  EL TEXTO (Efecto de empuje)
-*/
-.animated-logo :deep(.logo__text) {
-  opacity: 0;
-  clip-path: inset(0 100% 0 0);
-  animation: revealTextWidth 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.5s forwards;
+/* Paso 2: Se abren lateralmente revelando el logo debajo */
+.preloader.is-open .preloader__blind--left,
+.preloader.is-reveal .preloader__blind--left {
+  transform: translateX(-100%);
 }
 
-/* Subtítulo debajo del logo */
-.caption {
-  text-align: center;
-  font-weight: 500;
-  font-size: clamp(0.75rem, 0.8vw, 1rem);
-  font-family: var(--font-mono);
-  line-height: 1;
-
-  letter-spacing: 0.5em;
-  color: #e6e1d6;
-  text-transform: uppercase;
-  opacity: 0;
-  animation: fadeIn 0.6s ease 2s forwards;
-}
-
-/* ---- KEYFRAMES DEL LOGO ---- */
-
-@keyframes iconAppear {
-  0% {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes iconToWhite {
-  100% {
-    fill: #ffffff !important;
-  }
-}
-
-@keyframes centerFullLogo {
-  100% {
-    transform: translateX(0);
-  }
-}
-
-/* Efecto ancho de texto 0% a 100% */
-@keyframes revealTextWidth {
-  0% {
-    opacity: 1;
-    clip-path: inset(0 100% 0 0);
-  }
-  100% {
-    opacity: 1;
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-/* ---- KEYFRAMES DEL CONTENEDOR Y PUERTAS ---- */
-
-@keyframes fadeIn {
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes slideOutLeft {
-  to {
-    transform: translateX(-100%);
-  }
-}
-
-@keyframes slideOutRight {
-  to {
-    transform: translateX(100%);
-  }
-}
-
-@keyframes fadeOutCenter {
-  to {
-    opacity: 0;
-    transform: scale(0.95);
-  }
+.preloader.is-open .preloader__blind--right,
+.preloader.is-reveal .preloader__blind--right {
+  transform: translateX(100%);
 }
 </style>

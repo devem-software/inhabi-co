@@ -3,7 +3,7 @@
     "badge": "VIS",
     "eyebrow": "Diseños que inspiran",
     "title": "Inhabi - Remodelación VIS",
-    "subtitle": "Siempre queremos que te sientas acompañado, por lo que a continuación te vamos a ofrecer paso a paso la elección de la remodelación para tu apartamento",
+    "subtitle": "Siempre queremos que te sientas acompañado, por lo que a continuación te guiaremos paso a paso en la elección de la remodelación para tu apartamento.",
     "steps": {
       "combo": "Combo",
       "style": "Estilo",
@@ -14,7 +14,7 @@
       "step1": "Escoge un combo",
       "step2": "Selecciona un estilo",
       "step3": "Elige los espacios que vas a remodelar",
-      "step4": "Llena con tus datos"
+      "step4": "Ingresa tus datos"
     },
     "actions": {
       "choose": "Elegir",
@@ -29,7 +29,7 @@
     "badge": "VIS",
     "eyebrow": "Designs that inspire",
     "title": "Inhabi - VIS Remodeling",
-    "subtitle": "We always want you to feel supported, so below we will guide you step by step through choosing the remodeling for your apartment",
+    "subtitle": "We always want you to feel supported, so below we will guide you step by step through choosing the remodeling options for your apartment.",
     "steps": {
       "combo": "Combo",
       "style": "Style",
@@ -44,7 +44,7 @@
     },
     "actions": {
       "choose": "Choose",
-      "chosen": "Chosen"
+      "chosen": "Selected"
     },
     "complete": {
       "message": "Review your information before continuing",

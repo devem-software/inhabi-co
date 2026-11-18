@@ -168,7 +168,7 @@
       },
       "imagenes": ["universidad-libre-bogota-1", "universidad-libre-bogota-2", "universidad-libre-bogota-3"],
       "intervencion": "Architectural Design",
-      "resena": "A mixed-use building designed for corporate offices and postgraduate studies for Universidad Libre. Envisioned as a local landmark highlighting corporate brand colors, its architectural language responds directly to its surroundings through surrounding lush greenery.",
+      "resena": "A mixed-use building designed for corporate offices and postgraduate studies at Universidad Libre. Envisioned as a local landmark highlighting corporate brand colors, its architectural language dialogues directly with its surroundings through lush exterior greenery.",
       "cliente": "Edificio Centenario Universidad Libre – Sede Bogotá"
     },
     {
@@ -182,7 +182,7 @@
       },
       "imagenes": ["liftit-1", "liftit-2", "liftit-3"],
       "intervencion": "Interior Design",
-      "resena": "Growing with identity. This project stems from a new phase for Liftit: team expansion and the need to endow their workspace with a distinct identity. An office crafted to support that growth and strengthen team identity.",
+      "resena": "Growing with identity. This project stems from a new phase for Liftit: team expansion and the need to endow their workspace with a distinct identity. An office crafted to support that growth and strengthen a sense of belonging.",
       "cliente": "Oficina Liftit"
     },
     {
@@ -196,7 +196,7 @@
       },
       "imagenes": ["restaurante-piamontesa-1"],
       "intervencion": "Design & Construction",
-      "resena": "A space created around gathering, fine dining, and the ritual of sharing meals. The proposal conveys the essence of a steakhouse through an immersive atmosphere where nature and interior design blend into an intimate yet sophisticated experience.",
+      "resena": "A space created around gathering, great dining, and the ritual of sharing meals. The proposal conveys the essence of a steakhouse through an immersive atmosphere where nature and interior design blend into an intimate yet sophisticated experience.",
       "cliente": "Restaurante Piamontesa"
     },
     {
@@ -210,12 +210,12 @@
       },
       "imagenes": ["local-piamontesa-1", "local-piamontesa-2", "local-piamontesa-3"],
       "intervencion": "Architectural Design & Construction",
-      "resena": "The project combines an industrial aesthetic with design cues from steakhouse tradition, combining wood, ceramics, steel, and greenery in a sophisticated layout. Open display windows and targeted lighting keep products right in the spotlight.",
+      "resena": "The project combines an industrial aesthetic with design cues from steakhouse tradition, integrating wood, ceramics, steel, and greenery in a sophisticated layout. Open display windows and targeted lighting keep products right in the spotlight.",
       "cliente": "Local Piamontesa"
     },
     {
       "id": 16,
-      "titulo": "LaVaca Lola Store",
+      "titulo": "La Vaca Lola Store",
       "tipo": "comercial",
       "ubicacion": "Tabio, Cundinamarca",
       "uso": "Commercial",
@@ -225,7 +225,7 @@
       "imagenes": ["local-la-vaca-lola-1", "local-la-vaca-lola-2", "local-la-vaca-lola-3"],
       "intervencion": "Design & Construction",
       "resena": "A retail space combining brand identity, rich textures, and functionality. Wood, deep greens, and metal accents foster a warm atmosphere, while accent lighting highlights products and turns merchandising into a core part of the customer experience.",
-      "cliente": "Local LaVaca Lola"
+      "cliente": "Local La Vaca Lola"
     },
     {
       "id": 17,
@@ -252,7 +252,7 @@
       },
       "imagenes": ["lala-cookies-1"],
       "intervencion": "Design & Construction",
-      "resena": "The design concept stems directly from the lalacookies brand identity and its iconic box packaging, whose vibrant colors and fine details make a statement. Architecture and interior design brought the core concept of the box into the retail space while preserving its distinct visual language.",
+      "resena": "The design concept stems directly from the Lala Cookies brand identity and its iconic box packaging, whose vibrant colors and fine details make a statement. Architecture and interior design brought the core concept of the box into the retail space while preserving its distinct visual language.",
       "cliente": "Local Lala Cookies"
     },
     {

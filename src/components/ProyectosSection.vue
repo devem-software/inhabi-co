@@ -5,8 +5,6 @@ import HeroCard from '@/components/HeroCard.vue'
 </script>
 
 <template>
-  <!-- <section id="proyectos" class="section light"> -->
-  <!-- </section> -->
   <div
     id="proyectos"
     class="section light">
@@ -15,7 +13,6 @@ import HeroCard from '@/components/HeroCard.vue'
       <h2 class="title">{{ t.proy.eyebrow }}</h2>
     </div>
 
-    <!-- GRID DE TARJETAS USANDO HeroCard -->
     <div class="grid-cuadrado mt-48">
       <router-link
         v-for="(p, index) in currentTipo"
@@ -32,13 +29,11 @@ import HeroCard from '@/components/HeroCard.vue'
 </template>
 
 <style scoped>
-/* ================= ESTRUCTURA BASE ================= */
 
 .mt-48 {
   margin-top: 48px;
 }
 
-/* ================= GRID CUADRADO ================= */
 .grid-cuadrado {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));

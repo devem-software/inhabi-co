@@ -6,7 +6,7 @@ const description =
   'Diseñamos y ejecutamos proyectos de arquitectura, interiorismo y remodelación en Bogotá. Soluciones integrales, diseño personalizado y ejecución técnica.'
 
 export const seo = {
-  title: 'Inhabi | Arquitectura, interiorismo y remodelaciónes',
+  title: 'Inhabi | Arquitectura, interiorismo y remodelaciones',
   meta: [
     {
       name: 'viewport',

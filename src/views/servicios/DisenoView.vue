@@ -218,10 +218,11 @@ import { store } from '@/composables/useInhabiStore.js'
 import datosPlanes from '@/data/servicios/diseno.json'
 
 usePageSeo({
-  title: 'Inhabi - Diseño',
-  description: 'Visualiza el potencial de tu espacio con Inhabi; cotiza tu proyecto de diseño de interiores y arquitectura.',
+  title: 'Inhabi - Diseño de Interiores y Arquitectura',
+  description:
+    'Visualiza el potencial de tu espacio con Inhabi. Creamos propuestas funcionales y personalizadas en 3D; cotiza tu proyecto de diseño de interiores y arquitectura en Bogotá.',
   image: 'servicios-diseno.png',
-  keywords: 'diseño de interiores, arquitectura, visualización, profesional, Inhabi, cotización',
+  keywords: 'diseño de interiores, arquitectura, visualización 3D, renders, remodelación, Inhabi, cotización, Bogotá',
 })
 
 const espacio = defineModel('espacio', {

@@ -8,9 +8,11 @@ import ContactButton from '@/components/atoms/ContactButton.vue'
 import { usePageSeo } from '@/composables/usePageSeo.js'
 
 usePageSeo({
-  title: 'Inhabi - Cotizaciones',
-  description: 'Ven y cotiza con Inhabi el apartamento de dus sueños',
-  image: 'inahabi-cotizaciones.jpg',
+  title: 'Inhabi - Cotiza tu Remodelación o Proyecto Arquitectónico',
+  description:
+    'Cotiza en línea con Inhabi el diseño, construcción o remodelación del apartamento de tus sueños en Bogotá.',
+  image: 'inhabi-cotizaciones.jpg',
+  keywords: 'cotización, presupuesto remodelación, acabados apartamento VIS, diseño de interiores, arquitectura, Inhabi, Bogotá',
 })
 </script>
 

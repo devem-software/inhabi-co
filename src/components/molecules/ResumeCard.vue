@@ -6,13 +6,13 @@
         icon
         text
       />
-      <div class="resume__head_title">Resumen</div>
+      <div class="resume__head_title">{{ui.title}}</div>
       <div class="resume__head_actions">
         <div
           class="btn btn__small"
           @click="show = false"
         >
-          Cerrar
+          {{ui.return}}
         </div>
       </div>
     </div>
@@ -60,7 +60,7 @@
                 type="button"
                 class="carousel__btn carousel__btn--prev"
                 @click="prevImage"
-                aria-label="Imagen anterior"
+                :aria-label="ui.previousImage"
               >
                 ‹
               </button>
@@ -68,7 +68,7 @@
                 type="button"
                 class="carousel__btn carousel__btn--next"
                 @click="nextImage"
-                aria-label="Siguiente imagen"
+                :aria-label="ui.bextImage"
               >
                 ›
               </button>
@@ -102,7 +102,7 @@
         </div>
         <div class="resume__content_deliverables--wrapper">
           <div class="deliverables_card">
-            <div class="deliverables_card_header">Entregables Incluidos</div>
+            <div class="deliverables_card_header">{{ui.includedDeliverables }}</div>
             <ul class="deliverables_list">
               <li
                 v-for="(item, idx) in (data.entregables || [])"
@@ -141,15 +141,15 @@
         :class="{ 'is-hidden-mobile': activeTab !== 'resumen' }"
       >
         <div class="spec_item">
-          <span class="spec_label">Ubicación</span>
+          <span class="spec_label">{{ui.location}}</span>
           <strong class="spec_value">{{ data.datos?.apartamento?.ciudad || 'N/A' }}</strong>
         </div>
         <div class="spec_item">
-          <span class="spec_label">Área del Proyecto</span>
+          <span class="spec_label">{{ui.projectArea}}</span>
           <strong class="spec_value">{{ data.area || 0 }} m²</strong>
         </div>
         <div class="spec_item highlight">
-          <span class="spec_label">Inversión Estimada</span>
+          <span class="spec_label">{{ui.estimatedInvestment}}</span>
           <strong class="spec_value">{{ data.costoFormateado }}</strong>
         </div>
       </div>
@@ -171,7 +171,7 @@
         :class="{ 'resume__tabs_btn--active': activeTab === 'resumen' }"
         @click="activeTab = 'resumen'"
       >
-        Resumen
+        {{ui.tabs.summary}}
       </button>
       <button
         type="button"
@@ -179,7 +179,7 @@
         :class="{ 'resume__tabs_btn--active': activeTab === 'mensaje' }"
         @click="activeTab = 'mensaje'"
       >
-        Detalle
+        {{ui.tabs.detail}}
       </button>
     </div>
 
@@ -192,13 +192,13 @@
           v-model="acceptedTerms"
         />
         <label for="acceptedTerms">
-          Acepto los
+          {{ui.terms.accept}}
           <button
             type="button"
             class="btn__link"
             @click="showTermsModal = true"
           >
-            Términos, Condiciones y Tratamiento de Datos
+            {{ui.terms.link}}
           </button>
         </label>
       </div>
@@ -211,7 +211,7 @@
         :class="{ 'btn__disabled': !acceptedTerms }"
         @click="handleConfirm"
       >
-        Confirmar cotización vía WhatsApp
+        {{ui.confirm}}
       </a>
     </div>
 
@@ -221,10 +221,11 @@
 
 <script setup>
 import { ref, computed } from 'vue'
-import { IMG, WA } from '@/composables/useInhabiStore'
+import { t, IMG, WA } from '@/composables/useInhabiStore'
 import AppIcons from '@/components/atoms/AppIcons.vue'
 import LogoComponent from '@/components/LogoComponent.vue'
 import TermsModal from '@/components/molecules/TermsAndConditions.vue'
+
 
 const props = defineProps({
   data: {
@@ -237,6 +238,11 @@ const props = defineProps({
     validator: (val) => ['remodelacion', 'diseno'].includes(val),
   },
 })
+
+const ui = t.value.resume.ui
+const spaces = t.value.resume.spaces
+const fallback = t.value.resume.fallback
+const whatsapp  = t.value.resume.whatsapp
 
 const emit = defineEmits(['select'])
 
@@ -253,13 +259,13 @@ const imagesList = computed(() => {
   return [
     {
       src: IMG(`combos/${props.data.estilo}/bano/${props.data.combo}`),
-      alt: 'Vista Baño',
-      label: 'Baño',
+      alt: ui.bathroom  ,
+      label: ui.bathroom  ,
     },
     {
       src: IMG(`combos/${props.data.estilo}/cocina/${props.data.combo}`),
-      alt: 'Vista Cocina',
-      label: 'Cocina',
+      alt: ui.kitchen ,
+      label: ui.kitchen ,
     },
   ]
 })
@@ -279,7 +285,7 @@ const clienteNombreCompleto = computed(() => {
   const p = props.data?.datos?.personales || {}
   const nombre = p.nombre || ''
   const apellido = p.apellido || ''
-  return `${nombre} ${apellido}`.trim() || 'Cliente'
+  return `${nombre} ${apellido}`.trim() || fallback.client
 })
 
 const activeEspacios = computed(() => {
@@ -289,11 +295,13 @@ const activeEspacios = computed(() => {
     .filter(([_, count]) => count > 0)
     .map(([nombre, count]) => {
       let sufijo = ''
+      sufijo = spaces[nombre].singular
+
       if (count > 1) {
-        sufijo = nombre === 'habitacion' ? 'es' : 's'
+        sufijo = spaces[nombre].plural
       }
 
-      const label = `${nombre}${sufijo}`
+      const label = `${sufijo}`
       return {
         key: nombre,
         nombre,

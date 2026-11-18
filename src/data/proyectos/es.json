@@ -12,7 +12,7 @@
       },
       "imagenes": ["casa-cuatro-vientos-1", "casa-cuatro-vientos-2", "casa-cuatro-vientos-3"],
       "intervencion": "Diseño & Construcción",
-      "resena": "Esta casa está situada a las afueras de Paipa, diseñada como una construcción moderna donde su composición geométrica resalta a simple vista generando visuales por su gran magnitud en los ventanales para apreciar el entorno del paisaje y aprovechar sus condiciones climáticas.",
+      "resena": "Esta casa está situada a las afueras de Paipa y fue diseñada como una construcción moderna donde su composición geométrica resalta a simple vista, generando visuales gracias a la gran magnitud de sus ventanales para apreciar el paisaje y aprovechar sus condiciones climáticas.",
       "cliente": "Casa Cuatro Vientos"
     },
     {
@@ -41,7 +41,7 @@
       },
       "imagenes": ["casa-cerritos-1", "casa-cerritos-2", "casa-cerritos-3"],
       "intervencion": "Diseño Arquitectónico",
-      "resena": "Una propuesta que combina materialidad sofisticada, amplitud y vida al aire libre. La integración de piedra, madera y vidrio crea una estética cálida y moderna, mientras las terrazas, el bbq exterior y la piscina convierten cada espacio en una extensión natural de la vivienda.",
+      "resena": "Una propuesta que combina materialidad sofisticada, amplitud y vida al aire libre. La integración de piedra, madera y vidrio crea una estética cálida y moderna, mientras las terrazas, el BBQ exterior y la piscina convierten cada espacio en una extensión natural de la vivienda.",
       "cliente": "Casa Cerritos"
     },
     {
@@ -84,7 +84,7 @@
       },
       "imagenes": ["apto-bari-116-1", "apto-bari-116-2"],
       "intervencion": "Diseño Interior",
-      "resena": "La distribución de los espacios favorece la fluidez y la integración visual. La cocina, corazón del hogar, se abre hacia el área social y el comedor generando una atmosfera perfecta para compartir y disfrutar en familia o con amigos.",
+      "resena": "La distribución de los espacios favorece la fluidez y la integración visual. La cocina, corazón del hogar, se abre hacia el área social y el comedor, generando una atmósfera perfecta para compartir y disfrutar en familia o con amigos.",
       "cliente": "Apto Bari 116"
     },
     {
@@ -168,7 +168,7 @@
       },
       "imagenes": ["universidad-libre-bogota-1", "universidad-libre-bogota-2", "universidad-libre-bogota-3"],
       "intervencion": "Diseño Arquitectónico",
-      "resena": "Un edificio proyectado para uso mixto, oficinas y posgrados de la universidad Libre, concebido para ser un hito en la ciudad, resaltando los colores corporativos. El lenguaje arquitectónico corresponde a su relación con el entorno con una vegetación que lo rodea.",
+      "resena": "Un edificio proyectado para uso mixto, oficinas y posgrados de la Universidad Libre, concebido para ser un hito en la ciudad resaltando los colores corporativos. El lenguaje arquitectónico dialoga con el entorno mediante la vegetación que lo rodea.",
       "cliente": "Edificio Centenario Universidad Libre – Sede Bogotá"
     },
     {
@@ -215,7 +215,7 @@
     },
     {
       "id": 16,
-      "titulo": "Local LaVaca Lola",
+      "titulo": "Local La Vaca Lola",
       "tipo": "comercial",
       "ubicacion": "Tabio, Cundinamarca",
       "uso": "Comercial",
@@ -225,7 +225,7 @@
       "imagenes": ["local-la-vaca-lola-1", "local-la-vaca-lola-2", "local-la-vaca-lola-3"],
       "intervencion": "Diseño & Construcción",
       "resena": "Un espacio comercial que combina identidad, materialidad y funcionalidad. La madera, el verde profundo y los detalles en metal construyen una atmósfera cálida, mientras la iluminación resalta los productos y convierte la exhibición en parte esencial de la experiencia.",
-      "cliente": "Local LaVaca Lola"
+      "cliente": "Local La Vaca Lola"
     },
     {
       "id": 17,
@@ -252,7 +252,7 @@
       },
       "imagenes": ["lala-cookies-1"],
       "intervencion": "Diseño & Construcción",
-      "resena": "La idea nace desde la marca de lalacookies y la esencia que tiene la caja, donde sus colores y sus detalles marcan una diferencia. La arquitectura y el interiorismo protagonizaron la idea central de la caja plasmada en el local comercial, manteniendo el mismo lenguaje.",
+      "resena": "La idea nace a partir de la marca Lala Cookies y la esencia de su empaque, donde sus colores y detalles marcan la diferencia. La arquitectura y el interiorismo trasladan ese concepto central al local comercial, manteniendo un mismo lenguaje visual.",
       "cliente": "Local Lala Cookies"
     },
     {

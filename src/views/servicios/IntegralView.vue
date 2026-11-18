@@ -10,10 +10,10 @@
 import CleanLayout from '@/layouts/CleanLayout.vue'
 import { usePageSeo } from '@/composables/usePageSeo.js'
 usePageSeo({
-  title: 'Inhabi - Renovación Integral',
+  title: 'Inhabi - Renovación y Remodelación Integral en Bogotá',
   description:
-    'Cotiza tu proyecto de renovación integral con Inhabi. Acompáñanos a renovar tu hogar, oficina o apartamento; descubre con nuestro equipo de profesionales el potencial de tu espacio y transforma tu entorno con estilo y funcionalidad.',
+    'Cotiza tu proyecto de renovación integral con Inhabi. Te acompañamos a transformar tu hogar, oficina o apartamento con diseño, estilo y funcionalidad.',
   image: 'servicios-renovacion.png',
-  keywords: 'renovación, remodelación integral, diseño, profesional, oficina, apartamento, hogar, Inhabi, cotización, diseño de interiores',
+  keywords: 'renovación, remodelación integral, diseño de interiores, oficina, apartamento, hogar, Inhabi, cotización, Bogotá',
 })
 </script>

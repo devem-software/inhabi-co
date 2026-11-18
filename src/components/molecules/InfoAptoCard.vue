@@ -5,29 +5,29 @@
         icon="home"
         class="card__title_icon"
         :size="sizeIcon" />
-      <div class="card__title_label">Datos Apartamento</div>
+      <div class="card__title_label">{{ui.title}}</div>
     </div>
 
     <div class="card__fields">
       <div
         class="card__field"
         id="direccion">
-        <label>Dirección</label>
+        <label>Dirección {{ui.fields.address.label}}</label>
         <input
           type="text"
           v-model="apartamento.direccion"
-          placeholder="Calle / Cra / Tv..." />
+          :placeholder="ui.fields.address.placeholder" />
       </div>
 
       <div
         class="card__field"
         id="ciudad"
         v-if="ciudad">
-        <label>Ciudad</label>
+        <label>{{ui.fields.city.label}}</label>
         <input
           type="text"
           v-model="apartamento.ciudad"
-          placeholder="Bogotá" />
+          :placeholder="ui.fields.city.placeholder" />
       </div>
 
       <!-- Campo con Slider de Área (20m² a 120m²) -->
@@ -35,37 +35,37 @@
         :class="['card__field card__field--full', !areaEnabled ? 'card__field_disabled' : '']"
         v-if="area">
         <div class="card__field_header">
-          <label>Área aproximada</label>
-          <span class="card__field_value">{{ apartamento.area || 20 }} m²</span>
+          <label>{{ui.fields.area.label}}</label>
+          <span class="card__field_value">{{ apartamento.area || 20 }} {{ui.fields.area.unit}}</span>
         </div>
         <input
           type="range"
-          min="20"
-          max="120"
+          :min="ui.fields.area.min"
+          :max="ui.fields.area.max"
           step="1"
           v-model.number="apartamento.area"
           class="card__slider" />
         <div class="card__slider_labels">
-          <span>20 m²</span>
-          <span>120 m²</span>
+          <span>{{ui.fields.area.min}} {{ui.fields.area.unit}}</span>
+          <span>{{ui.fields.area.max}} {{ui.fields.area.unit}}</span>
         </div>
       </div>
 
       <div :class="['card__field card__field--full', !alturaEnabled ? 'card__field_disabled' : '']">
         <div class="card__field_header">
-          <label>Área aproximada</label>
-          <span class="card__field_value">{{ apartamento.altura || 2.4 }} m²</span>
+          <label>{{ui.fields.height.label}}</label>
+          <span class="card__field_value">{{ apartamento.altura || 2.4 }} {{ui.fields.height.unit}}</span>
         </div>
         <input
           type="range"
-          min="2.0"
-          max="4.0"
+          :min="ui.fields.height.min"
+          :max="ui.fields.height.max"
           step="0.05"
           v-model.number="apartamento.altura"
           class="card__slider" />
         <div class="card__slider_labels">
-          <span>2.0 m</span>
-          <span>4.0 m</span>
+          <span>{{ui.fields.height.min}} {{ui.fields.height.unit}}</span>
+          <span>{{ui.fields.height.max}} {{ui.fields.height.unit}}</span>
         </div>
       </div>
     </div>
@@ -74,7 +74,10 @@
 
 <script setup>
 import { computed, onMounted } from 'vue'
+import {t} from '@/composables/useInhabiStore.js'
 import AppIcon from '@/components/atoms/AppIcons.vue'
+
+const ui = t.value.forms.apartment
 
 defineProps({
   theme: {

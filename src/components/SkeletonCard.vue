@@ -73,7 +73,6 @@ defineProps({
   }
 }
 
-/* Efecto shimmer */
 .skeleton-shimmer {
   position: relative;
   overflow: hidden;

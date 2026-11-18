@@ -54,22 +54,29 @@ const proyecto = computed(() => {
 
 // 3. SEO Reactivo y Seguro (Sin acceder a .value prematuramente)
 usePageSeo({
-  title: computed(() => (proyecto.value ? `${proyecto.value.titulo} | Proyectos Inhabi` : 'Proyecto no encontrado | Inhabi')),
+  title: computed(() =>
+    proyecto.value ? `${proyecto.value.titulo} | Proyectos Inhabi` : 'Proyecto no encontrado | Inhabi',
+  ),
   description: computed(() =>
     proyecto.value
-      ? `Conoce el proyecto ${proyecto.value.titulo.toUpperCase()} (${proyecto.value.intervencion || 'Diseño e interiorismo'}). Un espacio transformado por Inhabi con altos estándares de calidad y acabados arquitectónicos en Bogotá.`
+      ? `Conoce el proyecto ${proyecto.value.titulo} (${proyecto.value.intervencion || 'Diseño e interiorismo'}). Un espacio transformado por Inhabi con altos estándares de calidad y acabados arquitectónicos en Bogotá.`
       : 'Explora nuestros proyectos de arquitectura, remodelación y diseño de interiores en Bogotá con Inhabi.',
   ),
+  keywords: computed(() =>
+    proyecto.value
+      ? `${proyecto.value.titulo}, ${proyecto.value.intervencion || 'diseño de interiores'}, proyectos Inhabi, remodelación, arquitectura, Bogotá`
+      : 'proyectos Inhabi, arquitectura, remodelación, diseño de interiores, Bogotá',
+  ),
   type: 'CreativeWork',
-  // 🔑 Clave: Optional chaining (?.) para evitar el error si proyecto es null
   image: computed(() => (proyecto.value?.imagenes?.[0] ? `${proyecto.value.imagenes[0]}.jpg` : 'inhabi-proyectos.jpg')),
   url: computed(() => `/proyectos/${categoria.value || ''}/${useUtilSlug(proyectoSlug.value)}`.replace(/\/+/g, '/')),
   review: computed(() => {
+    if (!proyecto.value?.resena || !proyecto.value?.cliente) return undefined
     return {
       rating: 5,
-      author: proyecto.value?.cliente,
-      authorType: 'Organization',
-      body: proyecto.value?.resena,
+      author: proyecto.value.cliente,
+      authorType: 'Person',
+      body: proyecto.value.resena,
     }
   }),
 })
@@ -265,7 +272,7 @@ const nextImage = () => {
   max-height: 45vh;
   overflow: hidden;
   background: #1b1a16;
-  border-radius: 4px;
+  border-radius: 1rem;
 
   img {
     display: block;

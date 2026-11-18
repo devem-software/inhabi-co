@@ -5,37 +5,37 @@
         icon="usercard"
         class="card__title_icon"
         :size="sizeIcon" />
-      <div class="card__title_label">Datos Personales</div>
+      <div class="card__title_label">{{ui.title}}</div>
     </div>
 
     <div class="card__fields">
       <div class="card__field">
-        <label>Nombre</label>
+        <label>{{ui.fields.name.label}}</label>
         <input
           type="text"
           v-model="personales.nombre"
-          placeholder="Nombre" />
+          :placeholder="ui.fields.name.placeholder" />
       </div>
       <div class="card__field">
-        <label>Apellido</label>
+        <label>{{ui.fields.lastName.label}}</label>
         <input
           type="text"
           v-model="personales.apellido"
-          placeholder="Apellido" />
+          :placeholder="ui.fields.lastName.placeholder" />
       </div>
       <div class="card__field">
-        <label>Teléfono</label>
+        <label>{{ui.fields.phone.label}}</label>
         <input
           type="tel"
           v-model="personales.telefono"
-          placeholder="300 000 0000" />
+          :placeholder="ui.fields.phone.placeholder" />
       </div>
       <div class="card__field">
-        <label>Email</label>
+        <label>{{ui.fields.email.label}}</label>
         <input
           type="email"
           v-model="personales.email"
-          placeholder="correo@ejemplo.com" />
+          :placeholder="ui.fields.email.placeholder" />
       </div>
     </div>
   </div>
@@ -44,6 +44,9 @@
 <script setup>
 import { computed } from 'vue'
 import AppIcon from '@/components/atoms/AppIcons.vue'
+import {t} from '@/composables/useInhabiStore'
+
+const ui = t.value.forms.personal
 
 defineProps({
   theme: {

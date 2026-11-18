@@ -45,11 +45,12 @@ const labels = ['Cumpliendo', 'Intervenidos', 'Proyectos', 'Ciudades']
 import { usePageSeo } from '@/composables/usePageSeo.js'
 
 usePageSeo({
-  title: 'Inhabi - Proyectos',
+  title: 'Inhabi - Portafolio de Proyectos de Arquitectura y Remodelación',
   description:
-    'Nuestros clientes confirman nuestra calidad, revisa cada uno de nuestrso trabajos para que veas con tus ojos los sueños cumplidos de los que confiaron en nosotros',
+    'La satisfacción de nuestros clientes respalda nuestra calidad. Explora el portafolio de proyectos de diseño, construcción y remodelación entregados por Inhabi en Bogotá.',
   image: 'inhabi-proyectos.jpg',
-}) // ← toma title/description/image de route.meta
+  keywords: 'proyectos Inhabi, portafolio de remodelación, arquitectura, diseño de interiores, apartamentos VIS, renovación integral, Bogotá',
+})
 </script>
 
 <template>

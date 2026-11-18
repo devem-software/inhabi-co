@@ -12,7 +12,6 @@ const serviciosList = computed(() => {
   <section
     id="servicios"
     class="section dark">
-    <!-- ── Encabezado ─────────────────────────────── -->
     <header
       class="head"
       data-rv>
@@ -23,7 +22,6 @@ const serviciosList = computed(() => {
       </div>
     </header>
 
-    <!-- ── Grid de tarjetas ───────────────────────── -->
     <div class="servicios__grid">
       <ServiceCard />
       <article
@@ -31,7 +29,6 @@ const serviciosList = computed(() => {
         :key="s.id"
         class="card servicio-card"
         :id="s.id">
-        <!-- Imagen -->
         <div class="card__media servicio-card__media">
           <img
             :src="IMG(`/servicios/${s.img}`)"
@@ -39,7 +36,6 @@ const serviciosList = computed(() => {
             loading="lazy" />
         </div>
 
-        <!-- Cuerpo -->
         <div class="card__body servicio-card__body">
           <div class="servicio-card__head">
             <h3 class="card__title">{{ s.title }}</h3>
@@ -47,7 +43,6 @@ const serviciosList = computed(() => {
           <span class="card__kw">{{ s.kw }}</span>
           <p class="card__desc">{{ s.d }}</p>
 
-          <!-- Lista de entregables -->
           <ul class="servicio-card__list">
             <li
               v-for="item in s.list"
@@ -110,15 +105,11 @@ const serviciosList = computed(() => {
   gap: clamp(28px, 4vw, 64px);
   align-items: start;
 }
-/* ============================================================
-   SERVICIOS — hereda tokens de src/styles/design-system.css
-   ============================================================ */
 
 .servicios {
   background: var(--ink);
 }
 
-/* ── Encabezado de sección ──────────────────────────────── */
 .servicios__head {
   display: flex;
   flex-wrap: wrap;
@@ -141,14 +132,12 @@ const serviciosList = computed(() => {
   color: var(--fg-soft);
 }
 
-/* ── Grid ──────────────────────────────────────────────── */
 .servicios__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 1rem;
 }
 
-/* ── Tarjeta ───────────────────────────────────────────── */
 .servicio-card {
   display: flex;
   flex-direction: column;
@@ -167,7 +156,6 @@ const serviciosList = computed(() => {
   transform: translateY(-2px);
 }
 
-/* Imagen */
 .servicio-card__media {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -187,7 +175,6 @@ const serviciosList = computed(() => {
   transform: scale(1.1);
 }
 
-/* Número sobre la imagen */
 .servicio-card__link {
   position: absolute;
   bottom: 1rem;
@@ -195,7 +182,6 @@ const serviciosList = computed(() => {
   letter-spacing: 0.16em;
 }
 
-/* Cuerpo */
 .servicio-card__body {
   display: flex;
   flex-direction: column;
@@ -241,7 +227,6 @@ const serviciosList = computed(() => {
   color: var(--fg-soft);
 }
 
-/* Lista de entregables */
 .servicio-card__list {
   list-style: none;
   margin: 6px 0 0;
@@ -268,7 +253,6 @@ const serviciosList = computed(() => {
   flex-shrink: 0;
 }
 
-/* CTA */
 .servicio-card__cta {
   display: inline-flex;
   align-items: center;
