@@ -5,6 +5,7 @@ import ProyectosView from '@/views/ProyectosView.vue'
 import ProyectosDetailView from '@/views/ProyectosDetailView.vue'
 import ServiciosView from '@/views/ServiciosView.vue'
 import ServiciosDisenoView from '@/views/servicios/DisenoView.vue'
+import LeadsView from '@/views/LeadsView.vue'
 
 export const routes = [
   {
@@ -117,6 +118,11 @@ export const routes = [
       description: 'Conoce los detalles, materiales y acabados de este proyecto de remodelación y diseño.',
       image: 'inhabi-proyecto-detalle.jpg', // se sobrescribe en la vista
     },
+  },
+  {
+    path: '/leads',
+    name: 'leads',
+    component: LeadsView
   },
   { path: '/:pathMatch(.*)*', redirect: '/' },
 ]

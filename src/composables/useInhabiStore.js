@@ -14,6 +14,17 @@ export const URLS_POR_MODO = {
   production: 'https://inhabi.co/',
 }
 
+export async function onRequestGet({ env }) {
+  return Response.json(
+    { apiKey: env.GOOGLE_MAP_APY_KEY || "" },
+    {
+      headers: {
+        "Cache-Control": "no-store"
+      }
+    }
+  );
+}
+
 export const siteUrl = () => {
   return URLS_POR_MODO[
     import.meta.env.MODE]
@@ -613,20 +624,20 @@ export const PROJECTS = [{
 }, ]
 
 export const LOGOS = [
-  'cafam',
-  'carnes_piamontesa',
-  'lala',
+  'embajada_francia', //
+  'vid_construcciones', 
+  'platzi', //
+  'carnes_piamontesa' , 
+  'piamontesa', //
   'mascoagro',
+  'cafam', //
   'movar',
+  'suarez', //
   'nativas',
-  'piamontesa',
-  'platzi',
-  'suarez',
+  'universidad_libre', //
   'techo',
-  'universidad_libre',
-  'vid_construcciones',
-  'embajada_francia',
-  'liftit',
+  'liftit', //
+  'lala',
 ]
 
 export const T = {

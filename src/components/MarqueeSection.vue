@@ -29,6 +29,7 @@ const loop = computed(() => {
     for (let i = 0; i < items.value.length; i++) {
       out.push({
         ...items.value[i],
+        _index: i,
         _copy: r > 0,
         _key: `${r}-${i}`,
       })
@@ -59,28 +60,29 @@ const rootStyle = computed(() => ({
       aria-label="Logos de clientes">
       <div
         ref="trackRef"
-        class="marquee-track">
-        <div
-          v-for="item in loop"
-          :key="item._key"
-          class="marquee-item"
-          :aria-hidden="item._copy ? 'true' : undefined">
-          <img
-            :src="item.src"
-            :alt="item.alt"
-            loading="lazy"
-            draggable="false" />
-        </div>
+        class="marquee-track"
+        :style="{animationDuration: `${loop.length}s`}">
+          <div
+            v-for="item in loop"
+            :key="item._key"
+            class="marquee-item"
+            :data-index="item._index"
+            :aria-hidden="item._copy ? 'true' : undefined"
+          >
+            <img
+              :src="item.src"
+              :alt="item.alt"
+              decoding="async"
+              draggable="false"
+            />
+          </div>
       </div>
     </div>
   </div>
 </template>
-
 <style scoped>
-
 .marquee-section {
   width: 100%;
-  padding-bottom: 2rem;
   font-family: var(--font-cursive);
   font-size: clamp(1rem, 5.4vw, 3rem);
   font-weight: 500;
@@ -88,7 +90,7 @@ const rootStyle = computed(() => ({
   text-align: left;
   line-height: 1;
   color: color-mix(in srgb, transparent, white);
-  padding: 3rem clamp(20px, 4vw, 56px) 1rem clamp(20px, 4vw, 56px);
+  padding: 3rem clamp(20px, 4vw, 56px) 2rem clamp(20px, 4vw, 56px);
 }
 
 .marquee-title {
@@ -98,57 +100,106 @@ const rootStyle = computed(() => ({
 
 .marquee {
   position: relative;
-  width: 100%;
   overflow: hidden;
-  border-top: 1px solid var(--white, rgba(243, 240, 233, 0.5));
-  border-bottom: 1px solid var(--white, rgba(243, 240, 233, 0.5));
-  mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
-  padding: 1rem 0;
-  background: rgba(0, 0, 0, 0.2);
+  padding: 1.2rem 0;
+}
+
+.marquee::before,
+.marquee::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(48px, 10vw, 180px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.marquee::before {
+  left: 0;
+  background: linear-gradient(to right, var(--dark) 0%, transparent 100%);
+}
+
+.marquee::after {
+  right: 0;
+  background: linear-gradient(to left, var(--dark) 0%, transparent 100%);
 }
 
 .marquee-track {
   display: flex;
-  flex-wrap: nowrap;
+  align-items: center;
   width: max-content;
-  will-change: transform;
-  animation: looping var(--marquee-duration) linear infinite;
+  animation: aliScroll 25s linear infinite;
 }
 
 .marquee-track:hover {
   animation-play-state: paused;
 }
 
-@keyframes looping {
+@keyframes aliScroll {
+  from {
+    transform: translateX(0);
+  }
   to {
     transform: translateX(-50%);
   }
 }
 
 .marquee-item {
-  flex: 0 0 auto;
-  width: var(--marquee-item-w, 120px);
-  height: var(--marquee-item-h, 50px);
-  margin-right: var(--marquee-gap, 64px);
+  flex-shrink: 0;
+  width: 180px;
+  height: 80px;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0 2rem;
+  margin-right: var(--marquee-gap, 64px);
 }
 
 .marquee-item img {
-  max-width: 100%;
-  max-height: 100%;
+  max-width: 130px;
+  max-height: 52px;
+  width: auto;
+  height: auto;
   object-fit: contain;
-  filter: grayscale(100%) brightness(1.5);
-  opacity: 0.75;
-  transition:
-    opacity 0.3s ease,
-    filter 0.3s ease;
+  opacity: 0.15;
+  transition: opacity 0.4s ease, transform 0.4s ease;
 }
 
-.marquee-item img:hover {
-  filter: grayscale(0%) brightness(1);
+.marquee-track:hover .marquee-item img {
+  opacity: 0.15;
+}
+
+.marquee-track .marquee-item:hover img {
   opacity: 1;
+  transform: scale(1.1);
+}
+
+/* Tono crema suave para los logos 1 al 4 (índices 0 a 3) */
+/*.marquee-item[data-index="0"] img,
+.marquee-item[data-index="1"] img,
+.marquee-item[data-index="2"] img,
+.marquee-item[data-index="3"] img {
+  filter: brightness(0) saturate(100%) invert(94%) sepia(16%) saturate(520%) hue-rotate(348deg) brightness(103%) contrast(96%);
+}*/
+
+/* Mantener el hover sin perder el color crema */
+/*.marquee-track .marquee-item[data-index="0"]:hover img,
+.marquee-track .marquee-item[data-index="1"]:hover img,
+.marquee-track .marquee-item[data-index="2"]:hover img,
+.marquee-track .marquee-item[data-index="3"]:hover img {
+  opacity: 1;
+  transform: scale(1.18);
+  filter: brightness(0) saturate(100%) invert(94%) sepia(14%) saturate(20%) hue-rotate(348deg) brightness(106%) contrast(98%);
+}*/
+
+.marquee-item:nth-child(2n-1) img{
+  opacity: .75;
+  filter: brightness(0) saturate(100%) invert(94%) sepia(16%) saturate(520%) hue-rotate(348deg) brightness(103%) contrast(96%);
+}
+.marquee-item:nth-child(2n-1):hover img{
+  opacity: 1;
+  transform: scale(1.25);
+  filter: brightness(0) saturate(100%) invert(94%) sepia(20%) saturate(20%) hue-rotate(348deg) brightness(106%) contrast(98%);
 }
 </style>

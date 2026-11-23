@@ -47,7 +47,7 @@ const onScroll = () => {
 }
 
 onMounted(() => {
-  Comprobamos el sessionStorage solo cuando ya estamos en el navegador
+  // Comprobamos el sessionStorage solo cuando ya estamos en el navegador
   const hasSeenIntro = sessionStorage.getItem(STORAGE_INTRO_KEY) === 'true'
   showIntro.value = !hasSeenIntro
 
@@ -79,7 +79,7 @@ const waHello = computed(() => `https://wa.me/${WA}?text=${encodeURIComponent(t.
     <MarqueeSection
       :images="LOGOS"
       :duration="300"
-      :repeat="10"
+      :repeat="4"
       :gap="16" />
     <ProyectosSection />
 

@@ -1,7 +1,7 @@
 import { fileURLToPath, URL } from "node:url";
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
-import viteQRCode from 'vite-qr';
+import viteQRCode from "vite-qr";
 import vueDevTools from "vite-plugin-vue-devtools";
 import { VitePWA } from "vite-plugin-pwa";
 import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
@@ -120,7 +120,7 @@ export default defineConfig(({ command, mode }) => {
       Sitemap({
         hostname: SITE_URL,
         readable: true, // Deja el archivo XML ordenado y fácil de leer
-        exclude: ['/admin', '/404'],
+        exclude: ["/admin", "/404", "/leads"],
         changefreq: "daily", // Le dice a Google que tu web cambia semanalmente
         priority: 1, // Prioridad estándar de indexación
         dynamicRoutes: rutas, // Añade rutas dinámicas si usas un CMS
@@ -128,7 +128,7 @@ export default defineConfig(({ command, mode }) => {
           {
             userAgent: "*",
             allow: "/",
-            disallow: ["/admin"],
+            disallow: ["/admin", "/leads"],
             sitemap: `${SITE_URL}/sitemap.xml`,
           },
         ],
