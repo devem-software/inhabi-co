@@ -124,6 +124,7 @@ usePageSeo({
     max-width: 30rem;
     min-width: 15rem;
     flex: 0 1 40rem;
+
   }
 }
 
