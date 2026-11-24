@@ -1,26 +1,18 @@
 export async function onRequestPost({ request, env }) {
-  // 1. Verificar PIN de autorización
   const expectedPin = (env.LEADS_ADMIN_PIN || "").trim();
   const clientPin = (request.headers.get("X-Admin-Pin") || "").trim();
 
   if (!expectedPin) {
     return Response.json(
       { error: "LEADS_ADMIN_PIN no está configurado en Cloudflare Production." },
-      { status: 500 },
+      { status: 500 }
     );
   }
 
   if (clientPin !== expectedPin) {
     return Response.json(
       { error: "PIN incorrecto. Verifica la clave ingresada." },
-      { status: 401 },
-    );
-  }
-
-  if (!env.LEADS_ADMIN_PIN || clientPin !== env.LEADS_ADMIN_PIN) {
-    return Response.json(
-      { error: "Acceso denegado. PIN incorrecto o no configurado." },
-      { status: 401 },
+      { status: 401 }
     );
   }
 
