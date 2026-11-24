@@ -10,6 +10,15 @@ export async function onRequestPost({ request, env }) {
   }
 
   if (clientPin !== expectedPin) {
+      return Response.json(
+        {
+          error: `PIN no coincide (enviado: ${clientPin.length} caracteres, esperado: ${expectedPin.length} caracteres)`
+        },
+        { status: 401 }
+      );
+    }
+
+  if (clientPin !== expectedPin) {
     return Response.json(
       { error: "PIN incorrecto. Verifica la clave ingresada." },
       { status: 401 }
