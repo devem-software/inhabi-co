@@ -1,10 +1,26 @@
 export async function onRequestPost({ request, env }) {
   // 1. Verificar PIN de autorización
-  const clientPin = request.headers.get("X-Admin-Pin") || "";
+  const expectedPin = (env.LEADS_ADMIN_PIN || "").trim();
+  const clientPin = (request.headers.get("X-Admin-Pin") || "").trim();
+
+  if (!expectedPin) {
+    return Response.json(
+      { error: "LEADS_ADMIN_PIN no está configurado en Cloudflare Production." },
+      { status: 500 },
+    );
+  }
+
+  if (clientPin !== expectedPin) {
+    return Response.json(
+      { error: "PIN incorrecto. Verifica la clave ingresada." },
+      { status: 401 },
+    );
+  }
+
   if (!env.LEADS_ADMIN_PIN || clientPin !== env.LEADS_ADMIN_PIN) {
     return Response.json(
       { error: "Acceso denegado. PIN incorrecto o no configurado." },
-      { status: 401 }
+      { status: 401 },
     );
   }
 
@@ -12,7 +28,7 @@ export async function onRequestPost({ request, env }) {
   if (!apiKey) {
     return Response.json(
       { error: "GOOGLE_MAP_APY_KEY no configurada en Cloudflare." },
-      { status: 500 }
+      { status: 500 },
     );
   }
 
@@ -38,8 +54,8 @@ export async function onRequestPost({ request, env }) {
           "places.photos",
           "places.location",
           "places.primaryTypeDisplayName",
-          "places.types"
-        ].join(",")
+          "places.types",
+        ].join(","),
       },
       body: JSON.stringify({
         textQuery: keyword.trim(),
@@ -47,17 +63,17 @@ export async function onRequestPost({ request, env }) {
         locationRestriction: {
           rectangle: {
             low: { latitude: bounds.south, longitude: bounds.west },
-            high: { latitude: bounds.north, longitude: bounds.east }
-          }
-        }
-      })
+            high: { latitude: bounds.north, longitude: bounds.east },
+          },
+        },
+      }),
     });
 
     const data = await response.json();
     if (!response.ok) {
       return Response.json(
         { error: data.error?.message || "Error al consultar Google Places API" },
-        { status: response.status }
+        { status: response.status },
       );
     }
 
@@ -83,7 +99,7 @@ export async function onRequestPost({ request, env }) {
           p.primaryTypeDisplayName?.text ||
           (p.types && p.types.length > 0 ? p.types[0] : "General"),
         lat: p.location?.latitude ?? null,
-        lng: p.location?.longitude ?? null
+        lng: p.location?.longitude ?? null,
       };
     });
 
