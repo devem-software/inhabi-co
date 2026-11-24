@@ -4,9 +4,9 @@ import 'leaflet/dist/leaflet.css';
 import * as XLSX from 'xlsx';
 
 const props = defineProps({
-  configEndpoint: {
+  leadsEndpoint: {
     type: String,
-    default: '/api/config'
+    default: '/api/leads'
   },
   initialCenter: {
     type: Array,
@@ -22,10 +22,11 @@ const props = defineProps({
   }
 });
 
-const STORAGE_KEY = 'vue_leaflet_google_places_json';
+const STORAGE_KEY = 'inhabi_leads_places_json';
+const PIN_STORAGE_KEY = 'inhabi_leads_admin_pin';
 
 // Estado reactivo
-const apiKey = ref('');
+const adminPin = ref('');
 const keyword = ref('');
 const resultados = ref([]);
 const loading = ref(false);
@@ -33,7 +34,7 @@ const errorMsg = ref('');
 const menuOpen = ref(false);
 const activeModal = ref(null); // null | 'resultados' | 'estadisticas'
 
-// Referencias Leaflet (se cargan dinámicamente en cliente para compatibilidad con vite-ssg)
+// Referencias Leaflet (carga dinámica segura para SSR / vite-ssg)
 const mapContainer = ref(null);
 let L = null;
 let mapInstance = null;
@@ -79,23 +80,50 @@ const guardarEnStorage = (datos) => {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(datos));
 };
 
-// Obtener únicamente la API_KEY desde Cloudflare Pages Function
-const obtenerApiKey = async () => {
-  try {
-    const res = await fetch(props.configEndpoint);
-    if (!res.ok) throw new Error('No se pudo obtener la configuración desde Cloudflare');
-    const data = await res.json();
-    apiKey.value = data.apiKey || '';
-  } catch (err) {
-    errorMsg.value = err.message;
+// Obtener o solicitar el PIN maestro de sesión
+const obtenerPin = () => {
+  if (adminPin.value) return adminPin.value;
+  const guardado = sessionStorage.getItem(PIN_STORAGE_KEY);
+  if (guardado) {
+    adminPin.value = guardado;
+    return guardado;
   }
+  const ingresado = window.prompt('Ingresa tu PIN de acceso para consultar leads:');
+  if (ingresado) {
+    adminPin.value = ingresado.trim();
+    sessionStorage.setItem(PIN_STORAGE_KEY, adminPin.value);
+  }
+  return adminPin.value;
 };
 
-// Formatear teléfono para WhatsApp
-const formatWhatsAppUrl = (telefono) => {
-  if (!telefono) return '';
+// Detectar si un número colombiano es celular (+57 3...) o fijo (+57 601...)
+const esCelularColombia = (telefono) => {
+  if (!telefono) return false;
   const limpio = telefono.replace(/\D/g, '');
-  return `https://wa.me/${limpio}`;
+  return /^573\d{9}$/.test(limpio) || /^3\d{9}$/.test(limpio);
+};
+
+// Construir enlace de WhatsApp con mensaje personalizado o enlace tel: para fijos
+const obtenerEnlaceContacto = (item) => {
+  if (!item.telefono) return null;
+  const limpio = item.telefono.replace(/\D/g, '');
+
+  if (esCelularColombia(item.telefono)) {
+    const texto = encodeURIComponent(
+      `Hola, equipo de ${item.nombre}. Vi su negocio en ${item.direccion} en Google Maps y me gustaría compartirles una propuesta breve.`
+    );
+    return {
+      tipo: 'whatsapp',
+      url: `https://wa.me/${limpio}?text=${texto}`,
+      label: `WhatsApp (${item.telefono})`
+    };
+  }
+
+  return {
+    tipo: 'fijo',
+    url: `tel:+${limpio}`,
+    label: `Llamar (${item.telefono})`
+  };
 };
 
 // Renderizar pines en Leaflet
@@ -105,11 +133,14 @@ const dibujarMarcadores = () => {
 
   resultados.value.forEach((item) => {
     if (item.lat != null && item.lng != null) {
+      const contacto = obtenerEnlaceContacto(item);
       const fotoHtml = item.foto
         ? `<img src="${item.foto}" alt="${item.nombre}" style="width:100%;max-height:115px;object-fit:cover;border-radius:6px;margin-bottom:6px;" />`
         : '';
-      const waHtml = item.telefono
-        ? `<br><a href="${formatWhatsAppUrl(item.telefono)}" target="_blank" rel="noopener noreferrer">💬 Contactar por WhatsApp</a>`
+      const contactHtml = contacto
+        ? `<br><a href="${contacto.url}" target="_blank" rel="noopener noreferrer">${
+            contacto.tipo === 'whatsapp' ? '💬 ' : '📞 '
+          }${contacto.label}</a>`
         : '';
       const webHtml = item.web
         ? `<br><a href="${item.web}" target="_blank" rel="noopener noreferrer">🌐 Visitar sitio web</a>`
@@ -119,12 +150,12 @@ const dibujarMarcadores = () => {
         : '';
 
       const popupContent = `
-        <div style="min-width:205px;font-family:system-ui,sans-serif;font-size:13px;">
+        <div style="min-width:210px;font-family:system-ui,sans-serif;font-size:13px;">
           ${fotoHtml}
           <strong>${item.nombre}</strong><br>
           <small style="color:#666;"><em>${item.categoria}</em></small><br>
           <span>📍 ${item.direccion}</span>
-          ${waHtml}
+          ${contactHtml}
           ${webHtml}
           ${mapsHtml}
         </div>
@@ -137,13 +168,14 @@ const dibujarMarcadores = () => {
   });
 };
 
-// Búsqueda directa desde el frontend hacia Google Places API (New)
+// Consulta protegida al Worker /api/leads (la API Key nunca viaja al navegador)
 const buscarEnGoogleMaps = async () => {
   const query = keyword.value.trim();
   if (!query || !mapInstance) return;
 
-  if (!apiKey.value) {
-    errorMsg.value = 'API Key no disponible. Verifica GOOGLE_MAP_API_KEY en Cloudflare o .dev.vars.';
+  const pin = obtenerPin();
+  if (!pin) {
+    errorMsg.value = 'Se requiere el PIN de acceso para realizar búsquedas.';
     return;
   }
 
@@ -154,72 +186,39 @@ const buscarEnGoogleMaps = async () => {
   const bounds = mapInstance.getBounds();
 
   try {
-    const response = await fetch('https://places.googleapis.com/v1/places:searchText', {
+    const response = await fetch(props.leadsEndpoint, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'X-Goog-Api-Key': apiKey.value,
-        'X-Goog-FieldMask': [
-          'places.id',
-          'places.displayName',
-          'places.formattedAddress',
-          'places.nationalPhoneNumber',
-          'places.internationalPhoneNumber',
-          'places.websiteUri',
-          'places.googleMapsUri',
-          'places.photos',
-          'places.location',
-          'places.primaryTypeDisplayName',
-          'places.types'
-        ].join(',')
+        'X-Admin-Pin': pin
       },
       body: JSON.stringify({
-        textQuery: query,
-        languageCode: 'es',
-        locationRestriction: {
-          rectangle: {
-            low: { latitude: bounds.getSouth(), longitude: bounds.getWest() },
-            high: { latitude: bounds.getNorth(), longitude: bounds.getEast() }
-          }
+        keyword: query,
+        bounds: {
+          south: bounds.getSouth(),
+          west: bounds.getWest(),
+          north: bounds.getNorth(),
+          east: bounds.getEast()
         }
       })
     });
 
     const data = await response.json();
 
-    if (!response.ok) {
-      throw new Error(data.error?.message || 'Error al consultar Google Places API');
+    if (response.status === 401) {
+      sessionStorage.removeItem(PIN_STORAGE_KEY);
+      adminPin.value = '';
+      throw new Error('PIN incorrecto. Haz clic en Buscar de nuevo para ingresarlo.');
     }
 
-    const places = data.places || [];
-    const procesados = places.map((p) => {
-      const fotos = p.photos || [];
-      const fotoUrl =
-        fotos.length > 0 && fotos[0].name
-          ? `https://places.googleapis.com/v1/${fotos[0].name}/media?maxWidthPx=400&key=${apiKey.value}`
-          : '';
+    if (!response.ok) {
+      throw new Error(data.error || 'Error al consultar el servicio de leads');
+    }
 
-      return {
-        id: p.id || '',
-        nombre: p.displayName?.text || 'Sin nombre',
-        direccion: p.formattedAddress || 'Sin dirección',
-        telefono: p.internationalPhoneNumber || p.nationalPhoneNumber || '',
-        web: p.websiteUri || '',
-        maps_url: p.googleMapsUri || '',
-        foto: fotoUrl,
-        correo: '',
-        categoria:
-          p.primaryTypeDisplayName?.text ||
-          (p.types && p.types.length > 0 ? p.types[0] : 'General'),
-        lat: p.location?.latitude ?? null,
-        lng: p.location?.longitude ?? null
-      };
-    });
-
-    guardarEnStorage(procesados);
+    guardarEnStorage(data.resultados);
     dibujarMarcadores();
 
-    if (procesados.length === 0) {
+    if (data.resultados.length === 0) {
       errorMsg.value = 'No se encontraron coincidencias en el área visible del mapa.';
     }
   } catch (err) {
@@ -229,7 +228,7 @@ const buscarEnGoogleMaps = async () => {
   }
 };
 
-// Exportar a Excel (.xlsx) directamente en el cliente
+// Exportar a Excel (.xlsx) directamente en el cliente con columnas de seguimiento
 const exportarExcel = () => {
   menuOpen.value = false;
   if (resultados.value.length === 0) {
@@ -237,23 +236,29 @@ const exportarExcel = () => {
     return;
   }
 
-  const filas = resultados.value.map((d) => ({
-    Nombre: d.nombre,
-    Categoria: d.categoria,
-    Direccion: d.direccion,
-    Telefono: d.telefono,
-    WhatsApp: d.telefono ? formatWhatsAppUrl(d.telefono) : '',
-    'Sitio Web': d.web,
-    'Google Maps': d.maps_url,
-    Correo: d.correo,
-    Latitud: d.lat,
-    Longitud: d.lng
-  }));
+  const filas = resultados.value.map((d) => {
+    const contacto = obtenerEnlaceContacto(d);
+    return {
+      Nombre: d.nombre,
+      Categoria: d.categoria,
+      Direccion: d.direccion,
+      Telefono: d.telefono,
+      Tipo_Linea: contacto ? (contacto.tipo === 'whatsapp' ? 'Celular / WhatsApp' : 'Fijo') : 'Sin teléfono',
+      Enlace_Contacto: contacto ? contacto.url : '',
+      Sitio_Web: d.web,
+      Google_Maps: d.maps_url,
+      Correo: d.correo,
+      Estado_Prospeccion: 'Pendiente',
+      Notas: '',
+      Latitud: d.lat,
+      Longitud: d.lng
+    };
+  });
 
   const hoja = XLSX.utils.json_to_sheet(filas);
   const libro = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(libro, hoja, 'Resultados');
-  XLSX.writeFile(libro, 'resultados_google_maps.xlsx');
+  XLSX.utils.book_append_sheet(libro, hoja, 'Leads');
+  XLSX.writeFile(libro, 'leads_google_maps.xlsx');
 };
 
 // Limpiar consulta
@@ -300,7 +305,6 @@ onMounted(async () => {
 
   cargarDesdeStorage();
   dibujarMarcadores();
-  await obtenerApiKey();
 });
 
 onBeforeUnmount(() => {
@@ -317,11 +321,11 @@ onBeforeUnmount(() => {
         <input
           v-model="keyword"
           type="text"
-          placeholder="Buscar en el área visible (ej. ferreterías, cafés)..."
+          placeholder="Buscar en el área visible (ej. panaderías, odontología)..."
           autocomplete="off"
         />
         <button type="submit" :disabled="loading">
-          {{ loading ? "Buscando..." : "Buscar" }}
+          {{ loading ? 'Buscando...' : 'Buscar' }}
         </button>
       </form>
 
@@ -369,9 +373,9 @@ onBeforeUnmount(() => {
         <div class="modal-header">
           <h2>
             {{
-              activeModal === "resultados"
+              activeModal === 'resultados'
                 ? `Resultados almacenados (${resultados.length})`
-                : "Estadísticas por categoría"
+                : 'Estadísticas por categoría'
             }}
           </h2>
           <button type="button" class="close-btn" @click="activeModal = null">×</button>
@@ -390,7 +394,7 @@ onBeforeUnmount(() => {
                     <th>Foto</th>
                     <th>Nombre</th>
                     <th>Dirección</th>
-                    <th>Teléfono (WhatsApp)</th>
+                    <th>Contacto (WhatsApp / Fijo)</th>
                     <th>Sitio Web</th>
                     <th>Google Maps</th>
                     <th>Correo</th>
@@ -410,15 +414,19 @@ onBeforeUnmount(() => {
                     </td>
                     <td>{{ item.direccion }}</td>
                     <td>
-                      <a
-                        v-if="item.telefono"
-                        :href="formatWhatsAppUrl(item.telefono)"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="badge badge--wa"
-                      >
-                        WhatsApp ({{ item.telefono }})
-                      </a>
+                      <template v-if="obtenerEnlaceContacto(item)">
+                        <a
+                          :href="obtenerEnlaceContacto(item).url"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          :class="[
+                            'badge',
+                            obtenerEnlaceContacto(item).tipo === 'whatsapp' ? 'badge--wa' : 'badge--phone'
+                          ]"
+                        >
+                          {{ obtenerEnlaceContacto(item).label }}
+                        </a>
+                      </template>
                       <span v-else class="muted">N/A</span>
                     </td>
                     <td>
@@ -446,7 +454,7 @@ onBeforeUnmount(() => {
                       <span v-else class="muted">N/A</span>
                     </td>
                     <td>
-                      <span class="muted">{{ item.correo || "No disponible" }}</span>
+                      <span class="muted">{{ item.correo || 'No disponible' }}</span>
                     </td>
                   </tr>
                 </tbody>
@@ -660,7 +668,7 @@ onBeforeUnmount(() => {
   background: #ffffff;
   color: #202124;
   width: 100%;
-  max-width: 1100px;
+  max-width: 1120px;
   max-height: 85vh;
   border-radius: 12px;
   display: flex;
@@ -761,6 +769,10 @@ table {
 
   &--wa {
     background: #25d366;
+  }
+
+  &--phone {
+    background: #0f766e;
   }
 
   &--web {
