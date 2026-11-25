@@ -136,7 +136,8 @@ const dibujarMarcadores = () => {
     if (item.lat != null && item.lng != null) {
       const contacto = obtenerEnlaceContacto(item);
       const fotoHtml = item.foto
-        ? `<img src="${item.foto}" alt="${item.nombre}" style="width:100%;max-height:115px;object-fit:cover;border-radius:6px;margin-bottom:6px;" />`
+      console.log(fotoHtml)
+        ? `<img src="${fotoHtml}" alt="${item.nombre}" style="width:100%;max-height:115px;object-fit:cover;border-radius:6px;margin-bottom:6px;" />`
         : "";
       const contactHtml = contacto
         ? `<br><a href="${contacto.url}" target="_blank" rel="noopener noreferrer">${
