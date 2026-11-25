@@ -1,5 +1,5 @@
 import { fileURLToPath, URL } from "node:url";
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import vue from "@vitejs/plugin-vue";
 import viteQRCode from "vite-qr";
 import vueDevTools from "vite-plugin-vue-devtools";
@@ -27,8 +27,32 @@ const rutasEstaticas = [
   "/servicios/integral",
 ];
 
+// Función para leer .dev.vars solo en modo desarrollo local
+function leerDevVars() {
+  const devVarsPath = path.resolve(process.cwd(), ".dev.vars");
+  if (!fs.existsSync(devVarsPath)) return {};
+
+  const vars = {};
+  const lines = fs.readFileSync(devVarsPath, "utf-8").split("\n");
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    const eqIndex = trimmed.indexOf("=");
+    if (eqIndex > -1) {
+      const key = trimmed.slice(0, eqIndex).trim();
+      const val = trimmed
+        .slice(eqIndex + 1)
+        .trim()
+        .replace(/^["']|["']$/g, "");
+      vars[key] = val;
+    }
+  }
+  return vars;
+}
+
 export default defineConfig(({ command, mode }) => {
   const isGithub = mode === "github";
+  const devVars = command === "serve" ? leerDevVars() : {};
 
   // ✅ Cargar SOLO es.json para generar las rutas (idioma prioritario)
   const proyectosPath = path.resolve(import.meta.dirname, "./src/data/proyectos");
@@ -138,6 +162,11 @@ export default defineConfig(({ command, mode }) => {
       alias: {
         "@": fileURLToPath(new URL("./src", import.meta.url)),
       },
+    },
+    define: {
+      __LOCAL_DEV_MAPS_KEY__: JSON.stringify(
+        devVars.GOOGLE_MAP_APY_KEY || devVars.GOOGLE_MAP_API_KEY || "",
+      ),
     },
     base: isGithub ? "/inhabi.co/" : "/",
     build: {
