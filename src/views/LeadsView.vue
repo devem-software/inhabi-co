@@ -185,6 +185,7 @@ Si quieres remodelar ${item.nombre} y atraer más clientes, somos el equipo para
     return {
       tipo: "whatsapp",
       url: `https://wa.me/${limpio}?text=${texto}`,
+name:'Whatsapp',
       label: `WhatsApp (${item.telefono})`,
     };
   }
@@ -192,6 +193,7 @@ Si quieres remodelar ${item.nombre} y atraer más clientes, somos el equipo para
   return {
     tipo: "fijo",
     url: `tel:+${limpio}`,
+name: 'Fijo',
     label: `Llamar (${item.telefono})`,
   };
 };
@@ -641,7 +643,7 @@ onBeforeUnmount(() => {
                               : 'badge--phone',
                           ]"
                         >
-                          {{ obtenerEnlaceContacto(item).label }}
+                          {{ obtenerEnlaceContacto(item).name }}
                         </a>
                       </template>
                       <span v-else class="muted">N/A</span>
