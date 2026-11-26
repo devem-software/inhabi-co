@@ -114,7 +114,7 @@ const obtenerEnlaceContacto = (item) => {
 
 En 2027 las marcas que se destacan son las que tienen espacios que la gente quiere visitar, fotografiar y recomendar. Cada foto dentro de tu local es publicidad para tu marca.
 
-Si quieres remodelar ${ítem.nombre} y atraer más clientes, somos el equipo para lograrlo: diseñamos y ejecutamos tu remodelación en menos de 60 días.
+Si quieres remodelar ${item.nombre} y atraer más clientes, somos el equipo para lograrlo: diseñamos y ejecutamos tu remodelación en menos de 60 días.
 
 ¿Cómo prefieres que conversemos? Respóndeme con el número 👇
 
