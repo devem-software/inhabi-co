@@ -111,7 +111,17 @@ const obtenerEnlaceContacto = (item) => {
 
   if (esCelularColombia(item.telefono)) {
     const texto = encodeURIComponent(
-      `Hola, equipo de ${item.nombre}. Vi su negocio en ${item.direccion} en Google Maps y me gustaría compartirles una propuesta breve.`,
+      `Hola, soy Camila, de INHABI, estudio de arquitectura e interiorismo en Bogotá 👋
+
+En 2027 las marcas que se destacan son las que tienen espacios que la gente quiere visitar, fotografiar y recomendar. Cada foto dentro de tu local es publicidad para tu marca.
+
+Si quieres remodelar ${item.nombre} y atraer más clientes, somos el equipo para lograrlo: diseñamos y ejecutamos tu remodelación en menos de 60 días.
+
+¿Cómo prefieres que conversemos? Respóndeme con el número 👇
+
+1⃣ Videollamada de 15 minutos 💻
+2⃣ Visita a tu local 📍
+3⃣ Llamada rápida 📞`,
     );
     return {
       tipo: "whatsapp",
