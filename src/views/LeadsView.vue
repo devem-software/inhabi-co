@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from "vue";
+import SocialIcons from "@/components/atoms/SocialIcons.vue";
 import "leaflet/dist/leaflet.css";
 import * as XLSX from "xlsx";
 
@@ -130,33 +131,32 @@ const obtenerEnlaceContacto = (item) => {
 const dibujarMarcadores = () => {
   if (!L || !markersLayer) return;
   markersLayer.clearLayers();
-  console.log(resultados)
+  console.log(resultados);
 
   resultados.value.forEach((item) => {
     if (item.lat != null && item.lng != null) {
       const contacto = obtenerEnlaceContacto(item);
       const fotoHtml = item.foto
-      console.log(fotoHtml)
-        ? `<img src="${fotoHtml}" alt="${item.nombre}" style="width:100%;max-height:115px;object-fit:cover;border-radius:6px;margin-bottom:6px;" />`
-        : "";
+        ? `<img src="${item.foto}" alt="${item.nombre}" class="leaflet-popup-content-image"/>`
+        : "<div class='leaflet-popup-content-image'>Sin Imagen</div>";
       const contactHtml = contacto
-        ? `<br><a href="${contacto.url}" target="_blank" rel="noopener noreferrer">${
-            contacto.tipo === "whatsapp" ? "💬 " : "📞 "
-          }${contacto.label}</a>`
+        ? `<br><a href="${contacto.url}" class="link leaflet-popup-content-contact ${contacto.tipo}" target="_blank" rel="noopener noreferrer">${
+            contacto.tipo === "whatsapp" ? "Chatear" : "Llamar"
+          }</a>`
         : "";
       const webHtml = item.web
-        ? `<br><a href="${item.web}" target="_blank" rel="noopener noreferrer">🌐 Visitar sitio web</a>`
+        ? `<br><a href="${item.web}" class="link leaflet-popup-content-website" target="_blank" rel="noopener noreferrer">Sitio web</a>`
         : "";
       const mapsHtml = item.maps_url
-        ? `<br><a href="${item.maps_url}" target="_blank" rel="noopener noreferrer">🗺️ Ver en Google Maps</a>`
+        ? `<br><a href="${item.maps_url}" class="link leaflet-popup-content-maps" target="_blank" rel="noopener noreferrer">Google Maps</a>`
         : "";
 
       const popupContent = `
-          <div style="min-width:210px;font-family:system-ui,sans-serif;font-size:13px;">
+          <div style="width:15rem;font-family:var(--font-classic)">
             ${fotoHtml}
             <strong>${item.nombre}</strong><br>
-            <small style="color:#666;"><em>${item.categoria}</em></small><br>
-            <span>📍 ${item.direccion}</span>
+            <small style="color:#333;"><em>${item.categoria}</em></small><br>
+            <strong>${item.direccion}</strong>
             ${contactHtml}
             ${webHtml}
             ${mapsHtml}
@@ -297,7 +297,7 @@ const buscarEnGoogleMaps = async () => {
     const fechaCaptura = obtenerTimestampActual();
     listaFinal = listaFinal.map((item) => ({
       ...item,
-      fecha_consulta: item.fecha_consulta || fechaCaptura
+      fecha_consulta: item.fecha_consulta || fechaCaptura,
     }));
 
     guardarEnStorage(listaFinal);
@@ -324,7 +324,7 @@ const exportarExcel = () => {
   const filas = resultados.value.map((d) => {
     const contacto = obtenerEnlaceContacto(d);
     return {
-      Fecha_Consulta: d.fecha_consulta || '',
+      Fecha_Consulta: d.fecha_consulta || "",
       Nombre: d.nombre,
       Categoria: d.categoria,
       Direccion: d.direccion,
@@ -353,7 +353,7 @@ const exportarExcel = () => {
 
 const obtenerTimestampActual = () => {
   const ahora = new Date();
-  const pad = (n) => String(n).padStart(2, '0');
+  const pad = (n) => String(n).padStart(2, "0");
   return (
     `${ahora.getFullYear()}` +
     `${pad(ahora.getMonth() + 1)}` +
@@ -462,7 +462,6 @@ onBeforeUnmount(() => {
             <button type="button" class="danger" @click="limpiarConsulta">Limpiar consulta</button>
           </div>
         </div>
-
       </div>
     </header>
 
@@ -639,6 +638,17 @@ onBeforeUnmount(() => {
     -apple-system,
     sans-serif;
 }
+:deep(.leaflet-popup-content-image) {
+  border-radius: 0.5rem;
+  display: flex;
+  width: 100%;
+  height: 115px;
+  object-fit: cover;
+  margin-bottom: 0.5rem;
+  background: whitesmoke;
+  justify-content: center;
+  align-items: center;
+}
 
 .map-canvas {
   width: 100%;
@@ -650,46 +660,45 @@ onBeforeUnmount(() => {
   position: absolute;
   z-index: 1000;
   display: flex;
-  gap: .5rem;
+  gap: 0.5rem;
   flex-wrap: wrap;
   align-items: center;
   padding: 1rem;
   bottom: 0;
   width: 100%;
   height: auto;
-  background:#ffffff;
+  background: #ffffff;
   justify-content: center;
 }
 
-.floating-controls--wrapper{
+.floating-controls--wrapper {
   width: 100%;
   max-width: 40rem;
-  display:flex;
+  display: flex;
   flex-direction: row;
-  gap:.5rem;
+  gap: 0.5rem;
 }
 
 .search-box {
   display: flex;
-  flex-direction:row;
-  border-radius: .5rem;
+  flex-direction: row;
+  border-radius: 0.5rem;
   box-shadow: 0 4px 0.75rem rgba(0, 0, 0, 0.16);
   overflow: hidden;
   flex: 1;
-  width:100%;
-  max-width:30rem;
-  box-shadow:inset 0 0 0 1px var(--dark-soft);
+  width: 100%;
+  max-width: 30rem;
+  box-shadow: inset 0 0 0 1px var(--dark-soft);
 
   input {
     border: none;
-    padding: 0.5rem .75rem;
+    padding: 0.5rem 0.75rem;
     color: #202124;
     outline: none;
-    border-radius:.5rem 0 0 .5rem;
+    border-radius: 0.5rem 0 0 0.5rem;
     background: none;
-    font-size:.75rem;
-    flex:1;
-
+    font-size: 0.75rem;
+    flex: 1;
   }
 
   button {
@@ -700,10 +709,10 @@ onBeforeUnmount(() => {
     font-weight: 600;
     cursor: pointer;
     transition: background 0.2s;
-    border-radius: 0 .5rem .5rem 0 ;
-    text-transform:uppercase;
-    width:fit-content;
-    outline:none;
+    border-radius: 0 0.5rem 0.5rem 0;
+    text-transform: uppercase;
+    width: fit-content;
+    outline: none;
     &:hover:not(:disabled) {
       background: var(--dark);
     }
@@ -721,15 +730,17 @@ onBeforeUnmount(() => {
   &-btn {
     background: #ffffff;
     color: #202124;
-    border:none;
-    padding: .5rem 1rem;
+    border: none;
+    padding: 0.5rem 1rem;
     font-size: 1rem;
     font-weight: 600;
-    border-radius: .5rem;
-    box-shadow: 0 4px 0.75rem rgba(0, 0, 0, 0.16), inset 0 0 0 1px var(--dark-soft);
+    border-radius: 0.5rem;
+    box-shadow:
+      0 4px 0.75rem rgba(0, 0, 0, 0.16),
+      inset 0 0 0 1px var(--dark-soft);
     cursor: pointer;
-    background:color-mix(in srgb, var(--bg-whatsapp) 80%, #ffffff);
-    outline:none;
+    background: color-mix(in srgb, var(--bg-whatsapp) 80%, #ffffff);
+    outline: none;
 
     &:hover {
       background: var(--bg-whatsapp);
@@ -741,17 +752,17 @@ onBeforeUnmount(() => {
     // top: 50%;
     // left: 50%;
     // transform: translate(-50%, -50%);
-    bottom:5rem;
+    bottom: 5rem;
     width: 100%;
-    max-width:20rem;
-    left:50%;
+    max-width: 20rem;
+    left: 50%;
     transform: translateX(-50%);
     border-radius: 0.5rem;
     overflow: hidden;
     z-index: 1001;
 
     button {
-      background:#ffffff;
+      background: #ffffff;
       text-transform: uppercase;
       width: 100%;
       padding: 1rem;
@@ -771,10 +782,9 @@ onBeforeUnmount(() => {
       &.danger {
         color: crimson;
         font-weight: 900;
-        border-top:1px solid silver;
+        border-top: 1px solid silver;
       }
     }
-
   }
 }
 
@@ -879,7 +889,7 @@ table {
   width: 72px;
   height: 54px;
   object-fit: cover;
-  border-radius: .5rem;
+  border-radius: 0.5rem;
 }
 
 .no-thumb {
@@ -887,71 +897,71 @@ table {
   height: 54px;
   background: #f1f3f4;
   color: #80868b;
-  border-radius: .5rem;
+  border-radius: 0.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: .75rem;
+  font-size: 0.75rem;
 }
 
 .sub-cat {
   display: block;
-  font-size: .75rem;
+  font-size: 0.75rem;
   color: #666666;
 }
 
 .muted {
   color: #999999;
-  font-size: .75rem;
+  font-size: 0.75rem;
 }
 
 .badge {
   display: inline-block;
   color: #ffffff;
-  padding:  .75rem;
-  border-radius: .5rem;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
   text-decoration: none;
   font-weight: 600;
-  font-size: .75rem;
+  font-size: 0.75rem;
   white-space: nowrap;
-  width:100%;
+  width: 100%;
 
   &--wa {
-    background: #00E676;
+    background: #00e676;
   }
 
   &--phone {
-    background: #673AB7;
+    background: #673ab7;
   }
 
   &--web {
-    background: #2979FF;
+    background: #2979ff;
   }
 
   &--maps {
-    background: #FF3D00;
+    background: #ff3d00;
   }
 }
 
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: .5rem;
-  padding: .5rem 1rem;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
 }
 
 .stat-box {
   background: #f8f9fa;
   padding: 1rem;
   border-radius: 8px;
-  border-left: 4px solid #FF3D00;
+  border-left: 4px solid #ff3d00;
 
   &--wa {
-    border-left-color: #00E676;
+    border-left-color: #00e676;
   }
 
   &--web {
-    border-left-color: #2979FF;
+    border-left-color: #2979ff;
   }
 
   span {
@@ -959,7 +969,7 @@ table {
     font-size: 13px;
     color: #666666;
     margin-bottom: 4px;
-    padding:1
+    padding: 1;
   }
 
   strong {
@@ -967,4 +977,40 @@ table {
     color: #202124;
   }
 }
+
+:deep(.link) {
+  padding: 0.315rem 0.5rem;
+  margin-top: 0.25rem;
+  display: inline-block;
+  background: whitesmoke;
+  border-radius: 0.5rem;
+  width: 100%;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: bold;
+  &.leaflet-popup-content {
+    &-contact {
+      &.whatsapp {
+        background: #00e676;
+        color: #ffffff;
+      }
+      &.fijo {
+        background: #673ab7;
+        color:#ffffff;
+      }
+    }
+    &-website {
+      background: #2979ff;
+      color: #ffffff;
+    }
+    &-maps{
+      background:#ff3d00;
+      color:#ffffff;
+    }
+  }
+}
+:deep(.leaflet-popup-content-website) {
+  background: #2979ff;
+}
+
 </style>
