@@ -24,12 +24,14 @@ const props = defineProps({
 });
 
 const STORAGE_KEY = "inhabi_leads_places_json";
+const ZONAS_STORAGE_KEY = "inhabi_leads_zonas_json";
 const PIN_STORAGE_KEY = "inhabi_leads_admin_pin";
 
 // Estado reactivo
 const adminPin = ref("");
 const keyword = ref("");
 const resultados = ref([]);
+const zonasConsultadas = ref([]);
 const loading = ref(false);
 const errorMsg = ref("");
 const menuOpen = ref(false);
@@ -39,6 +41,7 @@ const activeModal = ref(null); // null | 'resultados' | 'estadisticas'
 const mapContainer = ref(null);
 let L = null;
 let mapInstance = null;
+let zonasLayer = null;
 let markersLayer = null;
 
 // Estadísticas computadas directamente en el front
@@ -66,7 +69,7 @@ const estadisticas = computed(() => {
   return { total, conTelefono, conWeb, categorias };
 });
 
-// Persistencia JSON local
+// Persistencia JSON local de leads
 const cargarDesdeStorage = () => {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -79,6 +82,62 @@ const cargarDesdeStorage = () => {
 const guardarEnStorage = (datos) => {
   resultados.value = datos;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(datos));
+};
+
+// Persistencia JSON local de zonas consultadas
+const cargarZonasDesdeStorage = () => {
+  try {
+    const raw = localStorage.getItem(ZONAS_STORAGE_KEY);
+    zonasConsultadas.value = raw ? JSON.parse(raw) : [];
+  } catch {
+    zonasConsultadas.value = [];
+  }
+};
+
+const guardarZonaConsultada = (zona) => {
+  zonasConsultadas.value = [...zonasConsultadas.value, zona];
+  localStorage.setItem(ZONAS_STORAGE_KEY, JSON.stringify(zonasConsultadas.value));
+};
+
+// Fusionar resultados nuevos sobre los existentes sin repetir
+const fusionarSinDuplicar = (actuales, nuevos, fechaCaptura) => {
+  const mapa = new Map();
+
+  for (const item of actuales) {
+    const clave = item.id || `${item.nombre}__${item.direccion}`;
+    mapa.set(clave, item);
+  }
+
+  for (const raw of nuevos) {
+    const item = {
+      ...raw,
+      foto: "",
+      fecha_consulta: raw.fecha_consulta || fechaCaptura,
+    };
+    const clave = item.id || `${item.nombre}__${item.direccion}`;
+    const previo = mapa.get(clave);
+
+    mapa.set(
+      clave,
+      previo
+        ? {
+            ...previo,
+            ...item,
+            telefono: item.telefono || previo.telefono,
+            web: item.web || previo.web,
+            maps_url: item.maps_url || previo.maps_url,
+            categoria: item.categoria || previo.categoria,
+            direccion: item.direccion || previo.direccion,
+            lat: item.lat ?? previo.lat,
+            lng: item.lng ?? previo.lng,
+            foto: "",
+            fecha_consulta: previo.fecha_consulta || item.fecha_consulta,
+          }
+        : item,
+    );
+  }
+
+  return Array.from(mapa.values());
 };
 
 // Obtener o solicitar el PIN maestro de sesión (solo se usa en producción)
@@ -137,18 +196,50 @@ Si quieres remodelar ${item.nombre} y atraer más clientes, somos el equipo para
   };
 };
 
-// Renderizar pines en Leaflet
+// Pintar rectángulos de zonas consultadas en Leaflet
+const dibujarZonasConsultadas = () => {
+  if (!L || !zonasLayer) return;
+  zonasLayer.clearLayers();
+
+  zonasConsultadas.value.forEach((zona) => {
+    const { south, west, north, east } = zona.bounds || {};
+    if (south == null || west == null || north == null || east == null) return;
+
+    L.rectangle(
+      [
+        [south, west],
+        [north, east],
+      ],
+      {
+        color: "#b45309",
+        weight: 1.5,
+        dashArray: "5, 5",
+        fillColor: "#d97706",
+        fillOpacity: 0.08,
+        interactive: true,
+      },
+    )
+      .bindPopup(
+        `
+        <div style="font-family:var(--font-classic);font-size:12px;">
+          <strong>Zona consultada</strong><br>
+          <span>Búsqueda: <em>${zona.keyword}</em></span><br>
+          <span>Resultados: <strong>${zona.totalResultados}</strong></span>
+        </div>
+        `,
+      )
+      .addTo(zonasLayer);
+  });
+};
+
+// Renderizar pines en Leaflet (sin solicitar fotos)
 const dibujarMarcadores = () => {
   if (!L || !markersLayer) return;
   markersLayer.clearLayers();
-  console.log(resultados);
 
   resultados.value.forEach((item) => {
     if (item.lat != null && item.lng != null) {
       const contacto = obtenerEnlaceContacto(item);
-      const fotoHtml = item.foto
-        ? `<img src="${item.foto}" alt="${item.nombre}" class="leaflet-popup-content-image"/>`
-        : "<div class='leaflet-popup-content-image'>Sin Imagen</div>";
       const contactHtml = contacto
         ? `<br><a href="${contacto.url}" class="link leaflet-popup-content-contact ${contacto.tipo}" target="_blank" rel="noopener noreferrer">${
             contacto.tipo === "whatsapp" ? "Chatear" : "Llamar"
@@ -163,7 +254,6 @@ const dibujarMarcadores = () => {
 
       const popupContent = `
           <div style="width:15rem;font-family:var(--font-classic)">
-            ${fotoHtml}
             <strong>${item.nombre}</strong><br>
             <small style="color:#333;"><em>${item.categoria}</em></small><br>
             <strong>${item.direccion}</strong>
@@ -178,15 +268,9 @@ const dibujarMarcadores = () => {
   });
 };
 
-// Normalizar respuesta cruda de Google Places (usada en modo desarrollo local)
-const mapearResultadosGoogle = (places, localApiKey) => {
+// Normalizar respuesta cruda de Google Places sin solicitar ni guardar fotos
+const mapearResultadosGoogle = (places) => {
   return (places || []).map((p) => {
-    const fotos = p.photos || [];
-    const fotoUrl =
-      fotos.length > 0 && fotos[0].name
-        ? `https://places.googleapis.com/v1/${fotos[0].name}/media?maxWidthPx=400&key=${localApiKey}`
-        : "";
-
     return {
       id: p.id || "",
       nombre: p.displayName?.text || "Sin nombre",
@@ -194,7 +278,7 @@ const mapearResultadosGoogle = (places, localApiKey) => {
       telefono: p.internationalPhoneNumber || p.nationalPhoneNumber || "",
       web: p.websiteUri || "",
       maps_url: p.googleMapsUri || "",
-      foto: fotoUrl,
+      foto: "",
       correo: "",
       categoria:
         p.primaryTypeDisplayName?.text || (p.types && p.types.length > 0 ? p.types[0] : "General"),
@@ -223,13 +307,19 @@ const buscarEnGoogleMaps = async () => {
   menuOpen.value = false;
 
   const bounds = mapInstance.getBounds();
+  const boundsObj = {
+    south: bounds.getSouth(),
+    west: bounds.getWest(),
+    north: bounds.getNorth(),
+    east: bounds.getEast(),
+  };
   const rectangle = {
-    low: { latitude: bounds.getSouth(), longitude: bounds.getWest() },
-    high: { latitude: bounds.getNorth(), longitude: bounds.getEast() },
+    low: { latitude: boundsObj.south, longitude: boundsObj.west },
+    high: { latitude: boundsObj.north, longitude: boundsObj.east },
   };
 
   try {
-    let listaFinal = [];
+    let recolectados = [];
 
     if (isLocalDev) {
       // MODO DESARROLLO LOCAL (lee directamente desde .dev.vars sin Wrangler)
@@ -246,7 +336,6 @@ const buscarEnGoogleMaps = async () => {
             "places.internationalPhoneNumber",
             "places.websiteUri",
             "places.googleMapsUri",
-            "places.photos",
             "places.location",
             "places.primaryTypeDisplayName",
             "places.types",
@@ -255,6 +344,7 @@ const buscarEnGoogleMaps = async () => {
         body: JSON.stringify({
           textQuery: query,
           languageCode: "es",
+          pageSize: 20,
           locationRestriction: { rectangle },
         }),
       });
@@ -263,7 +353,7 @@ const buscarEnGoogleMaps = async () => {
       if (!response.ok) {
         throw new Error(data.error?.message || "Error al consultar Google Places en local");
       }
-      listaFinal = mapearResultadosGoogle(data.places, localKey);
+      recolectados = mapearResultadosGoogle(data.places);
     } else {
       // MODO PRODUCCIÓN (Cloudflare Worker protegido /api/leads)
       const response = await fetch(props.leadsEndpoint, {
@@ -274,12 +364,8 @@ const buscarEnGoogleMaps = async () => {
         },
         body: JSON.stringify({
           keyword: query,
-          bounds: {
-            south: bounds.getSouth(),
-            west: bounds.getWest(),
-            north: bounds.getNorth(),
-            east: bounds.getEast(),
-          },
+          includePhotos: false,
+          bounds: boundsObj,
         }),
       });
 
@@ -301,19 +387,25 @@ const buscarEnGoogleMaps = async () => {
         );
       }
 
-      listaFinal = data.resultados || [];
+      recolectados = (data.resultados || []).map((item) => ({ ...item, foto: "" }));
     }
 
     const fechaCaptura = obtenerTimestampActual();
-    listaFinal = listaFinal.map((item) => ({
-      ...item,
-      fecha_consulta: item.fecha_consulta || fechaCaptura,
-    }));
+    const listaFinal = fusionarSinDuplicar(resultados.value, recolectados, fechaCaptura);
 
     guardarEnStorage(listaFinal);
+    guardarZonaConsultada({
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      keyword: query,
+      bounds: boundsObj,
+      totalResultados: recolectados.length,
+      fecha: fechaCaptura,
+    });
+
+    dibujarZonasConsultadas();
     dibujarMarcadores();
 
-    if (listaFinal.length === 0) {
+    if (recolectados.length === 0) {
       errorMsg.value = "No se encontraron coincidencias en el área visible del mapa.";
     }
   } catch (err) {
@@ -374,14 +466,17 @@ const obtenerTimestampActual = () => {
   );
 };
 
-// Limpiar consulta
+// Limpiar consulta y zonas guardadas
 const limpiarConsulta = () => {
   localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(ZONAS_STORAGE_KEY);
   resultados.value = [];
+  zonasConsultadas.value = [];
   keyword.value = "";
   errorMsg.value = "";
   activeModal.value = null;
   menuOpen.value = false;
+  if (zonasLayer) zonasLayer.clearLayers();
   if (markersLayer) markersLayer.clearLayers();
 };
 
@@ -414,9 +509,12 @@ onMounted(async () => {
     attribution: "© OpenStreetMap contributors",
   }).addTo(mapInstance);
 
+  zonasLayer = L.layerGroup().addTo(mapInstance);
   markersLayer = L.layerGroup().addTo(mapInstance);
 
   cargarDesdeStorage();
+  cargarZonasDesdeStorage();
+  dibujarZonasConsultadas();
   dibujarMarcadores();
 });
 
@@ -438,40 +536,44 @@ onBeforeUnmount(() => {
             placeholder="Buscar en el área visible (ej. panaderías, odontología)..."
             autocomplete="off"
           />
-          <button type="submit" :disabled="loading">
-            {{ loading ? "Buscando..." : "Buscar" }}
-          </button>
+          <div class="actions">
+            <button class="submit" type="submit" :disabled="loading">
+              {{ loading ? "Buscando..." : "Buscar" }}
+            </button>
+            <div class="dropdown" @click.stop>
+              <button type="button" class="dropdown-btn" @click="menuOpen = !menuOpen">
+                RESULTADOS
+              </button>
+
+              <div v-if="menuOpen" class="dropdown-menu">
+                <button
+                  type="button"
+                  @click="
+                    activeModal = 'resultados';
+                    menuOpen = false;
+                  "
+                >
+                  Mostrar resultados (JSON)
+                </button>
+                <button
+                  type="button"
+                  @click="
+                    activeModal = 'estadisticas';
+                    menuOpen = false;
+                  "
+                >
+                  Estadísticas por categoría
+                </button>
+                <button type="button" @click="exportarExcel">Guardar datos en Excel</button>
+                <button type="button" class="danger" @click="limpiarConsulta">
+                  Limpiar consulta
+                </button>
+              </div>
+            </div>
+          </div>
         </form>
 
         <!-- Menú desplegable lateral -->
-        <div class="dropdown" @click.stop>
-          <button type="button" class="dropdown-btn" @click="menuOpen = !menuOpen">
-            Opciones ({{ resultados.length }}) ▾
-          </button>
-
-          <div v-if="menuOpen" class="dropdown-menu">
-            <button
-              type="button"
-              @click="
-                activeModal = 'resultados';
-                menuOpen = false;
-              "
-            >
-              Mostrar resultados (JSON)
-            </button>
-            <button
-              type="button"
-              @click="
-                activeModal = 'estadisticas';
-                menuOpen = false;
-              "
-            >
-              Estadísticas por categoría
-            </button>
-            <button type="button" @click="exportarExcel">Guardar datos en Excel</button>
-            <button type="button" class="danger" @click="limpiarConsulta">Limpiar consulta</button>
-          </div>
-        </div>
       </div>
     </header>
 
@@ -511,7 +613,6 @@ onBeforeUnmount(() => {
               <table>
                 <thead>
                   <tr>
-                    <th>Foto</th>
                     <th>Nombre</th>
                     <th>Dirección</th>
                     <th>Contacto (WhatsApp / Fijo)</th>
@@ -522,17 +623,6 @@ onBeforeUnmount(() => {
                 </thead>
                 <tbody>
                   <tr v-for="item in resultados" :key="item.id || item.nombre">
-                    <td>
-                      <a
-                        v-if="item.foto"
-                        :href="item.foto"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <img :src="item.foto" :alt="item.nombre" class="thumb" loading="lazy" />
-                      </a>
-                      <div v-else class="no-thumb">Sin foto</div>
-                    </td>
                     <td>
                       <strong>{{ item.nombre }}</strong>
                       <span class="sub-cat">{{ item.categoria }}</span>
@@ -648,17 +738,6 @@ onBeforeUnmount(() => {
     -apple-system,
     sans-serif;
 }
-:deep(.leaflet-popup-content-image) {
-  border-radius: 0.5rem;
-  display: flex;
-  width: 100%;
-  height: 115px;
-  object-fit: cover;
-  margin-bottom: 0.5rem;
-  background: whitesmoke;
-  justify-content: center;
-  align-items: center;
-}
 
 .map-canvas {
   width: 100%;
@@ -692,40 +771,48 @@ onBeforeUnmount(() => {
 .search-box {
   display: flex;
   flex-direction: row;
-  border-radius: 0.5rem;
-  box-shadow: 0 4px 0.75rem rgba(0, 0, 0, 0.16);
   overflow: hidden;
   flex: 1;
   width: 100%;
-  max-width: 30rem;
-  box-shadow: inset 0 0 0 1px var(--dark-soft);
+  max-width: 40rem;
+  gap: 0.5rem;
 
   input {
+    border-radius: 0.5rem;
+    box-shadow: inset 0 0 0 1px var(--dark-soft);
     border: none;
     padding: 0.5rem 0.75rem;
     color: #202124;
     outline: none;
-    border-radius: 0.5rem 0 0 0.5rem;
     background: none;
     font-size: 0.75rem;
     flex: 1;
   }
 
+  .actions {
+    border-radius: 0.5rem;
+    display: flex;
+    flex-direction: row;
+    overflow: hidden;
+    min-width: 10rem;
+    outline: none;
+  }
+
   button {
+    border: none;
+    font-size: 0.825rem;
+    font-weight: 900;
+    cursor: pointer;
+    text-transform: uppercase;
+    outline: none;
+    padding: 0.75rem 1rem;
+    width: fit-content;
+  }
+
+  button.submit {
     background: var(--dark-hover);
     color: var(--bg-whatsapp);
-    border: none;
-    padding: 0 20px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s;
-    border-radius: 0 0.5rem 0.5rem 0;
-    text-transform: uppercase;
-    width: fit-content;
-    outline: none;
-    &:hover:not(:disabled) {
-      background: var(--dark);
-    }
+    border-radius: 0.5rem 0 0 0.5rem;
 
     &:disabled {
       opacity: 0.5;
@@ -738,19 +825,10 @@ onBeforeUnmount(() => {
   position: relative;
 
   &-btn {
-    background: #ffffff;
     color: #202124;
-    border: none;
-    padding: 0.5rem 1rem;
-    font-size: 1rem;
-    font-weight: 600;
-    border-radius: 0.5rem;
-    box-shadow:
-      0 4px 0.75rem rgba(0, 0, 0, 0.16),
-      inset 0 0 0 1px var(--dark-soft);
+    border-radius: 0 0.5rem 0.5rem 0;
     cursor: pointer;
     background: color-mix(in srgb, var(--bg-whatsapp) 80%, #ffffff);
-    outline: none;
 
     &:hover {
       background: var(--bg-whatsapp);
@@ -759,9 +837,6 @@ onBeforeUnmount(() => {
 
   &-menu {
     position: fixed;
-    // top: 50%;
-    // left: 50%;
-    // transform: translate(-50%, -50%);
     bottom: 5rem;
     width: 100%;
     max-width: 20rem;
@@ -770,6 +845,7 @@ onBeforeUnmount(() => {
     border-radius: 0.5rem;
     overflow: hidden;
     z-index: 1001;
+    box-shadow: 0 0.5rem 0.5rem -0.5rem var(--dark);
 
     button {
       background: #ffffff;
@@ -869,7 +945,6 @@ onBeforeUnmount(() => {
 }
 
 .modal-body {
-  // padding: 20px 24px;
   overflow-y: auto;
 }
 
@@ -893,25 +968,6 @@ table {
     background: #f8f9fa;
     font-weight: 600;
   }
-}
-
-.thumb {
-  width: 72px;
-  height: 54px;
-  object-fit: cover;
-  border-radius: 0.5rem;
-}
-
-.no-thumb {
-  width: 72px;
-  height: 54px;
-  background: #f1f3f4;
-  color: #80868b;
-  border-radius: 0.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.75rem;
 }
 
 .sub-cat {
@@ -979,7 +1035,6 @@ table {
     font-size: 13px;
     color: #666666;
     margin-bottom: 4px;
-    padding: 1;
   }
 
   strong {
@@ -998,6 +1053,7 @@ table {
   text-transform: uppercase;
   font-size: 0.75rem;
   font-weight: bold;
+
   &.leaflet-popup-content {
     &-contact {
       &.whatsapp {
@@ -1006,21 +1062,41 @@ table {
       }
       &.fijo {
         background: #673ab7;
-        color:#ffffff;
+        color: #ffffff;
       }
     }
     &-website {
       background: #2979ff;
       color: #ffffff;
     }
-    &-maps{
-      background:#ff3d00;
-      color:#ffffff;
+    &-maps {
+      background: #ff3d00;
+      color: #ffffff;
     }
   }
 }
-:deep(.leaflet-popup-content-website) {
-  background: #2979ff;
+:deep(.leaflet-popup-content) {
+  max-width: 10rem;
+  display: flex;
+  padding: 0;
+  margin: 1.5rem .75rem .75rem;
+  strong{
+    font-weight: 900;
+  }
 }
-
+:deep(.leaflet-popup-close-button){
+  border-radius: .5rem !important;
+  height:1.25rem !important;
+  width:1.25rem !important;
+  background:whitesmoke !important;
+  display:flex;
+  justify-content: center;
+  align-items:center;
+  color: crimson !important;
+  border:1px solid !important;
+  top:.25rem !important;
+  right:.25rem !important;
+  font-weight: 900 !important;
+  
+}
 </style>
