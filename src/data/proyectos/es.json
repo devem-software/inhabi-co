@@ -268,6 +268,21 @@
       "intervencion": "Diseño Arquitectónico",
       "resena": "Un espacio pensado para transmitir calma, confianza y bienestar desde el primer momento. Una experiencia cercana y amable, donde cada visita busca reducir la ansiedad, generar tranquilidad y hacer que mascotas y familias se sientan acompañadas, seguras y bienvenidas.",
       "cliente": "Veterinaria Mascoagro"
+    },
+    {
+      "id": 20,
+      "titulo": "Casa Cerritos",
+      "tipo": "vivienda",
+      "ubicacion": "Pereira, Risaralda",
+      "uso": "Vivienda Multifamiliar",
+      "area": {
+        "construida": 520,
+        "privada": 2000
+      },
+      "imagenes": ["casa-cerritos-1", "casa-cerritos-2", "casa-cerritos-3"],
+      "intervencion": "Diseño Arquitectónico",
+      "resena": "Una propuesta que combina materialidad sofisticada, amplitud y vida al aire libre. La integración de piedra, madera y vidrio crea una estética cálida y moderna, mientras las terrazas, el BBQ exterior y la piscina convierten cada espacio en una extensión natural de la vivienda.",
+      "cliente": "Casa Cerritos"
     }
   ]
 }
