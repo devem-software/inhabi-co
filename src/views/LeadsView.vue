@@ -1,6 +1,5 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from "vue";
-import SocialIcons from "@/components/atoms/SocialIcons.vue";
 import "leaflet/dist/leaflet.css";
 import * as XLSX from "xlsx";
 
@@ -13,134 +12,376 @@ const props = defineProps({
     type: Array,
     default: () => [4.6533, -74.0836], // Bogotá
   },
-  initialZoom: {
+  initialz: {
     type: Number,
     default: 13,
   },
   headerOffset: {
     type: String,
-    default: "0px", // Cambia a ej. '72px' si LeadsView se renderiza debajo de un navbar
+    default: "0px",
   },
 });
 
-const STORAGE_KEY = "inhabi_leads_places_json";
-const ZONAS_STORAGE_KEY = "inhabi_leads_zonas_json";
+const STORAGE_KEY = "inhabi_leads_v2_store";
 const PIN_STORAGE_KEY = "inhabi_leads_admin_pin";
 
-// Estado reactivo
+const CORREDORES_BOGOTA = [
+  // Originales
+  { id: "all", name: "Bogotá General", xy: [4.6533, -74.0836], z: 12 },
+  { id: "kennedy", name: "Kennedy / Carvajal", xy: [4.6248, -74.1485], z: 17 },
+  { id: "chapinero", name: "Chapinero / Teusaquillo", xy: [4.6486, -74.0628], z: 17 },
+  { id: "cedritos", name: "Cedritos / Usaquén", xy: [4.7245, -74.0412], z: 17 },
+  { id: "restrepo", name: "Restrepo / Antonio Nariño", xy: [4.5852, -74.1015], z: 17 },
+  { id: "zonat", name: "Zona T / Chicó", xy: [4.6675, -74.0536], z: 15 },
+  { id: "montevideo", name: "Montevideo / Puente Aranda", xy: [4.6435, -74.1135], z: 17 },
+  { id: "centro", name: "San Victorino / La Candelaria", xy: [4.6018, -74.0761], z: 17 },
+  { id: "internacional", name: "Centro Internacional / Calle 26", xy: [4.6165, -74.0705], z: 15 },
+  { id: "salitre", name: "Salitre / Gran Estación / El Dorado", xy: [4.6562, -74.1068], z: 17 },
+  { id: "suba", name: "Suba Centro / Plaza Imperial", xy: [4.7412, -74.0934], z: 17 },
+  { id: "colina", name: "Colina Campestre / Niza / Calle 138", xy: [4.7235, -74.0645], z: 17 },
+  { id: "engativa", name: "Las Ferias / Calle 80 / Engativá", xy: [4.6854, -74.0912], z: 17 },
+  { id: "fontibon", name: "Fontibón Centro / Zona Franca", xy: [4.6745, -74.1442], z: 17 },
+  { id: "modelia", name: "Modelia / Hayuelos", xy: [4.6648, -74.1225], z: 17 },
+  { id: "barrios_unidos", name: "7 de Agosto / 12 de Octubre", xy: [4.6615, -74.0728], z: 17 },
+  { id: "venecia", name: "Venecia / Autopista Sur / Tunjuelito", xy: [4.5945, -74.1362], z: 17 },
+  { id: "bosa", name: "Bosa Centro / El Recreo", xy: [4.6115, -74.1885], z: 17 },
+  { id: "abastos", name: "Av. Américas / Plaza de las Américas", xy: [4.6186, -74.1352], z: 17 },
+  { id: "julio20", name: "20 de Julio / San Cristóbal", xy: [4.5718, -74.0882], z: 17 },
+];
+
+const PALETA_COLORES = [
+  "#F44336",
+  "#F50057",
+  "#9C27B0",
+  "#673AB7",
+  "#3F51B5",
+  "#2196F3",
+  "#03A9F4",
+  "#00BCD4",
+  "#009688",
+  "#4CAF50",
+  "#8BC34A",
+  "#CDDC39",
+  "#FFEB3B",
+  "#FFC107",
+  "#FF9800",
+  "#FF5722",
+  "#795548",
+  "#607D8B",
+  "#757575",
+  "#212121",
+];
+
+const COLORES_POR_DEFECTO = {
+  // Salud y Mascotas
+  veterinaria: "#4CAF50",
+  veterinarias: "#4CAF50",
+  petshop: "#8BC34A",
+  odontologia: "#03A9F4",
+  clinica: "#2196F3",
+  farmacia: "#009688",
+  drogueria: "#009688",
+
+  // Alimentos y Gastronomía
+  panaderia: "#795548",
+  panaderias: "#795548",
+  pan: "#795548",
+  cafeteria: "#795548",
+  restaurante: "#FF9800",
+  restaurantes: "#FF9800",
+  comida_rapida: "#FF5722",
+  asaderos: "#FF5722",
+  fruver: "#8BC34A",
+  supermercado: "#4CAF50",
+  tienda: "#FFC107",
+
+  // Construcción, Hogar y Vehículos
+  ferreteria: "#F44336",
+  ferreterias: "#F44336",
+  electricos: "#FFEB3B",
+  taller: "#607D8B",
+  mecanica: "#607D8B",
+  lavadero: "#00BCD4",
+
+  // Belleza, Moda y Servicios
+  peluqueria: "#F50057",
+  salon_belleza: "#F50057",
+  barberia: "#212121",
+  ropa: "#9C27B0",
+  boutique: "#9C27B0",
+  papeleria: "#3F51B5",
+  gimnasio: "#FF5722",
+  tecnologia: "#3F51B5",
+  lavanderia: "#00BCD4",
+  otro: "#757575",
+};
+
+const PLANTILLAS_WHATSAPP = [
+  {
+    id: "inhabi",
+    name: "Remodelación Comercial (INHABI)",
+    texto:
+      "Hola, equipo de {name}. Vi su local en {direccion} en Google Maps y me llamó la atención su propuesta. Soy Edwin Marroquín, de INHABI (arquitectura y remodelación en Bogotá); ayudamos a locales comerciales a modernizar fachada e iluminación con obras rápidas por etapas. ¿Les puedo compartir unas ideas visuales?",
+  },
+  {
+    id: "devem",
+    name: "Web + Catálogo WhatsApp (devem-software)",
+    texto:
+      "Hola, {name}. Los encontré en Google Maps por {direccion}, pero noté que aún no tienen sitio web con su catálogo conectado directo a este WhatsApp. En devem-software creamos sitios web ligeros para negocios en Bogotá sin comisiones de apps. ¿Les gustaría ver un ejemplo rápido?",
+  },
+  {
+    id: "seguimiento",
+    name: "Seguimiento Corto",
+    texto:
+      "Hola, equipo de {name}. Retomo contacto sobre la propuesta que revisamos para su sede en {direccion}. ¿Tienen un espacio hoy para comentarlo en 5 minutos?",
+  },
+];
+
+const ESTADOS_CRM = ["Pendiente", "Contactado", "Interesado", "Descartado"];
+
+// Estado reactivo principal
 const adminPin = ref("");
 const keyword = ref("");
-const resultados = ref([]);
-const zonasConsultadas = ref([]);
+const selectedColor = ref("#2e7d32");
+const selectedCorredor = ref("all");
+const etiquetas = ref({}); // { [tagKey]: { name, color, activa } }
+const consultas = ref([]); // [{ id, tagKey, termino, fecha, bounds, resultados }]
+const crmData = ref({}); // { [leadKey]: { estado, nota } }
 const loading = ref(false);
 const errorMsg = ref("");
 const menuOpen = ref(false);
 const activeModal = ref(null); // null | 'resultados' | 'estadisticas'
+const consultaFiltradaId = ref(null);
 
-// Referencias Leaflet (carga dinámica segura para SSR / vite-ssg)
+// Filtros CRM y plantilla activa en modal
+const filtroOportunidad = ref("todos"); // 'todos' | 'whatsapp' | 'sin_web' | 'con_foto'
+const filtroEstadoCrm = ref("todos");
+const searchTableQuery = ref("");
+const selectedTemplateId = ref("inhabi");
+const customTemplateText = ref(PLANTILLAS_WHATSAPP[0].texto);
+
+// Referencias Leaflet y archivo de respaldo
 const mapContainer = ref(null);
+const fileInputJson = ref(null);
 let L = null;
 let mapInstance = null;
-let zonasLayer = null;
+let zonesLayer = null;
 let markersLayer = null;
 
-// Estadísticas computadas directamente en el front
+// Normalizar clave de etiqueta
+const normalizarTagKey = (texto) =>
+  texto
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+
+const obtenerLeadKey = (item) => item.id || `${item.name}_${item.direccion}`;
+
+const obtenerCrmItem = (item) => {
+  const key = obtenerLeadKey(item);
+  return crmData.value[key] || { estado: "Pendiente", nota: "" };
+};
+
+const actualizarEstadoCrm = (item, nuevoEstado) => {
+  const key = obtenerLeadKey(item);
+  const actual = obtenerCrmItem(item);
+  crmData.value[key] = { ...actual, estado: nuevoEstado };
+  guardarEnStorage();
+};
+
+const actualizarNotaCrm = (item, nuevaNota) => {
+  const key = obtenerLeadKey(item);
+  const actual = obtenerCrmItem(item);
+  crmData.value[key] = { ...actual, nota: nuevaNota };
+  guardarEnStorage();
+};
+
+// Cambiar plantilla de WhatsApp
+const seleccionarPlantilla = () => {
+  const encontrada = PLANTILLAS_WHATSAPP.find((p) => p.id === selectedTemplateId.value);
+  if (encontrada) {
+    customTemplateText.value = encontrada.texto;
+  }
+};
+
+// Saltar a corredor comercial de Bogotá
+const irACorredor = () => {
+  const corredor = CORREDORES_BOGOTA.find((c) => c.id === selectedCorredor.value);
+  if (corredor && mapInstance) {
+    mapInstance.flyTo(corredor.xy, corredor.z, { duration: 1.1 });
+  }
+};
+
+// Sugerir color automáticamente al escribir el término
+const actualizarColorSugerido = () => {
+  const key = normalizarTagKey(keyword.value);
+  if (!key) return;
+  if (etiquetas.value[key]) {
+    selectedColor.value = etiquetas.value[key].color;
+    return;
+  }
+  if (COLORES_POR_DEFECTO[key]) {
+    selectedColor.value = COLORES_POR_DEFECTO[key];
+    return;
+  }
+  const usados = Object.keys(etiquetas.value).length;
+  selectedColor.value = PALETA_COLORES[usados % PALETA_COLORES.length];
+};
+
+// Genera timestamp en formato yyyymmddhhmmss
+const obtenerTimestampActual = () => {
+  const ahora = new Date();
+  const pad = (n) => String(n).padStart(2, "0");
+  return (
+    `${ahora.getFullYear()}` +
+    `${pad(ahora.getMonth() + 1)}` +
+    `${pad(ahora.getDate())}` +
+    `${pad(ahora.getHours())}` +
+    `${pad(ahora.getMinutes())}` +
+    `${pad(ahora.getSeconds())}`
+  );
+};
+
+// Lista de etiquetas para chips
+const listaEtiquetas = computed(() =>
+  Object.entries(etiquetas.value).map(([key, info]) => {
+    const totalLeads = consultas.value
+      .filter((c) => c.tagKey === key)
+      .reduce((acc, c) => acc + c.resultados.length, 0);
+    return {
+      key,
+      ...info,
+      totalLeads,
+    };
+  }),
+);
+
+// Leads visibles según etiquetas encendidas (o filtrados por un recuadro específico), deduplicados por ID
+const resultadosVisibles = computed(() => {
+  const vistos = new Set();
+
+  if (consultaFiltradaId.value) {
+    const consulta = consultas.value.find((c) => c.id === consultaFiltradaId.value);
+    if (!consulta) return [];
+    const tagInfo = etiquetas.value[consulta.tagKey] || {
+      name: consulta.termino,
+      color: "#1a73e8",
+    };
+    return consulta.resultados.map((r) => ({
+      ...r,
+      tagKey: consulta.tagKey,
+      tagname: tagInfo.name,
+      tagColor: tagInfo.color,
+    }));
+  }
+
+  const lista = [];
+  for (const c of consultas.value) {
+    const tagInfo = etiquetas.value[c.tagKey];
+    if (tagInfo && tagInfo.activa) {
+      for (const item of c.resultados) {
+        const uniqueKey = item.id || `${c.tagKey}_${item.name}_${item.direccion}`;
+        if (vistos.has(uniqueKey)) continue;
+        vistos.add(uniqueKey);
+
+        lista.push({
+          ...item,
+          tagKey: c.tagKey,
+          tagname: tagInfo.name,
+          tagColor: tagInfo.color,
+        });
+      }
+    }
+  }
+  return lista;
+});
+
+// Leads filtrados dentro del modal según oportunidad comercial, estado CRM y búsqueda
+const resultadosFiltradosModal = computed(() => {
+  return resultadosVisibles.value.filter((item) => {
+    const crm = obtenerCrmItem(item);
+
+    if (filtroOportunidad.value === "whatsapp" && !esCelularColombia(item.telefono)) return false;
+    if (filtroOportunidad.value === "sin_web" && Boolean(item.web)) return false;
+    if (filtroOportunidad.value === "con_foto" && !item.foto) return false;
+    if (filtroEstadoCrm.value !== "todos" && crm.estado !== filtroEstadoCrm.value) return false;
+
+    if (searchTableQuery.value.trim()) {
+      const q = searchTableQuery.value.toLowerCase();
+      const matchname = (item.name || "").toLowerCase().includes(q);
+      const matchDir = (item.direccion || "").toLowerCase().includes(q);
+      const matchNota = (crm.nota || "").toLowerCase().includes(q);
+      if (!matchname && !matchDir && !matchNota) return false;
+    }
+
+    return true;
+  });
+});
+
+// Consulta activa cuando se hace clic en un recuadro del mapa
+const consultaActivaDetalle = computed(() => {
+  if (!consultaFiltradaId.value) return null;
+  return consultas.value.find((c) => c.id === consultaFiltradaId.value) || null;
+});
+
+// Estadísticas computadas sobre los leads visibles
 const estadisticas = computed(() => {
-  const total = resultados.value.length;
+  const total = resultadosVisibles.value.length;
   const categoriasMap = {};
   let conTelefono = 0;
+  let conWhatsapp = 0;
   let conWeb = 0;
+  let contactados = 0;
 
-  for (const item of resultados.value) {
-    const cat = item.categoria || "Sin categoría";
+  for (const item of resultadosVisibles.value) {
+    const cat = item.tagname || item.categoria || "Sin etiqueta";
     categoriasMap[cat] = (categoriasMap[cat] || 0) + 1;
     if (item.telefono) conTelefono++;
+    if (esCelularColombia(item.telefono)) conWhatsapp++;
     if (item.web) conWeb++;
+    if (obtenerCrmItem(item).estado !== "Pendiente") contactados++;
   }
 
   const categorias = Object.entries(categoriasMap)
-    .map(([nombre, cantidad]) => ({
-      nombre,
+    .map(([name, cantidad]) => ({
+      name,
       cantidad,
       porcentaje: total > 0 ? ((cantidad / total) * 100).toFixed(1) : "0.0",
     }))
     .sort((a, b) => b.cantidad - a.cantidad);
 
-  return { total, conTelefono, conWeb, categorias };
+  return { total, conTelefono, conWhatsapp, conWeb, contactados, categorias };
 });
 
-// Persistencia JSON local de leads
+// Persistencia en localStorage
 const cargarDesdeStorage = () => {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    resultados.value = raw ? JSON.parse(raw) : [];
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    etiquetas.value = parsed.etiquetas || {};
+    consultas.value = parsed.consultas || [];
+    crmData.value = parsed.crmData || {};
   } catch {
-    resultados.value = [];
+    etiquetas.value = {};
+    consultas.value = [];
+    crmData.value = {};
   }
 };
 
-const guardarEnStorage = (datos) => {
-  resultados.value = datos;
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(datos));
+const guardarEnStorage = () => {
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify({
+      etiquetas: etiquetas.value,
+      consultas: consultas.value,
+      crmData: crmData.value,
+    }),
+  );
 };
 
-// Persistencia JSON local de zonas consultadas
-const cargarZonasDesdeStorage = () => {
-  try {
-    const raw = localStorage.getItem(ZONAS_STORAGE_KEY);
-    zonasConsultadas.value = raw ? JSON.parse(raw) : [];
-  } catch {
-    zonasConsultadas.value = [];
-  }
-};
-
-const guardarZonaConsultada = (zona) => {
-  zonasConsultadas.value = [...zonasConsultadas.value, zona];
-  localStorage.setItem(ZONAS_STORAGE_KEY, JSON.stringify(zonasConsultadas.value));
-};
-
-// Fusionar resultados nuevos sobre los existentes sin repetir
-const fusionarSinDuplicar = (actuales, nuevos, fechaCaptura) => {
-  const mapa = new Map();
-
-  for (const item of actuales) {
-    const clave = item.id || `${item.nombre}__${item.direccion}`;
-    mapa.set(clave, item);
-  }
-
-  for (const raw of nuevos) {
-    const item = {
-      ...raw,
-      foto: "",
-      fecha_consulta: raw.fecha_consulta || fechaCaptura,
-    };
-    const clave = item.id || `${item.nombre}__${item.direccion}`;
-    const previo = mapa.get(clave);
-
-    mapa.set(
-      clave,
-      previo
-        ? {
-            ...previo,
-            ...item,
-            telefono: item.telefono || previo.telefono,
-            web: item.web || previo.web,
-            maps_url: item.maps_url || previo.maps_url,
-            categoria: item.categoria || previo.categoria,
-            direccion: item.direccion || previo.direccion,
-            lat: item.lat ?? previo.lat,
-            lng: item.lng ?? previo.lng,
-            foto: "",
-            fecha_consulta: previo.fecha_consulta || item.fecha_consulta,
-          }
-        : item,
-    );
-  }
-
-  return Array.from(mapa.values());
-};
-
-// Obtener o solicitar el PIN maestro de sesión (solo se usa en producción)
+// PIN de sesión para producción
 const obtenerPin = () => {
   if (adminPin.value) return adminPin.value;
   const guardado = sessionStorage.getItem(PIN_STORAGE_KEY);
@@ -156,36 +397,25 @@ const obtenerPin = () => {
   return adminPin.value;
 };
 
-// Detectar si un número colombiano es celular (+57 3...) o fijo (+57 601...)
+// Detectar celular vs fijo en Colombia
 const esCelularColombia = (telefono) => {
   if (!telefono) return false;
   const limpio = telefono.replace(/\D/g, "");
   return /^573\d{9}$/.test(limpio) || /^3\d{9}$/.test(limpio);
 };
 
-// Construir enlace de WhatsApp con mensaje personalizado o enlace tel: para fijos
 const obtenerEnlaceContacto = (item) => {
   if (!item.telefono) return null;
   const limpio = item.telefono.replace(/\D/g, "");
 
   if (esCelularColombia(item.telefono)) {
-    const texto = encodeURIComponent(
-      `Hola, soy Camila, de INHABI, estudio de arquitectura e interiorismo en Bogotá 👋
-
-En 2027 las marcas que se destacan son las que tienen espacios que la gente quiere visitar, fotografiar y recomendar. Cada foto dentro de tu local es publicidad para tu marca.
-
-Si quieres remodelar ${item.nombre} y atraer más clientes, somos el equipo para lograrlo: diseñamos y ejecutamos tu remodelación en menos de 60 días.
-
-¿Cómo prefieres que conversemos? Respóndeme con el número 👇
-
-1⃣ Videollamada de 15 minutos 💻
-2⃣ Visita a tu local 📍
-3⃣ Llamada rápida 📞`,
-    );
+    const mensajePersonalizado = customTemplateText.value
+      .replace(/\{name\}/gi, item.name || "su negocio")
+      .replace(/\{direccion\}/gi, item.direccion || "su sector");
+    const texto = encodeURIComponent(mensajePersonalizado);
     return {
       tipo: "whatsapp",
       url: `https://wa.me/${limpio}?text=${texto}`,
-name:'Whatsapp',
       label: `WhatsApp (${item.telefono})`,
     };
   }
@@ -193,104 +423,194 @@ name:'Whatsapp',
   return {
     tipo: "fijo",
     url: `tel:+${limpio}`,
-name: 'Fijo',
     label: `Llamar (${item.telefono})`,
   };
 };
 
-// Pintar rectángulos de zonas consultadas en Leaflet
-const dibujarZonasConsultadas = () => {
-  if (!L || !zonasLayer) return;
-  zonasLayer.clearLayers();
-
-  zonasConsultadas.value.forEach((zona) => {
-    const { south, west, north, east } = zona.bounds || {};
-    if (south == null || west == null || north == null || east == null) return;
-
-    L.rectangle(
-      [
-        [south, west],
-        [north, east],
-      ],
-      {
-        color: "#b45309",
-        weight: 1.5,
-        dashArray: "5, 5",
-        fillColor: "#d97706",
-        fillOpacity: 0.08,
-        interactive: true,
-      },
-    )
-      .bindPopup(
-        `
-        <div style="font-family:var(--font-classic);font-size:12px;">
-          <strong>Zona consultada</strong><br>
-          <span>Búsqueda: <em>${zona.keyword}</em></span><br>
-          <span>Resultados: <strong>${zona.totalResultados}</strong></span>
-        </div>
-        `,
-      )
-      .addTo(zonasLayer);
+// Crear icono SVG coloreado según la etiqueta
+const crearIconoEtiqueta = (color) => {
+  return L.divIcon({
+    className: "custom-lead-pin",
+    html: `<div style="
+      background:${color};
+      width:18px;
+      height:18px;
+      border-radius:50%;
+      border:3px solid #ffffff;
+      box-shadow:0 2px 6px rgba(0,0,0,0.45);
+    "></div>`,
+    iconSize: [18, 18],
+    iconAnchor: [9, 9],
+    popupAnchor: [0, -10],
   });
 };
 
-// Renderizar pines en Leaflet (sin solicitar fotos)
-const dibujarMarcadores = () => {
-  if (!L || !markersLayer) return;
+// Dibujar recuadros de zona y marcadores filtrados por etiquetas activas
+const renderizarCapasMapa = () => {
+  if (!L || !zonesLayer || !markersLayer) return;
+  zonesLayer.clearLayers();
   markersLayer.clearLayers();
 
-  resultados.value.forEach((item) => {
-    if (item.lat != null && item.lng != null) {
-      const contacto = obtenerEnlaceContacto(item);
-      const contactHtml = contacto
-        ? `<br><a href="${contacto.url}" class="link leaflet-popup-content-contact ${contacto.tipo}" target="_blank" rel="noopener noreferrer">${
-            contacto.tipo === "whatsapp" ? "Chatear" : "Llamar"
-          }</a>`
-        : "";
-      const webHtml = item.web
-        ? `<br><a href="${item.web}" class="link leaflet-popup-content-website" target="_blank" rel="noopener noreferrer">Sitio web</a>`
-        : "";
-      const mapsHtml = item.maps_url
-        ? `<br><a href="${item.maps_url}" class="link leaflet-popup-content-maps" target="_blank" rel="noopener noreferrer">Google Maps</a>`
-        : "";
+  // 1. Recuadros de zona
+  for (const consulta of consultas.value) {
+    const tagInfo = etiquetas.value[consulta.tagKey];
+    if (!tagInfo || !tagInfo.activa || !consulta.bounds) continue;
 
-      const popupContent = `
-          <div style="width:15rem;font-family:var(--font-classic)">
-            <strong>${item.nombre}</strong><br>
-            <small style="color:#333;"><em>${item.categoria}</em></small><br>
-            <strong>${item.direccion}</strong>
+    const { south, west, north, east } = consulta.bounds;
+    const rectBounds = [
+      [south, west],
+      [north, east],
+    ];
+
+    const rectangulo = L.rectangle(rectBounds, {
+      color: tagInfo.color,
+      weight: 2,
+      dashArray: "6, 4",
+      fillColor: tagInfo.color,
+      fillOpacity: 0.14,
+    });
+
+    rectangulo.bindTooltip(
+      `<strong>${tagInfo.name}</strong> (${consulta.resultados.length} leads)<br><small>Clic para ver los datos de esta zona</small>`,
+      { sticky: true },
+    );
+
+    rectangulo.on("click", (e) => {
+      L.DomEvent.stopPropagation(e);
+      consultaFiltradaId.value = consulta.id;
+      filtroOportunidad.value = "todos";
+      filtroEstadoCrm.value = "todos";
+      activeModal.value = "resultados";
+    });
+
+    rectangulo.addTo(zonesLayer);
+  }
+
+  // 2. Marcadores
+  for (const c of consultas.value) {
+    const tagInfo = etiquetas.value[c.tagKey];
+    if (!tagInfo || !tagInfo.activa) continue;
+
+    const icono = crearIconoEtiqueta(tagInfo.color);
+
+    for (const item of c.resultados) {
+      if (item.lat != null && item.lng != null) {
+        const contacto = obtenerEnlaceContacto(item);
+        const crm = obtenerCrmItem(item);
+        const fotoHtml = item.foto
+          ? `<img src="${item.foto}" alt="${item.name}" style="width:100%;max-height:115px;object-fit:cover;border-radius:6px;margin-bottom:6px;" />`
+          : "";
+        const ratingHtml = item.rating
+          ? `<span style="color:#b45309;font-weight:600;">★ ${item.rating} (${item.userRatingCount || 0})</span><br>`
+          : "";
+        const contactHtml = contacto
+          ? `<br><a href="${contacto.url}" target="_blank" rel="noopener noreferrer">${
+              contacto.tipo === "whatsapp" ? "💬 " : "📞 "
+            }${contacto.label}</a>`
+          : "";
+        const webHtml = item.web
+          ? `<br><a href="${item.web}" target="_blank" rel="noopener noreferrer">🌐 Visitar sitio web</a>`
+          : "";
+        const mapsHtml = item.maps_url
+          ? `<br><a href="${item.maps_url}" target="_blank" rel="noopener noreferrer">🗺️ Ver en Google Maps</a>`
+          : "";
+
+        const popupContent = `
+          <div style="min-width:215px;font-family:system-ui,sans-serif;font-size:13px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px;">
+              <span style="display:inline-block;background:${tagInfo.color};color:#fff;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;">
+                ${tagInfo.name}
+              </span>
+              <span style="font-size:11px;color:#555;font-weight:600;">${crm.estado}</span>
+            </div>
+            ${fotoHtml}
+            <strong>${item.name}</strong><br>
+            ${ratingHtml}
+            <small style="color:#666;"><em>${item.categoria}</em></small><br>
+            <span>📍 ${item.direccion}</span>
             ${contactHtml}
             ${webHtml}
             ${mapsHtml}
           </div>
         `;
 
-      L.marker([item.lat, item.lng]).bindPopup(popupContent).addTo(markersLayer);
+        L.marker([item.lat, item.lng], { icon: icono }).bindPopup(popupContent).addTo(markersLayer);
+      }
     }
-  });
+  }
 };
 
-// Normalizar respuesta cruda de Google Places sin solicitar ni guardar fotos
-const mapearResultadosGoogle = (places) => {
-  return (places || []).map((p) => {
-    return {
-      id: p.id || "",
-      nombre: p.displayName?.text || "Sin nombre",
-      direccion: p.formattedAddress || "Sin dirección",
-      telefono: p.internationalPhoneNumber || p.nationalPhoneNumber || "",
-      web: p.websiteUri || "",
-      maps_url: p.googleMapsUri || "",
-      foto: "",
-      correo: "",
-      categoria:
-        p.primaryTypeDisplayName?.text || (p.types && p.types.length > 0 ? p.types[0] : "General"),
-      lat: p.location?.latitude ?? null,
-      lng: p.location?.longitude ?? null,
-    };
-  });
+// Encender / apagar etiqueta
+const toggleEtiqueta = (tagKey) => {
+  if (!etiquetas.value[tagKey]) return;
+  etiquetas.value[tagKey].activa = !etiquetas.value[tagKey].activa;
+  guardarEnStorage();
+  renderizarCapasMapa();
 };
 
-// Consulta híbrida: directa en local (.dev.vars) y vía Worker protegido /api/leads en producción
+// Cambiar el color de una etiqueta existente
+const cambiarColorEtiqueta = (tagKey, nuevoColor) => {
+  if (!etiquetas.value[tagKey]) return;
+  etiquetas.value[tagKey].color = nuevoColor;
+  if (normalizarTagKey(keyword.value) === tagKey) {
+    selectedColor.value = nuevoColor;
+  }
+  guardarEnStorage();
+  renderizarCapasMapa();
+};
+
+// Encender o apagar todas las etiquetas
+const toggleTodasEtiquetas = (estado) => {
+  for (const key of Object.keys(etiquetas.value)) {
+    etiquetas.value[key].activa = estado;
+  }
+  guardarEnStorage();
+  renderizarCapasMapa();
+};
+
+// Normalizar respuesta cruda de Google Places obteniendo la URL pública (photoUri)
+const mapearResultadosGoogle = async (places, localApiKey) => {
+  return Promise.all(
+    (places || []).map(async (p) => {
+      let fotoUrl = "";
+      const fotos = p.photos || [];
+
+      if (fotos.length > 0 && fotos[0].name) {
+        try {
+          const mediaRes = await fetch(
+            `https://places.googleapis.com/v1/${fotos[0].name}/media?maxWidthPx=400&skipHttpRedirect=true&key=${localApiKey}`,
+          );
+          if (mediaRes.ok) {
+            const mediaData = await mediaRes.json();
+            fotoUrl = mediaData.photoUri || "";
+          }
+        } catch {
+          fotoUrl = "";
+        }
+      }
+
+      return {
+        id: p.id || "",
+        name: p.displayName?.text || "Sin name",
+        direccion: p.formattedAddress || "Sin dirección",
+        telefono: p.internationalPhoneNumber || p.nationalPhoneNumber || "",
+        web: p.websiteUri || "",
+        maps_url: p.googleMapsUri || "",
+        foto: fotoUrl,
+        correo: "",
+        rating: p.rating ?? null,
+        userRatingCount: p.userRatingCount ?? 0,
+        categoria:
+          p.primaryTypeDisplayName?.text ||
+          (p.types && p.types.length > 0 ? p.types[0] : "General"),
+        lat: p.location?.latitude ?? null,
+        lng: p.location?.longitude ?? null,
+      };
+    }),
+  );
+};
+
+// Ejecutar búsqueda, crear/actualizar etiqueta y dibujar recuadro de zona
 const buscarEnGoogleMaps = async () => {
   const query = keyword.value.trim();
   if (!query || !mapInstance) return;
@@ -315,16 +635,11 @@ const buscarEnGoogleMaps = async () => {
     north: bounds.getNorth(),
     east: bounds.getEast(),
   };
-  const rectangle = {
-    low: { latitude: boundsObj.south, longitude: boundsObj.west },
-    high: { latitude: boundsObj.north, longitude: boundsObj.east },
-  };
 
   try {
-    let recolectados = [];
+    let listaFinal = [];
 
     if (isLocalDev) {
-      // MODO DESARROLLO LOCAL (lee directamente desde .dev.vars sin Wrangler)
       const response = await fetch("https://places.googleapis.com/v1/places:searchText", {
         method: "POST",
         headers: {
@@ -338,16 +653,23 @@ const buscarEnGoogleMaps = async () => {
             "places.internationalPhoneNumber",
             "places.websiteUri",
             "places.googleMapsUri",
+            "places.photos",
             "places.location",
             "places.primaryTypeDisplayName",
             "places.types",
+            "places.rating",
+            "places.userRatingCount",
           ].join(","),
         },
         body: JSON.stringify({
           textQuery: query,
           languageCode: "es",
-          pageSize: 20,
-          locationRestriction: { rectangle },
+          locationRestriction: {
+            rectangle: {
+              low: { latitude: boundsObj.south, longitude: boundsObj.west },
+              high: { latitude: boundsObj.north, longitude: boundsObj.east },
+            },
+          },
         }),
       });
 
@@ -355,9 +677,8 @@ const buscarEnGoogleMaps = async () => {
       if (!response.ok) {
         throw new Error(data.error?.message || "Error al consultar Google Places en local");
       }
-      recolectados = mapearResultadosGoogle(data.places);
+      listaFinal = await mapearResultadosGoogle(data.places, localKey);
     } else {
-      // MODO PRODUCCIÓN (Cloudflare Worker protegido /api/leads)
       const response = await fetch(props.leadsEndpoint, {
         method: "POST",
         headers: {
@@ -366,7 +687,6 @@ const buscarEnGoogleMaps = async () => {
         },
         body: JSON.stringify({
           keyword: query,
-          includePhotos: false,
           bounds: boundsObj,
         }),
       });
@@ -381,33 +701,40 @@ const buscarEnGoogleMaps = async () => {
       }
 
       if (!response.ok) {
-        throw new Error(
-          data.error ||
-            (import.meta.env.DEV
-              ? "No se detectó GOOGLE_MAP_APY_KEY en .dev.vars para modo local."
-              : `Error del servidor (${response.status})`),
-        );
+        throw new Error(data.error || `Error del servidor (${response.status})`);
       }
 
-      recolectados = (data.resultados || []).map((item) => ({ ...item, foto: "" }));
+      listaFinal = data.resultados || [];
     }
 
     const fechaCaptura = obtenerTimestampActual();
-    const listaFinal = fusionarSinDuplicar(resultados.value, recolectados, fechaCaptura);
+    const tagKey = normalizarTagKey(query);
 
-    guardarEnStorage(listaFinal);
-    guardarZonaConsultada({
-      id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-      keyword: query,
-      bounds: boundsObj,
-      totalResultados: recolectados.length,
+    etiquetas.value[tagKey] = {
+      name: query,
+      color: selectedColor.value,
+      activa: true,
+    };
+
+    const itemsConFecha = listaFinal.map((item) => ({
+      ...item,
+      fecha_consulta: fechaCaptura,
+    }));
+
+    consultas.value.unshift({
+      id: `${tagKey}_${fechaCaptura}`,
+      tagKey,
+      termino: query,
       fecha: fechaCaptura,
+      bounds: boundsObj,
+      resultados: itemsConFecha,
     });
 
-    dibujarZonasConsultadas();
-    dibujarMarcadores();
+    guardarEnStorage();
+    renderizarCapasMapa();
+    actualizarColorSugerido();
 
-    if (recolectados.length === 0) {
+    if (itemsConFecha.length === 0) {
       errorMsg.value = "No se encontraron coincidencias en el área visible del mapa.";
     }
   } catch (err) {
@@ -417,20 +744,34 @@ const buscarEnGoogleMaps = async () => {
   }
 };
 
-// Exportar a Excel (.xlsx) directamente en el cliente con columnas de seguimiento
+// Abrir modal general
+const abrirModalGeneral = (tipo) => {
+  consultaFiltradaId.value = null;
+  filtroOportunidad.value = "todos";
+  filtroEstadoCrm.value = "todos";
+  searchTableQuery.value = "";
+  activeModal.value = tipo;
+  menuOpen.value = false;
+};
+
+// Exportar leads visibles a Excel
 const exportarExcel = () => {
   menuOpen.value = false;
-  if (resultados.value.length === 0) {
-    errorMsg.value = "No hay datos para exportar.";
+  if (resultadosVisibles.value.length === 0) {
+    errorMsg.value = "No hay datos visibles para exportar.";
     return;
   }
 
-  const filas = resultados.value.map((d) => {
+  const filas = resultadosVisibles.value.map((d) => {
     const contacto = obtenerEnlaceContacto(d);
+    const crm = obtenerCrmItem(d);
     return {
+      Etiqueta: d.tagname || "",
       Fecha_Consulta: d.fecha_consulta || "",
-      Nombre: d.nombre,
+      name: d.name,
       Categoria: d.categoria,
+      Rating: d.rating || "",
+      Resenas: d.userRatingCount || 0,
       Direccion: d.direccion,
       Telefono: d.telefono,
       Tipo_Linea: contacto
@@ -441,9 +782,8 @@ const exportarExcel = () => {
       Enlace_Contacto: contacto ? contacto.url : "",
       Sitio_Web: d.web,
       Google_Maps: d.maps_url,
-      Correo: d.correo,
-      Estado_Prospeccion: "Pendiente",
-      Notas: "",
+      Estado_Prospeccion: crm.estado,
+      Notas: crm.nota,
       Latitud: d.lat,
       Longitud: d.lng,
     };
@@ -452,33 +792,76 @@ const exportarExcel = () => {
   const hoja = XLSX.utils.json_to_sheet(filas);
   const libro = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(libro, hoja, "Leads");
-  XLSX.writeFile(libro, `${obtenerTimestampActual()}_leads_inhabi.xlsx`);
+  XLSX.writeFile(libro, `leads_google_maps_${obtenerTimestampActual()}.xlsx`);
 };
 
-const obtenerTimestampActual = () => {
-  const ahora = new Date();
-  const pad = (n) => String(n).padStart(2, "0");
-  return (
-    `${ahora.getFullYear()}` +
-    `${pad(ahora.getMonth() + 1)}` +
-    `${pad(ahora.getDate())}` +
-    `${pad(ahora.getHours())}` +
-    `${pad(ahora.getMinutes())}` +
-    `${pad(ahora.getSeconds())}`
+// Exportar e importar respaldo JSON
+const exportarRespaldoJson = () => {
+  menuOpen.value = false;
+  const payload = JSON.stringify(
+    {
+      version: "2.0",
+      exportado: obtenerTimestampActual(),
+      etiquetas: etiquetas.value,
+      consultas: consultas.value,
+      crmData: crmData.value,
+    },
+    null,
+    2,
   );
+  const blob = new Blob([payload], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `respaldo_leads_inhabi_${obtenerTimestampActual()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
 };
 
-// Limpiar consulta y zonas guardadas
+const dispararImportarJson = () => {
+  menuOpen.value = false;
+  if (fileInputJson.value) {
+    fileInputJson.value.value = "";
+    fileInputJson.value.click();
+  }
+};
+
+const importarRespaldoJson = (event) => {
+  const file = event.target.files?.[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (parsed.etiquetas && parsed.consultas) {
+        etiquetas.value = parsed.etiquetas;
+        consultas.value = parsed.consultas;
+        crmData.value = parsed.crmData || {};
+        guardarEnStorage();
+        renderizarCapasMapa();
+      } else {
+        errorMsg.value = "El archivo JSON no tiene una estructura válida de respaldo.";
+      }
+    } catch {
+      errorMsg.value = "Error al leer el archivo JSON de respaldo.";
+    }
+  };
+  reader.readAsText(file);
+};
+
+// Limpiar todo el historial
 const limpiarConsulta = () => {
   localStorage.removeItem(STORAGE_KEY);
-  localStorage.removeItem(ZONAS_STORAGE_KEY);
-  resultados.value = [];
-  zonasConsultadas.value = [];
+  etiquetas.value = {};
+  consultas.value = [];
+  crmData.value = {};
+  consultaFiltradaId.value = null;
   keyword.value = "";
   errorMsg.value = "";
   activeModal.value = null;
   menuOpen.value = false;
-  if (zonasLayer) zonasLayer.clearLayers();
+  if (zonesLayer) zonesLayer.clearLayers();
   if (markersLayer) markersLayer.clearLayers();
 };
 
@@ -489,35 +872,19 @@ const cerrarMenuExterior = () => {
 onMounted(async () => {
   window.addEventListener("click", cerrarMenuExterior);
 
-  // Importación dinámica de Leaflet segura para SSR / vite-ssg
   const leafletModule = await import("leaflet");
   L = leafletModule.default;
 
-  const [icon2x, icon, shadow] = await Promise.all([
-    import("leaflet/dist/images/marker-icon-2x.png"),
-    import("leaflet/dist/images/marker-icon.png"),
-    import("leaflet/dist/images/marker-shadow.png"),
-  ]);
-
-  delete L.Icon.Default.prototype._getIconUrl;
-  L.Icon.Default.mergeOptions({
-    iconRetinaUrl: icon2x.default,
-    iconUrl: icon.default,
-    shadowUrl: shadow.default,
-  });
-
-  mapInstance = L.map(mapContainer.value).setView(props.initialCenter, props.initialZoom);
+  mapInstance = L.map(mapContainer.value).setView(props.initialCenter, props.initialz);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution: "© OpenStreetMap contributors",
   }).addTo(mapInstance);
 
-  zonasLayer = L.layerGroup().addTo(mapInstance);
+  zonesLayer = L.layerGroup().addTo(mapInstance);
   markersLayer = L.layerGroup().addTo(mapInstance);
 
   cargarDesdeStorage();
-  cargarZonasDesdeStorage();
-  dibujarZonasConsultadas();
-  dibujarMarcadores();
+  renderizarCapasMapa();
 });
 
 onBeforeUnmount(() => {
@@ -528,54 +895,111 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="leads-view" :style="{ '--header-offset': headerOffset }">
+    <!-- Input oculto para importar respaldo JSON -->
+    <input
+      ref="fileInputJson"
+      type="file"
+      accept=".json,application/json"
+      style="display: none"
+      @change="importarRespaldoJson"
+    />
+
     <!-- Barra superior flotante -->
     <header class="floating-controls">
-      <div class="floating-controls--wrapper">
+      <div class="top-row">
+        <!-- Selector rápido de corredores comerciales -->
+        <select
+          v-model="selectedCorredor"
+          class="corridor-select"
+          title="Saltar a zona comercial de Bogotá"
+          @change="irACorredor"
+        >
+          <option v-for="c in CORREDORES_BOGOTA" :key="c.id" :value="c.id">📍 {{ c.name }}</option>
+        </select>
+
         <form class="search-box" @submit.prevent="buscarEnGoogleMaps">
           <input
             v-model="keyword"
             type="text"
-            placeholder="Buscar en el área visible (ej. panaderías, odontología)..."
+            placeholder="Ej. veterinaria, panadería..."
             autocomplete="off"
+            @input="actualizarColorSugerido"
           />
-          <div class="actions">
-            <button class="submit" type="submit" :disabled="loading">
-              {{ loading ? "Buscando..." : "Buscar" }}
-            </button>
-            <div class="dropdown" @click.stop>
-              <button type="button" class="dropdown-btn" @click="menuOpen = !menuOpen">
-                RESULTADOS
-              </button>
-
-              <div v-if="menuOpen" class="dropdown-menu">
-                <button
-                  type="button"
-                  @click="
-                    activeModal = 'resultados';
-                    menuOpen = false;
-                  "
-                >
-                  Mostrar resultados (JSON)
-                </button>
-                <button
-                  type="button"
-                  @click="
-                    activeModal = 'estadisticas';
-                    menuOpen = false;
-                  "
-                >
-                  Estadísticas por categoría
-                </button>
-                <button type="button" @click="exportarExcel">Guardar datos en Excel</button>
-                <button type="button" class="danger" @click="limpiarConsulta">
-                  Limpiar consulta
-                </button>
-              </div>
-            </div>
-          </div>
+          <label class="color-picker-wrap" title="Color de la etiqueta y zona">
+            <input v-model="selectedColor" type="color" />
+            <span class="color-dot" :style="{ backgroundColor: selectedColor }"></span>
+          </label>
+          <button type="submit" :disabled="loading">
+            {{ loading ? "Buscando..." : "Buscar" }}
+          </button>
         </form>
 
         <!-- Menú desplegable lateral -->
+        <div class="dropdown" @click.stop>
+          <button type="button" class="dropdown-btn" @click="menuOpen = !menuOpen">
+            Opciones ({{ resultadosVisibles.length }}) ▾
+          </button>
+
+          <div v-if="menuOpen" class="dropdown-menu">
+            <button type="button" @click="abrirModalGeneral('resultados')">
+              📋 Mostrar resultados visibles ({{ resultadosVisibles.length }})
+            </button>
+            <button type="button" @click="abrirModalGeneral('estadisticas')">
+              📊 Estadísticas por etiqueta
+            </button>
+            <button type="button" @click="exportarExcel">📥 Guardar visibles en Excel</button>
+            <hr />
+            <button type="button" @click="exportarRespaldoJson">💾 Exportar respaldo JSON</button>
+            <button type="button" @click="dispararImportarJson">📂 Restaurar respaldo JSON</button>
+            <hr />
+            <button type="button" class="danger" @click="limpiarConsulta">
+              🗑️ Limpiar historial y zonas
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de Etiquetas (Encendido / Apagado y edición de color) -->
+      <div v-if="listaEtiquetas.length > 0" class="tags-bar">
+        <div class="tags-actions">
+          <button type="button" class="mini-toggle" @click="toggleTodasEtiquetas(true)">
+            Encender todas
+          </button>
+          <button type="button" class="mini-toggle" @click="toggleTodasEtiquetas(false)">
+            Apagar todas
+          </button>
+        </div>
+
+        <div class="tags-list">
+          <div
+            v-for="tag in listaEtiquetas"
+            :key="tag.key"
+            :class="['tag-chip', { 'tag-chip--off': !tag.activa }]"
+            :style="{
+              borderColor: tag.color,
+              backgroundColor: tag.activa ? tag.color : '#ffffff',
+              color: tag.activa ? '#ffffff' : '#444444',
+            }"
+          >
+            <label class="tag-color-edit" title="Cambiar color de etiqueta" @click.stop>
+              <input
+                type="color"
+                :value="tag.color"
+                @input="cambiarColorEtiqueta(tag.key, $event.target.value)"
+              />
+              <span
+                class="tag-swatch"
+                :style="{ backgroundColor: tag.activa ? '#ffffff' : tag.color }"
+              ></span>
+            </label>
+
+            <button type="button" class="tag-toggle-btn" @click="toggleEtiqueta(tag.key)">
+              <span>{{ tag.name }}</span>
+              <span class="tag-count">{{ tag.totalLeads }}</span>
+              <span class="tag-state">{{ tag.activa ? "ON" : "OFF" }}</span>
+            </button>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -586,47 +1010,161 @@ onBeforeUnmount(() => {
     </div>
 
     <!-- Indicador de carga -->
-    <div v-if="loading" class="loader-pill">Consultando Google Places en el área visible...</div>
+    <div v-if="loading" class="loader-pill">Consultando Google Places y trazando zona...</div>
 
     <!-- Mapa Leaflet en pantalla completa -->
     <div ref="mapContainer" class="map-canvas"></div>
 
-    <!-- Modal: Resultados y Estadísticas -->
+    <!-- Modal: Resultados (de zona clicada o generales) y Estadísticas -->
     <div v-if="activeModal" class="modal-backdrop" @click.self="activeModal = null">
       <div class="modal-card">
         <div class="modal-header">
-          <h2>
-            {{
-              activeModal === "resultados"
-                ? `Resultados almacenados (${resultados.length})`
-                : "Estadísticas por categoría"
-            }}
-          </h2>
+          <div class="modal-title-group">
+            <h2>
+              <template v-if="activeModal === 'resultados'">
+                <span v-if="consultaActivaDetalle">
+                  Zona: <strong>{{ consultaActivaDetalle.termino }}</strong> ({{
+                    resultadosFiltradosModal.length
+                  }}
+                  de {{ resultadosVisibles.length }} leads)
+                </span>
+                <span v-else>
+                  Resultados visibles ({{ resultadosFiltradosModal.length }} de
+                  {{ resultadosVisibles.length }})
+                </span>
+              </template>
+              <template v-else> Estadísticas por etiqueta </template>
+            </h2>
+
+            <span v-if="consultaActivaDetalle" class="zone-meta">
+              Consulta: <code>{{ consultaActivaDetalle.fecha }}</code>
+              <button type="button" class="ver-todos-btn" @click="consultaFiltradaId = null">
+                Ver todas las etiquetas activas
+              </button>
+            </span>
+          </div>
+
           <button type="button" class="close-btn" @click="activeModal = null">×</button>
         </div>
 
         <div class="modal-body">
-          <!-- VISTA 1: TABLA DE RESULTADOS -->
+          <!-- VISTA 1: TABLA DE RESULTADOS + CRM + PLANTILLAS -->
           <template v-if="activeModal === 'resultados'">
-            <p v-if="resultados.length === 0" class="empty-msg">
-              No hay resultados almacenados en el JSON local.
+            <!-- Barra de filtros comerciales y plantillas de WhatsApp -->
+            <div v-if="resultadosVisibles.length > 0" class="crm-toolbar">
+              <div class="crm-filters">
+                <button
+                  type="button"
+                  :class="['filter-pill', { active: filtroOportunidad === 'todos' }]"
+                  @click="filtroOportunidad = 'todos'"
+                >
+                  Todos ({{ resultadosVisibles.length }})
+                </button>
+                <button
+                  type="button"
+                  :class="['filter-pill', { active: filtroOportunidad === 'whatsapp' }]"
+                  @click="filtroOportunidad = 'whatsapp'"
+                >
+                  💬 Con WhatsApp
+                </button>
+                <button
+                  type="button"
+                  :class="['filter-pill', { active: filtroOportunidad === 'sin_web' }]"
+                  @click="filtroOportunidad = 'sin_web'"
+                >
+                  🌐 Sin Sitio Web
+                </button>
+                <button
+                  type="button"
+                  :class="['filter-pill', { active: filtroOportunidad === 'con_foto' }]"
+                  @click="filtroOportunidad = 'con_foto'"
+                >
+                  📷 Con Foto
+                </button>
+
+                <select v-model="filtroEstadoCrm" class="crm-select">
+                  <option value="todos">Estado: Todos</option>
+                  <option v-for="est in ESTADOS_CRM" :key="est" :value="est">
+                    Estado: {{ est }}
+                  </option>
+                </select>
+
+                <input
+                  v-model="searchTableQuery"
+                  type="text"
+                  class="crm-search"
+                  placeholder="Filtrar name, dirección o nota..."
+                />
+              </div>
+
+              <div class="template-bar">
+                <label>Plantilla WhatsApp:</label>
+                <select
+                  v-model="selectedTemplateId"
+                  class="crm-select"
+                  @change="seleccionarPlantilla"
+                >
+                  <option v-for="tpl in PLANTILLAS_WHATSAPP" :key="tpl.id" :value="tpl.id">
+                    {{ tpl.name }}
+                  </option>
+                </select>
+                <input
+                  v-model="customTemplateText"
+                  type="text"
+                  class="template-input"
+                  placeholder="Usa {name} y {direccion}..."
+                />
+              </div>
+            </div>
+
+            <p v-if="resultadosVisibles.length === 0" class="empty-msg">
+              No hay resultados visibles. Activa al menos una etiqueta o realiza una nueva búsqueda.
+            </p>
+            <p v-else-if="resultadosFiltradosModal.length === 0" class="empty-msg">
+              Ningún lead coincide con los filtros seleccionados.
             </p>
             <div v-else class="table-wrapper">
               <table>
                 <thead>
                   <tr>
-                    <th>Nombre</th>
+                    <th>Etiqueta</th>
+                    <th>Foto</th>
+                    <th>name</th>
                     <th>Dirección</th>
                     <th>Contacto (WhatsApp / Fijo)</th>
                     <th>Sitio Web</th>
                     <th>Google Maps</th>
-                    <th>Correo</th>
+                    <th>Estado CRM</th>
+                    <th>Notas</th>
+                    <th>Fecha</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr v-for="item in resultados" :key="item.id || item.nombre">
+                  <tr
+                    v-for="(item, idx) in resultadosFiltradosModal"
+                    :key="`${item.id}-${item.fecha_consulta}-${idx}`"
+                  >
                     <td>
-                      <strong>{{ item.nombre }}</strong>
+                      <span class="badge" :style="{ backgroundColor: item.tagColor || '#1a73e8' }">
+                        {{ item.tagname }}
+                      </span>
+                    </td>
+                    <td>
+                      <a
+                        v-if="item.foto"
+                        :href="item.foto"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <img :src="item.foto" :alt="item.name" class="thumb" loading="lazy" />
+                      </a>
+                      <div v-else class="no-thumb">Sin foto</div>
+                    </td>
+                    <td>
+                      <strong>{{ item.name }}</strong>
+                      <span v-if="item.rating" class="rating-tag">
+                        ★ {{ item.rating }} ({{ item.userRatingCount || 0 }})
+                      </span>
                       <span class="sub-cat">{{ item.categoria }}</span>
                     </td>
                     <td>{{ item.direccion }}</td>
@@ -643,7 +1181,7 @@ onBeforeUnmount(() => {
                               : 'badge--phone',
                           ]"
                         >
-                          {{ obtenerEnlaceContacto(item).name }}
+                          {{ obtenerEnlaceContacto(item).label }}
                         </a>
                       </template>
                       <span v-else class="muted">N/A</span>
@@ -658,7 +1196,7 @@ onBeforeUnmount(() => {
                       >
                         Abrir Web
                       </a>
-                      <span v-else class="muted">N/A</span>
+                      <span v-else class="muted">Sin web</span>
                     </td>
                     <td>
                       <a
@@ -673,7 +1211,27 @@ onBeforeUnmount(() => {
                       <span v-else class="muted">N/A</span>
                     </td>
                     <td>
-                      <span class="muted">{{ item.correo || "No disponible" }}</span>
+                      <select
+                        :value="obtenerCrmItem(item).estado"
+                        class="status-select"
+                        @change="actualizarEstadoCrm(item, $event.target.value)"
+                      >
+                        <option v-for="est in ESTADOS_CRM" :key="est" :value="est">
+                          {{ est }}
+                        </option>
+                      </select>
+                    </td>
+                    <td>
+                      <input
+                        type="text"
+                        class="note-input"
+                        :value="obtenerCrmItem(item).nota"
+                        placeholder="Añadir nota..."
+                        @change="actualizarNotaCrm(item, $event.target.value)"
+                      />
+                    </td>
+                    <td>
+                      <code class="timestamp-cell">{{ item.fecha_consulta || "N/A" }}</code>
                     </td>
                   </tr>
                 </tbody>
@@ -684,35 +1242,39 @@ onBeforeUnmount(() => {
           <!-- VISTA 2: ESTADÍSTICAS -->
           <template v-else-if="activeModal === 'estadisticas'">
             <p v-if="estadisticas.total === 0" class="empty-msg">
-              No hay datos para calcular estadísticas.
+              No hay datos visibles para calcular estadísticas.
             </p>
             <template v-else>
               <div class="stats-grid">
                 <div class="stat-box">
-                  <span>Total Registros</span>
+                  <span>Total Visibles</span>
                   <strong>{{ estadisticas.total }}</strong>
                 </div>
                 <div class="stat-box stat-box--wa">
-                  <span>Con Teléfono</span>
-                  <strong>{{ estadisticas.conTelefono }}</strong>
+                  <span>Con WhatsApp / Teléfono</span>
+                  <strong>{{ estadisticas.conWhatsapp }} / {{ estadisticas.conTelefono }}</strong>
                 </div>
                 <div class="stat-box stat-box--web">
                   <span>Con Sitio Web</span>
                   <strong>{{ estadisticas.conWeb }}</strong>
+                </div>
+                <div class="stat-box">
+                  <span>Gestionados en CRM</span>
+                  <strong>{{ estadisticas.contactados }}</strong>
                 </div>
               </div>
 
               <table>
                 <thead>
                   <tr>
-                    <th>Categoría</th>
+                    <th>Etiqueta</th>
                     <th>Cantidad</th>
                     <th>Participación</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr v-for="cat in estadisticas.categorias" :key="cat.nombre">
-                    <td>{{ cat.nombre }}</td>
+                  <tr v-for="cat in estadisticas.categorias" :key="cat.name">
+                    <td>{{ cat.name }}</td>
                     <td>
                       <strong>{{ cat.cantidad }}</strong>
                     </td>
@@ -732,10 +1294,9 @@ onBeforeUnmount(() => {
 .leads-view {
   position: relative;
   width: 100%;
-  height: 100dvh;
+  height: calc(100dvh - var(--header-offset, 0px));
   overflow: hidden;
   font-family:
-    var(--font-classic),
     system-ui,
     -apple-system,
     sans-serif;
@@ -749,129 +1310,260 @@ onBeforeUnmount(() => {
 
 .floating-controls {
   position: absolute;
+  top: 16px;
+  left: 56px;
+  right: 16px;
   z-index: 1000;
   display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  align-items: center;
-  padding: 1rem;
-  bottom: 0;
-  width: 100%;
-  height: auto;
-  background: #ffffff;
-  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
 }
 
-.floating-controls--wrapper {
-  width: 100%;
-  max-width: 40rem;
+.top-row {
   display: flex;
-  flex-direction: row;
-  gap: 0.5rem;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.corridor-select {
+  background: #ffffff;
+  color: #202124;
+  border: none;
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+  outline: none;
 }
 
 .search-box {
   display: flex;
-  flex-direction: row;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
   overflow: hidden;
-  flex: 1;
-  width: 100%;
-  max-width: 40rem;
-  gap: 0.5rem;
 
-  input {
-    border-radius: 0.5rem;
-    box-shadow: inset 0 0 0 1px var(--dark-soft);
+  input[type="text"] {
     border: none;
-    padding: 0.5rem 0.75rem;
+    padding: 12px 14px;
+    width: 250px;
+    font-size: 14px;
     color: #202124;
-    outline: none;
-    background: none;
-    font-size: 0.75rem;
-    flex: 1;
-  }
-
-  .actions {
-    border-radius: 0.5rem;
-    display: flex;
-    flex-direction: row;
-    overflow: hidden;
-    min-width: 10rem;
     outline: none;
   }
 
   button {
+    background: #1a73e8;
+    color: #ffffff;
     border: none;
-    font-size: 0.825rem;
-    font-weight: 900;
+    padding: 12px 20px;
+    font-weight: 600;
     cursor: pointer;
-    text-transform: uppercase;
-    outline: none;
-    padding: 0.75rem 1rem;
-    width: fit-content;
-  }
+    transition: background 0.2s;
 
-  button.submit {
-    background: var(--dark-hover);
-    color: var(--bg-whatsapp);
-    border-radius: 0.5rem 0 0 0.5rem;
+    &:hover:not(:disabled) {
+      background: #1557b0;
+    }
 
     &:disabled {
-      opacity: 0.5;
+      opacity: 0.7;
       cursor: wait;
     }
   }
+}
+
+.color-picker-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  cursor: pointer;
+
+  input[type="color"] {
+    position: absolute;
+    opacity: 0;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+  }
+
+  .color-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #e0e0e0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  }
+}
+
+.tags-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(6px);
+  padding: 8px 12px;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  width: fit-content;
+  max-width: 100%;
+  pointer-events: auto;
+}
+
+.tags-actions {
+  display: flex;
+  gap: 6px;
+  padding-right: 8px;
+  border-right: 1px solid #e0e0e0;
+}
+
+.mini-toggle {
+  background: #f1f3f4;
+  border: none;
+  color: #3c4043;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+
+  &:hover {
+    background: #e2e6ea;
+  }
+}
+
+.tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  border: 2px solid;
+  border-radius: 20px;
+  padding: 2px 10px 2px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.18s ease;
+
+  &--off {
+    opacity: 0.65;
+  }
+}
+
+.tag-color-edit {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-right: 6px;
+  cursor: pointer;
+
+  input[type="color"] {
+    position: absolute;
+    opacity: 0;
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+  }
+
+  .tag-swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+  }
+}
+
+.tag-toggle-btn {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 2px 0;
+}
+
+.tag-count {
+  background: rgba(0, 0, 0, 0.16);
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-size: 11px;
+}
+
+.tag-state {
+  font-size: 10px;
+  letter-spacing: 0.4px;
+  opacity: 0.85;
 }
 
 .dropdown {
   position: relative;
 
   &-btn {
+    background: #ffffff;
     color: #202124;
-    border-radius: 0 0.5rem 0.5rem 0;
+    border: none;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
     cursor: pointer;
-    background: color-mix(in srgb, var(--bg-whatsapp) 80%, #ffffff);
 
     &:hover {
-      background: var(--bg-whatsapp);
+      background: #f8f9fa;
     }
   }
 
   &-menu {
-    position: fixed;
-    bottom: 5rem;
-    width: 100%;
-    max-width: 20rem;
-    left: 50%;
-    transform: translateX(-50%);
-    border-radius: 0.5rem;
+    position: absolute;
+    right: 0;
+    margin-top: 6px;
+    background: #ffffff;
+    min-width: 250px;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
     overflow: hidden;
     z-index: 1001;
-    box-shadow: 0 0.5rem 0.5rem -0.5rem var(--dark);
 
     button {
-      background: #ffffff;
-      text-transform: uppercase;
       width: 100%;
-      padding: 1rem;
+      padding: 12px 16px;
+      text-align: left;
+      background: none;
       border: none;
-      font-size: 1rem;
+      font-size: 14px;
       color: #333333;
       cursor: pointer;
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-weight: 500;
+      gap: 8px;
 
       &:hover {
         background: #f1f3f4;
       }
 
       &.danger {
-        color: crimson;
-        font-weight: 900;
-        border-top: 1px solid silver;
+        color: #d93025;
       }
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid #eeeeee;
     }
   }
 }
@@ -885,7 +1577,7 @@ onBeforeUnmount(() => {
   z-index: 1000;
   padding: 10px 20px;
   border-radius: 20px;
-  font-size: 0.75rem;
+  font-size: 14px;
   color: #ffffff;
 }
 
@@ -909,15 +1601,15 @@ onBeforeUnmount(() => {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 1rem;
+  padding: 20px;
 }
 
 .modal-card {
   background: #ffffff;
   color: #202124;
   width: 100%;
-  max-width: 1120px;
-  max-height: calc(100dvh - 2rem);
+  max-width: 1280px;
+  max-height: 88vh;
   border-radius: 12px;
   display: flex;
   flex-direction: column;
@@ -926,7 +1618,7 @@ onBeforeUnmount(() => {
 }
 
 .modal-header {
-  padding: 1rem 24px;
+  padding: 16px 24px;
   border-bottom: 1px solid #e0e0e0;
   display: flex;
   justify-content: space-between;
@@ -946,8 +1638,106 @@ onBeforeUnmount(() => {
   }
 }
 
+.modal-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.zone-meta {
+  font-size: 12px;
+  color: #5f6368;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ver-todos-btn {
+  background: #e8f0fe;
+  color: #1967d2;
+  border: none;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: #d2e3fc;
+  }
+}
+
 .modal-body {
+  padding: 20px 24px;
   overflow-y: auto;
+}
+
+.crm-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #f8f9fa;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  margin-bottom: 16px;
+}
+
+.crm-filters,
+.template-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.filter-pill {
+  background: #ffffff;
+  color: #3c4043;
+  border: 1px solid #dadce0;
+  padding: 5px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &.active {
+    background: #1a73e8;
+    color: #ffffff;
+    border-color: #1a73e8;
+  }
+}
+
+.crm-select,
+.crm-search,
+.template-input,
+.status-select,
+.note-input {
+  border: 1px solid #dadce0;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  color: #202124;
+  background: #ffffff;
+  outline: none;
+
+  &:focus {
+    border-color: #1a73e8;
+  }
+}
+
+.crm-search {
+  min-width: 210px;
+}
+
+.template-input {
+  flex: 1;
+  min-width: 240px;
+}
+
+.note-input {
+  width: 140px;
 }
 
 .table-wrapper {
@@ -957,11 +1747,11 @@ onBeforeUnmount(() => {
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.75rem;
+  font-size: 13px;
 
   th,
   td {
-    padding: 10px 12px;
+    padding: 10px 10px;
     text-align: left;
     border-bottom: 1px solid #eeeeee;
   }
@@ -969,67 +1759,101 @@ table {
   th {
     background: #f8f9fa;
     font-weight: 600;
+    white-space: nowrap;
   }
+}
+
+.thumb {
+  width: 68px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+  display: block;
+}
+
+.no-thumb {
+  width: 68px;
+  height: 50px;
+  background: #f1f3f4;
+  color: #80868b;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+}
+
+.rating-tag {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #b45309;
 }
 
 .sub-cat {
   display: block;
-  font-size: 0.75rem;
+  font-size: 12px;
   color: #666666;
+}
+
+.timestamp-cell {
+  font-size: 11px;
+  color: #5f6368;
 }
 
 .muted {
   color: #999999;
-  font-size: 0.75rem;
+  font-size: 12px;
 }
 
 .badge {
   display: inline-block;
   color: #ffffff;
-  padding: 0.75rem;
-  border-radius: 0.5rem;
+  padding: 4px 10px;
+  border-radius: 12px;
   text-decoration: none;
   font-weight: 600;
-  font-size: 0.75rem;
+  font-size: 12px;
   white-space: nowrap;
-  width: 100%;
 
   &--wa {
-    background: #00e676;
+    background: #25d366;
   }
 
   &--phone {
-    background: #673ab7;
+    background: #0f766e;
   }
 
   &--web {
-    background: #2979ff;
+    background: #1a73e8;
   }
 
   &--maps {
-    background: #ff3d00;
+    background: #ea4335;
   }
 }
 
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 0.5rem;
-  padding: 0.5rem 1rem;
+  gap: 16px;
+  margin-bottom: 24px;
 }
 
 .stat-box {
   background: #f8f9fa;
-  padding: 1rem;
+  padding: 16px;
   border-radius: 8px;
-  border-left: 4px solid #ff3d00;
+  border-left: 4px solid #1a73e8;
 
   &--wa {
-    border-left-color: #00e676;
+    border-left-color: #25d366;
   }
 
   &--web {
-    border-left-color: #2979ff;
+    border-left-color: #fbbc04;
   }
 
   span {
@@ -1043,62 +1867,5 @@ table {
     font-size: 24px;
     color: #202124;
   }
-}
-
-:deep(.link) {
-  padding: 0.315rem 0.5rem;
-  margin-top: 0.25rem;
-  display: inline-block;
-  background: whitesmoke;
-  border-radius: 0.5rem;
-  width: 100%;
-  text-transform: uppercase;
-  font-size: 0.75rem;
-  font-weight: bold;
-
-  &.leaflet-popup-content {
-    &-contact {
-      &.whatsapp {
-        background: #00e676;
-        color: #ffffff;
-      }
-      &.fijo {
-        background: #673ab7;
-        color: #ffffff;
-      }
-    }
-    &-website {
-      background: #2979ff;
-      color: #ffffff;
-    }
-    &-maps {
-      background: #ff3d00;
-      color: #ffffff;
-    }
-  }
-}
-:deep(.leaflet-popup-content) {
-  max-width: 10rem;
-  display: flex;
-  padding: 0;
-  margin: 1.5rem .75rem .75rem;
-  strong{
-    font-weight: 900;
-  }
-}
-:deep(.leaflet-popup-close-button){
-  border-radius: .5rem !important;
-  height:1.25rem !important;
-  width:1.25rem !important;
-  background:whitesmoke !important;
-  display:flex;
-  justify-content: center;
-  align-items:center;
-  color: crimson !important;
-  border:1px solid !important;
-  top:.25rem !important;
-  right:.25rem !important;
-  font-weight: 900 !important;
-  
 }
 </style>

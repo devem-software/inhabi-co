@@ -85,7 +85,7 @@ export const IMG = (name) => {
 
 export const ASSET = (name) => resolve(ASSET_MODULES, '../assets', name)
 
-export const FRONT_IMAGES = ['viv_01', 'viv_02', 'viv_03', 'inst_01', 'inst_02', 'inst_03', 'loc_01', 'loc_02', 'loc_03']
+export const FRONT_IMAGES = ['comercial','vivienda']
 
 export const ICON_AMBIENTS = ['cocina', 'habitacion', 'bano', 'lavanderia', 'sala']
 
@@ -112,16 +112,19 @@ export const TIPO_PROYECTO = {
     vivienda: {
       id: 'vivienda',
       label: 'Vivienda',
+      img:'proyectos_vivienda',
       description: 'Calidez, comodidad',
     },
     comercial: {
       id: 'comercial',
       label: 'Comercial',
+      img:'proyectos_comercial',
       description: 'Proyección, ambiente',
     },
     institucional: {
       id: 'institucional',
       label: 'Institucional',
+      img:'proyectos_institucional',
       description: 'Elegancia, profesionalismo',
     },
   },
@@ -129,16 +132,19 @@ export const TIPO_PROYECTO = {
     vivienda: {
       id: 'vivienda',
       label: 'Residential',
+      img:'proyectos_vivienda',
       description: 'Warmth, comfort',
     },
     comercial: {
       id: 'comercial',
       label: 'Commercial',
+      img:'proyectos_comercial',
       description: 'Presence, ambiance',
     },
     institucional: {
       id: 'institucional',
       label: 'Institutional',
+      img:'proyectos_intitucional',
       description: 'Elegance, professionalism',
     },
   },

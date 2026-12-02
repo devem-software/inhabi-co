@@ -5,17 +5,18 @@ import LogoComponent from './LogoComponent.vue'
 import AppNetwork from './AppNetwork.vue'
 
 const waHello = computed(() => `https://wa.me/${WA}?text=${encodeURIComponent(t.value.hola)}`)
+import footerBg from '@/img/footer.jpg'
 </script>
 
 <template>
   <footer
     data-screen-label="Contacto"
-    class="footer">
-    <img
+    class="footer" :style="{ backgroundImage: `url(${footerBg})` }">
+    <!--<img
       v-parallax="0.12"
-      src="@/img/r10-57.jpg"
+      src="@/img/footer.jpg" 
       alt=""
-      class="bg" />
+      class="bg" />-->
 
     <div class="wrap">
       <!-- Bloque grande "Let's work together" -->
@@ -78,14 +79,16 @@ const waHello = computed(() => `https://wa.me/${WA}?text=${encodeURIComponent(t.
 .footer {
   position: relative;
   overflow: hidden;
-  background: #12110e;
+  background:linear-gradient(90deg, #0d1507,#1b2d09);
   padding: clamp(80px, 12vw, 160px) clamp(20px, 4vw, 56px) 36px;
   padding-bottom: 5rem;
+  background-size: cover;
+  background-position: center right ;
 }
 .bg {
   position: absolute;
-  left: 0;
-  top: -10%;
+  right: 0%;
+  top: 0%;
   width: 100%;
   height: 120%;
   object-fit: cover;

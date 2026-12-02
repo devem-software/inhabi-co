@@ -85,7 +85,7 @@ usePageSeo({
       </div>
       <div class="proyectos">
         <HeroCard
-          class="proyectos___proyecto"
+          class="proyectos__proyecto"
           v-for="(p, index) in proyectosFiltrados"
           :key="index"
           :image="p.imagenes[0]"
@@ -106,7 +106,7 @@ usePageSeo({
   </CleanLayout>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
 .filter-bar {
   display: flex;
   flex-wrap: wrap;

@@ -149,6 +149,16 @@ const nextImage = () => {
             <span class="eyebrow">{{ t.proy.inter }}</span>
             <p class="body-text">{{ proyecto.intervencion }}</p>
           </div>
+          <div class="info-box">
+            <span class="eyebrow">{{ proyecto.uso }}</span>
+            <p class="body-text">Area construida: {{ proyecto.area.construida }}</p>
+            <p class="body-text">Area privada: {{ proyecto.area.privada }}</p>
+          </div>
+
+          <div class="info-box">
+            <span class="eyebrow">{{ proyecto.tipo }}</span>
+            <p class="body-text">Localizacion: {{ proyecto.ubicacion }}</p>
+          </div>
 
           <div
             class="info-box"
@@ -273,6 +283,7 @@ const nextImage = () => {
   overflow: hidden;
   background: #1b1a16;
   border-radius: 1rem;
+  box-shadow:0 1rem .5rem -1rem black;
 
   img {
     display: block;
